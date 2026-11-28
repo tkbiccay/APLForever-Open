@@ -847,6 +847,12 @@
               "source": "Hekili Forever v0.12.1 a4ca044512d7aacfdebca85cef617b1127115962",
               "reference": "https://github.com/tkbiccay/APLForever-Open/actions/runs/46194225237",
               "result": "PASS: 126 additional actual Hawk casts across12 positive matched SV worlds, raw0/short0 custom, L24 unlearned and 5/8yd boundary parity. Stored v1.2 byte equality and final full-file CI pending."
+            },
+            {
+              "kind": "native_stored_full_apl",
+              "source": "Hekili Forever v0.12.1 a4ca044512d7aacfdebca85cef617b1127115962",
+              "reference": "https://github.com/tkbiccay/APLForever-Open/actions/runs/46196498471",
+              "result": "PASS 36/36 native, 144 worlds, exact stored full v1.2 equality and hash verified; 126 additional actual Hawk casts across12 matched positive SV worlds, no custom raw or pre-press short failures, normal 5/8yd parity and L24 negative. 10/10 exact-head workflows green. Unknown/contradictory client observations and live proof NOT RUN."
             }
           ],
           "rollback_reference": "roles/Hunter/Current/APL_Hunter_Survival_DPS_v1.0_Draft.txt",
@@ -855,7 +861,7 @@
           "talents": "Pinned Survival Melee source kit, source level24/25 truncation and level60; not actual player build",
           "gear": "Source world only; synthetic pool inherited at lower levels",
           "settings": "Standalone; no new settings. Major OFF tested in 144 worlds.",
-          "caveat": "Unselected full Draft; no client unknown/contradictory range, actual pet recovery, actual Hawk damage or live proof. Preserve v1.1 active comparator until distinct stored-file validation and archival reconciliation; no promotion."
+          "caveat": "Unselected full Draft. Exact stored full native 36/36, 144 worlds and 10/10 CI passed. Actual client unknown/contradictory range, actual pet recovery, actual Hawk damage and live proof remain unverified. Retain v1.1 temporarily as active comparator for range observation follow-up; no promotion."
         }
       ],
       "apl_name": "Hunter_Survival",
