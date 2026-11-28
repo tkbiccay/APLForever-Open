@@ -96,15 +96,27 @@ class RepositoryValidationTests(unittest.TestCase):
         self.assertEqual(hunter["preferred_apl"], current["apl_file"])
         self.assertEqual(hunter["last_working_apl"], current["apl_file"])
         self.assertIsNone(hunter["last_approved_apl"])
-        candidate = copy.deepcopy(current)
-        candidate.update(revision="v1.5", status="Draft",
-                         apl_file="roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.5_Draft.txt")
-        hunter["revisions"].append(candidate)
-        hunter["latest_revision"] = "v1.5"
+        # Exercise the real v1.5 when present, or a synthetic one before publication.
+        # Never append a duplicate or infer lifecycle from list position.
+        matches = [item for item in hunter["revisions"] if item["revision"] == "v1.5"]
+        self.assertLessEqual(len(matches), 1)
+        if matches:
+            candidate = matches[0]
+        else:
+            candidate = copy.deepcopy(current)
+            candidate.update(revision="v1.5", status="Draft",
+                             apl_file="roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.5_Draft.txt")
+            hunter["revisions"].append(candidate)
+            hunter["latest_revision"] = "v1.5"
         self.assertEqual("Current", validator._lifecycle_folder(hunter, current))
         self.assertEqual("Candidates", validator._lifecycle_folder(hunter, candidate))
-        for revision in hunter["revisions"][:-2]:
-            self.assertEqual("Archive", validator._lifecycle_folder(hunter, revision))
+        self.assertEqual("Draft", candidate["status"])
+        self.assertEqual("Candidates", Path(candidate["apl_file"]).parent.name)
+        for version in ("v1.0", "v1.1", "v1.2", "v1.3"):
+            archived = [item for item in hunter["revisions"] if item["revision"] == version]
+            self.assertEqual(1, len(archived), version)
+            self.assertEqual("Archive", validator._lifecycle_folder(hunter, archived[0]))
+            self.assertEqual("Archive", Path(archived[0]["apl_file"]).parent.name)
 
     def test_reported_working_relocation_requires_explicit_evidence_and_exact_name(self) -> None:
         data = json.loads((ROOT / "catalogue" / "roles.json").read_text(encoding="utf-8-sig"))
