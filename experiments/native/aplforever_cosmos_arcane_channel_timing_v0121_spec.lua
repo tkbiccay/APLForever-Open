@@ -1,0 +1,92 @@
+-- COSMOS-ARCANE-CHANNEL-TIMING-v1. Passive pre-press cast/channel ledger; default vs bounded reaction.
+local loop=require("Game.harness.loop")
+local root=assert(os.getenv("APLFOREVER_ROOT"))
+local mode="released"
+local function read(path)
+ local f=assert(io.open(root.."/"..path,"rb"));local s=assert(f:read("*a"));f:close();return s
+end
+local roles={
+ {id="Mage_Arcane",stock=assert(require("Forever.helpers.mage_world").Arcane),apl={current=read("roles/Mage/Current/APL_Mage_Arcane_v1.0_Draft.txt"),candidate=read("roles/Mage/Candidates/APL_Mage_Arcane_v1.1_Draft.txt")},profiles={"shipped","current","candidate"}},
+}
+local offense={scorch=true,fire_blast=true,fireball=true,frostfire_bolt=true,pyroblast=true,arcane_blast=true,arcane_missiles=true,arcane_wrath=true,blizzard=true,frostbolt=true,ice_lance=true,cone_of_cold=true,lightning_bolt=true,chain_lightning=true,flame_shock=true,earth_shock=true,fire_nova=true}
+local majorKeys={arcane_power=true,presence_of_mind=true,cold_snap=true,elemental_mastery=true,read_ley_line=true,evocation=true,mana_tide_totem=true}
+local function trial(role,profile,seed,pct,plain,reaction)
+ local F=role.stock
+ local initial=F.WORLD.max*pct/100
+ local obs={}
+ for k,v in pairs(F.OBSERVE) do obs[k]=v end
+ if plain then obs.plainPower={[0]="always"} end
+ local C=setmetatable({OBSERVE=obs,WORLD=setmetatable({power=initial,targetLevel=-1,mobHealth=1e9},{__index=F.WORLD})},{__index=F})
+ local L=loop.new(C);local H=L.us
+ assert.are.same({},H.loadErrors);assert.are.same({},H.Hekili.Class.loadErrors or {})
+ if profile~="shipped" then
+  local lists,warnings=H.Hekili:ImportSimcAPL(role.id,"APLForever-Mana-Floor-Transfer-"..profile,role.apl[profile],C.PACK)
+  assert.is_table(lists.default);assert.is_table(lists.final_fallback)
+  assert.is_falsy((warnings or ""):find("Unsupported action",1,true));assert.is_falsy((warnings or ""):find("Unknown key",1,true))
+  H.Hekili.DB.profile.packs[C.PACK].lists=lists;H.Hekili:LoadScripts();H.Hekili:ReviewPacks()
+  for k in pairs(lists) do assert.is_true(H.Hekili:IsListActive(C.PACK,k),k) end
+ end
+ assert.are.same({},H.errors)
+ local major=pct==100
+ local t=H.Hekili.DB.profile.toggles
+ t.cooldowns.value=major;t.cooldowns.override=false;t.cooldowns.infusion=false
+ t.minor_cooldowns.value=false;t.minor_cooldowns.override=false
+ t.defensives.value=false;t.interrupts.value=false;t.movement.value=false
+ local v={raw=0,short=0,accepted=0,actual=0,major=0}
+ local installed=false
+ local function ledger(w,label,key,p)
+  local e=w.us;local ch=e.channel;local bar=H.ctl.casting;local client=H.ctl.channel
+  local rec=H.Hekili.Engine.Output.Primary.recs[1]
+  local aura=e.auras[400589]
+  local t=w.W.t
+  print("ARCANE_CAST_LEDGER",profile,seed,reaction,label,t,key or "none",e.castUntil or 0,e.gcdUntil or 0,ch and ch.spell or "none",ch and ch.ends or 0,ch and math.min(ch.t0+(ch.n+1)*ch.tick,ch.ends) or 0,ch and ch.n or 0,bar and bar[2]/1000-H.ctl.now or "none",client and client.spell or "none",client and client[2]/1000-H.ctl.now or "none",aura and aura.expires-t or 0,rec and rec.actionName or "none",rec and rec.delay or "none",p and tostring(p.clip) or "none",p and p.spell or "none",p and p.cost or "none",w.W.QUEUE)
+ end
+ local rr=loop.run(L,seed,{duration=90,reaction=reaction,on=function(w,_,time)
+  if time>=60 and time<=70 then ledger(w,"post_poll",nil,nil) end
+  if installed then return end;installed=true
+  local press=w.W.press
+  w.W.press=function(e,key,p)
+   local pre=w.W.res(e,p.pt)
+   if e==w.us and w.W.t>=loop.PULL then ledger(w,"pre_press",key,p) end
+   local ok,why=press(e,key,p)
+   if e==w.us and w.W.t>=loop.PULL then
+    if (p.cost or 0)>pre+1e-6 then v.short=v.short+1;print("MANA_TRANSFER_SHORT",mode,role.id,profile,seed,pct,plain,w.W.t,key,pre,p.cost) end
+    if ok then v.accepted=v.accepted+1;if majorKeys[key] then v.major=v.major+1 end
+    else v.raw=v.raw+1;if v.raw<=5 then print("MANA_TRANSFER_REFUSED",mode,role.id,profile,seed,pct,plain,w.W.t,key,why,pre,p.cost) end end
+   end
+   return ok,why
+  end
+ end},{{H=H}})
+ assert.are.equal(0,rr.errors);assert.are.equal(0,rr.raises)
+ assert.is_true(math.abs(rr.us.power0-initial)<1e-6)
+ local raw=0;for _,n in pairs(rr.refused or {}) do raw=raw+n end
+ assert.are.equal(raw,v.raw)
+ local keys={};for key,ids in pairs(C.IDS) do for _,id in ipairs(ids) do keys[id]=key end end
+ for _,ev in ipairs(rr.W.truth) do
+  if ev.kind=="cast" and ev.src==rr.us and ev.t>=loop.PULL and offense[keys[ev.spell]] then v.actual=v.actual+1 end
+ end
+ for _,ev in ipairs(rr.W.truth) do
+  if ev.src==rr.us and ev.t>=60 and ev.t<=70 and (ev.kind=="cast" or ev.kind=="castStart" or ev.kind=="castStop" or ev.kind=="channelStop") then
+   print("ARCANE_CAST_EVENT",profile,seed,reaction,ev.t,ev.kind,ev.spell or "none",ev.ends or ev.chanEnds or "none")
+  end
+ end
+ print("ARCANE_TIMING_WORLD",profile,seed,reaction,v.actual,v.accepted,v.raw,v.short,v.major,rr.us.power)
+ return v
+end
+describe("COSMOS-ARCANE-CHANNEL-TIMING-v1",function()
+ local role=roles[1]
+ for _,seed in ipairs({70533,80511,80521}) do
+  it("matched timing control "..seed,function()
+   for _,profile in ipairs(role.profiles) do
+    local a=trial(role,profile,seed,100,false,0)
+    local b=trial(role,profile,seed,100,false,0.2)
+    print("ARCANE_TIMING_MATCH",profile,seed,a.actual,b.actual,a.raw,b.raw,a.short,b.short,a.major,b.major)
+    assert.are.equal(0,a.short);assert.are.equal(0,b.short)
+    assert.is_true(a.actual>=4 and b.actual>=4)
+    if profile=="candidate" and seed==70533 then
+     assert.are.equal(1,a.raw,"original raw refusal must reproduce")
+    end
+   end
+  end)
+ end
+end)
