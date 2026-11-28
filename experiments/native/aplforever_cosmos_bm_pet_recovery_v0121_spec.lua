@@ -80,11 +80,25 @@ local function check(profile,resource,scenario,major,postUpkeep,costPins)
   H.Fire("SPELL_UPDATE_USABLE")
  end
  local now=H.ctl.now
+ local observations={}
  local function sample()
   now=now+0.2
   local ok,err=headless.cycle(H,now)
   assert.is_true(ok,tostring(err));assert.are.same({},H.errors)
-  return first(H)
+  local name=first(H)
+  if costPins then
+   local out=H.Hekili.Engine.Output.Primary
+   local rec=out.count>0 and out.recs[1]
+   local a=H.Hekili.Class.abilities[name]
+   local id=a and H.ns.VirtualState.KnownID(a.id)
+   local u=id and H.ctl.usable[id]
+   local delay=rec and rec.delay
+   local floor=rec and rec.floors and rec.floors.mana
+   local band=H.ns.VirtualState.Power(0,H.ctl.now)
+   print("BM_COST_TRACE",profile,resource,major,now,name,id or "unknown",u and tostring(u[1]) or "unset",u and tostring(u[2]) or "unset",delay or "unknown",floor or "unknown",band and band.lo or "unknown",band and band.hi or "unknown",rec and rec.script or "none")
+   observations[#observations+1]={name=name,delay=delay,id=id,short=u and u[2]}
+  end
+  return name
  end
  local before={sample(),sample(),sample()}
  -- Controlled observation transition only: no fabricated successful Call/Revive.
@@ -94,11 +108,8 @@ local function check(profile,resource,scenario,major,postUpkeep,costPins)
  if costPins then
   local band=H.ns.VirtualState.Power(0,H.ctl.now)
   print("BM_COST_BELIEF",profile,resource,major,band and band.lo or "unknown",band and band.hi or "unknown")
-  if profile~="shipped" and resource~="full" then
-   for _,samples in ipairs({before,after}) do
-    for _,a in ipairs(samples) do assert.is_falsy(paid[a],"explicit noMana paid action: "..a) end
-   end
-  end
+  -- Return diagnostics after all three profiles have executed, then enforce the original
+  -- strict safety assertion; no failure is waived merely because a delay is present.
  end
  if postUpkeep then
   if profile~="shipped" then
@@ -118,6 +129,17 @@ local function check(profile,resource,scenario,major,postUpkeep,costPins)
     assert.are.equal("bestial_wrath",after[1],"positive healthy-pet BW after observation")
     if scenario=="healthy" then assert.are.equal("bestial_wrath",before[1],"positive healthy-pet BW") end
    end
+  end
+  if costPins then
+   local violations={}
+   if resource~="full" then
+    for _,o in ipairs(observations) do
+     if paid[o.name] then
+      violations[#violations+1]=o.name..":delay="..tostring(o.delay)..":noMana="..tostring(o.short)
+     end
+    end
+   end
+   return violations
   end
   return
  end
@@ -167,7 +189,14 @@ describe("COSMOS-BM-PAID-FALLBACK-v1",function()
  for _,resource in ipairs({"full","zero","secret"}) do
   for _,major in ipairs({false,true}) do
    it(resource.." explicit cost pins Major="..tostring(major),function()
-    for _,profile in ipairs({"shipped","current","candidate"}) do check(profile,resource,"healthy",major,true,true) end
+    local violations={}
+    for _,profile in ipairs({"shipped","current","candidate"}) do
+     local v=check(profile,resource,"healthy",major,true,true)
+     if profile~="shipped" then
+      for _,a in ipairs(v) do violations[#violations+1]=profile..":"..a end
+     end
+    end
+    assert.are.same({},violations,"explicit noMana paid action; diagnostics include forecast delay")
    end)
   end
  end
