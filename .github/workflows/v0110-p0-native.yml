@@ -9,7 +9,7 @@ on:
       - ".github/workflows/v0110-p0-native.yml"
       - "docs/knowledge/engine/current-release.json"
       - "roles/Druid/Candidates/APL_Druid_Guardian_v1.5_Draft.txt"
-      - "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.2_Draft.txt"
+      - "roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.2_Draft.txt"
       - "experiments/native/aplforever_guardian_aggro_gate_v010_spec.lua"
       - "experiments/native/aplforever_bm_pet_reaction_v010_spec.lua"
       - "experiments/native/aplforever_bm_hha_v010_spec.lua"
@@ -42,7 +42,7 @@ jobs:
           test "$(git -C upstream/hekili rev-parse HEAD)" = "86b739cbc4e6afbcbc693c3790ee81197fc6234b"
           python project/scripts/validate_repository.py
           test -f project/roles/Druid/Candidates/APL_Druid_Guardian_v1.5_Draft.txt
-          test -f project/roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.2_Draft.txt
+          test -f project/roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.2_Draft.txt
       - name: Bootstrap exact v0.11.0 released Lua source
         working-directory: upstream/hekili
         run: make bootstrap
