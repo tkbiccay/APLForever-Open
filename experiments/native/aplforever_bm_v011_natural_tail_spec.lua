@@ -7,8 +7,8 @@ local hunter = require("Forever.helpers.hunter_world")
 local C = assert(hunter.BeastMasteryTurret)
 local root = assert(os.getenv("APLFOREVER_ROOT"))
 local files = {
-    working_ref = "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.1_Draft.txt",
-    candidate = "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.4_Draft.txt",
+    working_ref = "roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.1_Draft.txt",
+    candidate = "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt",
 }
 local function read(path)
     local f=assert(io.open(root.."/"..path,"rb"))
