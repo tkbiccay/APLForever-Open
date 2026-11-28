@@ -11,7 +11,7 @@ local function first(H)
  local out=assert(H.Hekili.Engine.Output.Primary)
  return out.count>0 and out.recs[1] and out.recs[1].actionName or "NO_ACTION"
 end
-local function check(profile,resource,scenario,major,postUpkeep)
+local function check(profile,resource,scenario,major,postUpkeep,costPins)
  local c=C.character()
  c.known[#c.known+1]=883;c.known[#c.known+1]=982
  assert.are.equal(0,c.power.type)
@@ -67,6 +67,18 @@ local function check(profile,resource,scenario,major,postUpkeep)
  elseif scenario=="absent-unavailable" then setPet(false,false,false,false,false)
  elseif scenario=="healthy" then setPet(true,true,false,false,false)
  else error("unknown scenario") end
+ -- Explicit isolated client affordability arm for every known paid action in the turret kit.
+ -- Costs are positive at every rank in pinned hunter_world.lua COST; no invented thresholds.
+ local paid={}
+ if costPins then
+  for _,key in ipairs({"aspect_of_the_hawk","aspect_of_the_beast","hunters_mark","rapid_fire","serpent_sting","arcane_shot","summon_hawk","aimed_shot","multi_shot","raptor_strike","mongoose_bite","strider_kick","wing_clip","immolation_trap","bestial_wrath","sniper_shot"}) do
+   paid[key]=true
+   for _,id in ipairs(C.IDS[key] or {}) do
+    H.ctl.usable[id]={resource=="full",resource~="full"}
+   end
+  end
+  H.Fire("SPELL_UPDATE_USABLE")
+ end
  local now=H.ctl.now
  local function sample()
   now=now+0.2
@@ -78,7 +90,16 @@ local function check(profile,resource,scenario,major,postUpkeep)
  -- Controlled observation transition only: no fabricated successful Call/Revive.
  setPet(true,true,false,false,false)
  local after={sample(),sample(),sample()}
- print(postUpkeep and "BM_POST_UPKEEP" or "BM_PET_COSMOS",profile,resource,scenario,major,table.concat(before,","),table.concat(after,","),"F1_ONLY")
+ print(costPins and "BM_COST_PINS" or postUpkeep and "BM_POST_UPKEEP" or "BM_PET_COSMOS",profile,resource,scenario,major,table.concat(before,","),table.concat(after,","),"F1_ONLY")
+ if costPins then
+  local band=H.ns.VirtualState.Power(0,H.ctl.now)
+  print("BM_COST_BELIEF",profile,resource,major,band and band.lo or "unknown",band and band.hi or "unknown")
+  if profile~="shipped" and resource~="full" then
+   for _,samples in ipairs({before,after}) do
+    for _,a in ipairs(samples) do assert.is_falsy(paid[a],"explicit noMana paid action: "..a) end
+   end
+  end
+ end
  if postUpkeep then
   if profile~="shipped" then
    for _,a in ipairs(before) do
@@ -136,6 +157,18 @@ describe("COSMOS-BM-POST-UPKEEP-BW-v1",function()
      for _,profile in ipairs({"shipped","current","candidate"}) do check(profile,resource,scenario,major,true) end
     end)
    end
+  end
+ end
+end)
+
+-- Causal observation counterfactual: only paid-action usability pins change from the previous arm.
+-- Secret+noMana is an explicit short-of-cost read, not a claim of exact hidden Mana.
+describe("COSMOS-BM-PAID-FALLBACK-v1",function()
+ for _,resource in ipairs({"full","zero","secret"}) do
+  for _,major in ipairs({false,true}) do
+   it(resource.." explicit cost pins Major="..tostring(major),function()
+    for _,profile in ipairs({"shipped","current","candidate"}) do check(profile,resource,"healthy",major,true,true) end
+   end)
   end
  end
 end)
