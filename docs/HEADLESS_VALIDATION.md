@@ -1,6 +1,10 @@
 # Headless-first release validation — exact evidence, not automatic approval
 
-**Source of truth:** 28 catalogue roles / 34 protected SHA-256 APL revisions on 19 November 2026; current external Hekili Forever release [v0.10.0](https://github.com/zmsl/hekili/releases/tag/v0.10.0) at `3c2cf3e32472cc807b1ba29d992fc13a273da8ee`. Our main responsibilities are **our custom APLs**, not upstream Hekili code.
+**Historical 19 November 2026 baseline:** 28 catalogue roles / 34 protected SHA-256 APL revisions; then-current external Hekili Forever release [v0.10.0](https://github.com/zmsl/hekili/releases/tag/v0.10.0) at `3c2cf3e32472cc807b1ba29d992fc13a273da8ee`. Our main responsibilities are **our custom APLs**, not upstream Hekili code.
+
+## Multiverse and Cosmos (28 November 2026)
+
+The existing headless system is now the [Multiverse laboratory](MULTIVERSE.md). Cosmos defines its fixed laws, scenario inputs, variation and observation boundaries. Use the existing current-release source-native fixtures and actual reports; no duplicate simulator or schema migration. For current status consult the [release record](knowledge/engine/current-release.json), [campaign ledger](knowledge/BREADTH_50_CAMPAIGN.md) and [portfolio](knowledge/APL_IMPROVEMENT_PORTFOLIO.md), not the historical examples below. Exact audit #141 measured 38/39 imports, one known protected Ret v1.0 incompatibility. 61 immutable revisions, 23 Supported/5 Blocked/0 Approved at 28 November checkpoint.
 
 ## What is now automated on every PR
 
