@@ -55,6 +55,9 @@ class NativeManifestTests(unittest.TestCase):
             ("v0.8.3", "v1.0"),
             ("v0.8.5", "v1.1"),
             ("v0.8.6", "v1.1"),
+            ("v0.9.0", "v1.1"),
+            ("v0.11.0", "v1.4"),
+            ("v0.12.1", "v1.4"),
         ):
             entries, verified = manifest.build_manifest(ROOT, source_release=version)
             selected = [entry for entry in entries if entry["apl_name"] == "Hunter_BeastMastery"]
@@ -92,28 +95,26 @@ class NativeManifestTests(unittest.TestCase):
 
 
     def test_unselected_newer_bm_candidate_does_not_replace_current(self) -> None:
-        """A new v1.2 Draft must not change the meaning of preferred_apl=null."""
+        """Owner-reported v1.4 is selected; later Draft does not auto-promote."""
         import copy
-
         data = json.loads((ROOT / "catalogue" / "roles.json").read_text(encoding="utf-8-sig"))
         hunter = copy.deepcopy(next(role for role in data["roles"]
                                     if role["apl_name"] == "Hunter_BeastMastery"))
-        self.assertIsNone(hunter["preferred_apl"])
+        self.assertEqual(hunter["preferred_apl"], hunter["protected_rollback_apl"])
+        self.assertEqual(hunter["last_working_apl"], hunter["protected_rollback_apl"])
+        self.assertIsNone(hunter["last_approved_apl"])
         candidate = copy.deepcopy(hunter["revisions"][-1])
-        candidate["revision"] = "v1.2"
-        candidate["apl_file"] = "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.2_Draft.txt"
+        candidate["revision"] = "v1.5"
+        candidate["apl_file"] = "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.5_Draft.txt"
         candidate["status"] = "Draft"
         hunter["revisions"].append(candidate)
-
-        chosen = manifest.select_revision(hunter, "v0.9.0")
-        self.assertEqual("v1.1", chosen["revision"])
-        self.assertEqual("roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.1_Draft.txt",
-                         chosen["apl_file"])
-
-        # A SPECIFIC manual preferred selection remains honoured; only
-        # accidental latest-revision selection is disallowed.
-        hunter["preferred_apl"] = candidate["apl_file"]
-        self.assertEqual("v1.2", manifest.select_revision(hunter, "v0.9.0")["revision"])
+        hunter["latest_revision"] = "v1.5"
+        for version in ("v0.11.0", "v0.12.1"):
+            chosen = manifest.select_revision(hunter, version)
+            self.assertEqual("v1.4", chosen["revision"])
+            self.assertEqual(hunter["protected_rollback_apl"], chosen["apl_file"])
+        self.assertEqual("v1.1", manifest.select_revision(hunter, "v0.9.0")["revision"])
+        self.assertEqual("v1.0", manifest.select_revision(hunter, "v0.8.2")["revision"])
 
     def test_historical_hunter_fallback_and_candidate_only_fail_closed(self) -> None:
         """Retain v0.8.2 archive compatibility; never silently select Candidates."""
@@ -122,7 +123,7 @@ class NativeManifestTests(unittest.TestCase):
                       if role["apl_name"] == "Hunter_BeastMastery")
         old = manifest.select_revision(hunter, "v0.8.2")
         self.assertEqual("v1.0", old["revision"])
-        self.assertIn("/Current/", old["apl_file"])
+        self.assertIn("/Archive/", old["apl_file"])
 
         candidate_only = {
             "apl_name": "Hunter_BeastMastery",

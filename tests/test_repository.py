@@ -87,25 +87,38 @@ class RepositoryValidationTests(unittest.TestCase):
         self.assertEqual(self.errors(), [])
 
     def test_unselected_newer_hunter_candidate_keeps_current_lifecycle(self) -> None:
-        # Regression: latest_revision must be a history/version pointer,
-        # NEVER a hidden approval or implicit Current selector.
-        import copy
         data = json.loads((ROOT / "catalogue" / "roles.json").read_text(encoding="utf-8-sig"))
         hunter = copy.deepcopy(next(r for r in data["roles"] if r["apl_name"] == "Hunter_BeastMastery"))
         current = next(item for item in hunter["revisions"] if "/Current/" in item["apl_file"])
-        candidates = [item for item in hunter["revisions"] if "/Candidates/" in item["apl_file"]]
-        latest = max(
-            hunter["revisions"],
-            key=lambda item: tuple(int(n) for n in item["revision"][1:].split(".")),
-        )
-        self.assertIsNone(hunter["preferred_apl"])
-        self.assertEqual(latest["revision"], hunter["latest_revision"])
-        self.assertIn(latest, candidates)
-        self.assertGreaterEqual(len(candidates), 1)
+        self.assertEqual("v1.4", current["revision"])
+        self.assertEqual("ReportedWorking", current["status"])
+        self.assertEqual(hunter["protected_rollback_apl"], current["apl_file"])
+        self.assertEqual(hunter["preferred_apl"], current["apl_file"])
+        self.assertEqual(hunter["last_working_apl"], current["apl_file"])
+        self.assertIsNone(hunter["last_approved_apl"])
+        candidate = copy.deepcopy(current)
+        candidate.update(revision="v1.5", status="Draft",
+                         apl_file="roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.5_Draft.txt")
+        hunter["revisions"].append(candidate)
+        hunter["latest_revision"] = "v1.5"
         self.assertEqual("Current", validator._lifecycle_folder(hunter, current))
-        for candidate in candidates:
-            self.assertEqual("Candidates", validator._lifecycle_folder(hunter, candidate))
-        self.assertEqual("Current", validator._lifecycle_folder(hunter, hunter["revisions"][0]))
+        self.assertEqual("Candidates", validator._lifecycle_folder(hunter, candidate))
+        for revision in hunter["revisions"][:-2]:
+            self.assertEqual("Archive", validator._lifecycle_folder(hunter, revision))
+
+    def test_reported_working_relocation_requires_explicit_evidence_and_exact_name(self) -> None:
+        data = json.loads((ROOT / "catalogue" / "roles.json").read_text(encoding="utf-8-sig"))
+        hunter = next(r for r in data["roles"] if r["apl_name"] == "Hunter_BeastMastery")
+        revision = copy.deepcopy(next(r for r in hunter["revisions"] if r["revision"] == "v1.4"))
+        origin, dest = Path(revision["relocated_from"]), Path(revision["apl_file"])
+        self.assertTrue(validator._status_relocation_name_allowed(origin, dest, revision))
+        self.assertFalse(validator._status_relocation_name_allowed(
+            Path(str(origin).replace("v1.4", "v1.3")), dest, revision))
+        no_evidence = copy.deepcopy(revision)
+        no_evidence["evidence"] = []
+        self.assertFalse(validator._status_relocation_name_allowed(origin, dest, no_evidence))
+        revision.pop("status_transition")
+        self.assertFalse(validator._status_relocation_name_allowed(origin, dest, revision))
 
     def test_real_repository_enforces_class_lifecycle_layout(self) -> None:
         failures, _ = validator.validate_repository(ROOT, check_git=False)
