@@ -16,7 +16,7 @@
 | Paladin_Protection | v1.0 8f1ba35a4663 | v1.1 | #132 merged 36 worlds; 75 actual charge spends, 11 depletions, 19 expiries; candidate lower final Mana; retain v1.0 |
 | Paladin_Retribution | v1.0 dcbfa7e6c9ba (protected, confirmed not importable) | v1.3 Draft | #138 exact compiler failure, v1.2/v1.3 clean combat 54 worlds; no current valid cast comparison. Urgent compatibility path: keep v1.0 hash, assess existing v1.2 vs shipped and full v1.3, never silently promote |
 | Priest_Shadow | v1.0 66ee308453ae | v1.0 | #121 merged 19/19 native, 54 worlds, all matched outcomes identical; effective toggle auto-enable verified; retain Current |
-| Rogue_Assassination | v1.0 f817fe4ab906 | v1.1 | Audit existing candidate measured benefit; improve or retain |
+| Rogue_Assassination | v1.0 f817fe4ab906 | v1.1 | #147 measured 36 worlds: 1503 repeated Garrote refusals→0 with natural loss plain observation; v1.1 mitigates stale belief, not root correction. Secret boundary retest pending; live cause unconfirmed; preserve v1.0 and v1.1 |
 | Rogue_Combat | v1.0 ff69f6d4baa3 | v1.1 | Audit existing candidate measured benefit; improve or retain |
 | Rogue_Subtlety | v1.0 3d5fa90ecfd4 | v1.1 | Audit existing candidate measured benefit; improve or retain |
 | Shaman_Elemental | v1.0 fd19fe1d83d9 | v1.0 | #123 measured 36 worlds: free low-Mana CL 1→21, all costs unchanged, three pairs fewer completions; retain, merged #123 (28/28 CI, 13/13 native) |
@@ -25,7 +25,7 @@
 | Warlock_Demonology | v1.0 067ae757344a (DEMO-006) | v1.0 | #130 merged Brand observability experiment, 16/16,24 worlds; retain exact reported working rollback; no speculative refresh |
 | Warlock_Destruction | v1.0 560235675b98 | v1.0 | #128 merged rank-aware Conflagrate,35 native tests/54 worlds; mixed, retain |
 | Warrior_Arms | v1.0 3bb923e9b071 | v1.2 | Measured v1.2 health safety, 17/17 native, merged #115; boss HP cost/live unproved |
-| Warrior_Fury | v1.0 bff9e4ecfac2 | v1.3 | Audit existing candidate measured benefit; improve or retain |
+| Warrior_Fury | v1.0 bff9e4ecfac2 | v1.3 | #143 measured v0.12.1 13/13,72 worlds: v1.0 Movement OFF flaw persists; v1.3 and +1/+2 alternatives raw0, mixed counts; retain v1.3 engineering option and immutable v1.0; no v1.4, live proof pending |
 | Warrior_Protection | v1.0 e97acd14bdeb | v1.1 | #136 merged 20/20,108 worlds; controlled charge lifecycle, stock zero block negative, no raw refusals; retain v1.0, no mitigation or throughput proof |
 
 Exact hashes and paths in [catalogue](../../catalogue/roles.json). 23 Supported; five healers blocked pending verified group-triage. Use the current catalogue rather than historical candidate counts; 24 Candidate files across supported roles at the 45/50 checkpoint. A candidate's existence is not an improvement. Rotate by risk; preserve DEMO rollback, keep co-P0 Guardian/BM and P1 Feral. No 23/23 improvement count inferred from candidate existence. Reconcile historical proof as part of substantive changes.

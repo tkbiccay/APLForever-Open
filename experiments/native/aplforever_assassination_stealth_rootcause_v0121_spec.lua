@@ -1,6 +1,7 @@
 -- Root cause discrimination: published v0.12.1 stock vs observed natural Stealth-loss event.
 -- No production APL/engine edits; controlled observation counterfactual, not live-client proof.
 local loop=require("Game.harness.loop")
+local fake=require("Game.State.helpers.fake_api")
 local stock=assert(require("Forever.helpers.rogue_world").Assassination)
 local root=assert(os.getenv("APLFOREVER_ROOT"))
 local f=assert(io.open(root.."/roles/Rogue/Current/APL_Rogue_Assassination_v1.0_Draft.txt","rb"))
@@ -77,7 +78,7 @@ local function run(profile,seed,energy,duration,lossEvent)
      print("ROGUE_CAUSE_LOSS",profile,lossEvent,seed,energy,t,key,power,seen)
      if lossEvent then
       -- Only the verified natural loss; no synthetic positive Stealth, cast, power or aura.
-      H.ctl.stealthed=false
+      H.ctl.stealthed=lossEvent=="secret" and fake.SECRET or false
       H.Fire("UPDATE_STEALTH")
       v.events=v.events+1
      end
@@ -171,6 +172,19 @@ describe("Assassination v0.12.1 natural loss-observation counterfactual",functio
     end
    end)
   end
+ end
+ for _,seed in ipairs({30417,30437,30461}) do
+  it("secret IsStealthed loss event; no unearned plain observation "..seed,function()
+   for _,profile in ipairs({"shipped","current","guarded"}) do
+    local s=run(profile,seed,25,100,"secret")
+    if profile=="guarded" then
+     assert.are.equal(0,s.major+s.driver+s.raw)
+     assert.is_true(s.follow>=3)
+    end
+    -- Secret may hand back to aura walk or retain stale belief; classify, don't force result.
+    print("ROGUE_SECRET_OUTCOME",profile,seed,s.events,s.falseUp,s.garroteRefused,s.follow)
+   end
+  end)
  end
  it("natural loss-event coverage; classify causal result without assuming it",function()
   print("ROGUE_CAUSE_COVERAGE",positive,fail,repair)
