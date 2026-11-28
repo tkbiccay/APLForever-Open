@@ -25,7 +25,7 @@
 | Warlock_Demonology | v1.0 067ae757344a (DEMO-006) | v1.0 | #130 merged Brand observability experiment, 16/16,24 worlds; retain exact reported working rollback; no speculative refresh |
 | Warlock_Destruction | v1.0 560235675b98 | v1.0 | #128 merged rank-aware Conflagrate,35 native tests/54 worlds; mixed, retain |
 | Warrior_Arms | v1.0 3bb923e9b071 | v1.2 | Measured v1.2 health safety, 17/17 native, merged #115; boss HP cost/live unproved |
-| Warrior_Fury | v1.0 bff9e4ecfac2 | v1.3 | Audit existing candidate measured benefit; improve or retain |
+| Warrior_Fury | v1.0 bff9e4ecfac2 | v1.3 | #143 measured v0.12.1 13/13,72 worlds: v1.0 Movement OFF flaw persists; v1.3 and +1/+2 alternatives raw0, mixed counts; retain v1.3 engineering option and immutable v1.0; no v1.4, live proof pending |
 | Warrior_Protection | v1.0 e97acd14bdeb | v1.1 | #136 merged 20/20,108 worlds; controlled charge lifecycle, stock zero block negative, no raw refusals; retain v1.0, no mitigation or throughput proof |
 
 Exact hashes and paths in [catalogue](../../catalogue/roles.json). 23 Supported; five healers blocked pending verified group-triage. Use the current catalogue rather than historical candidate counts; 24 Candidate files across supported roles at the 45/50 checkpoint. A candidate's existence is not an improvement. Rotate by risk; preserve DEMO rollback, keep co-P0 Guardian/BM and P1 Feral. No 23/23 improvement count inferred from candidate existence. Reconcile historical proof as part of substantive changes.
