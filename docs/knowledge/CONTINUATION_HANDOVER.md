@@ -28,3 +28,6 @@
 
 
 28 Nov #155 [198 worlds/99 matched pairs PASS](https://github.com/tkbiccay/APLForever-Open/actions/runs/46185575251): Combat12/12 affected protected worlds raw6006→0, offence0→686; Subtlety6/6 raw3453→0, offence0→172; all9 guarded Combat boss BF/AR restored/retained, Ghostly positive full3/stock7/plain7/secret7. Together #150 + #155:144 pairs,24 affected worlds restored,12462→0 raw refusals,1154 offensive casts restored. Scratch source only, not live or upstream release; preserve mitigations, Vanish/real ordering unverified. #154 merged 11f909a453a1503a68d7605330023054574ca7ed; phase-specific Maul audit still needed. #155 final CI pending. No APL edits/selection.
+
+
+28 Nov #156 [18/18,72 worlds](https://github.com/tkbiccay/APLForever-Open/actions/runs/46186148613): phase-aware earlier combat Maul rejected; v1.7→variant combat queues3→11, strikes3→4, cancels0→7, core392→390, all12 carry-in strikes unchanged, raw0. Default6 pairs parity; no v1.8/reserve reduction. Preserve v1.0/v1.7. #155 merged cb66a7eca377d8ee9762f5b30c7db591d4aa7a23; all three Rogue scratch source evidence, not released/live. #156 final CI pending. Next P0 BM pet/guardian interaction, independently verified queue/swing-time cost if revisiting Guardian; avoid unproductive reorder. No APL changes or promotions.
