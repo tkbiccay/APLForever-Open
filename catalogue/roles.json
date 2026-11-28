@@ -777,7 +777,7 @@
       "last_working_apl": null,
       "last_approved_apl": null,
       "shipped_default_apl": null,
-      "latest_revision": "v1.1",
+      "latest_revision": "v1.2",
       "limitations": [
         "Archived Survival ranged branch may be part of a legitimate melee-weave build; evaluate full-melee versus weaving by talents, swing timing and user intent.",
         "New unselected v1.1 pet upkeep candidate: actual successful Call/Revive and arrival still require in-game proof, source-world first-three icons are not accepted casts."
@@ -831,6 +831,37 @@
           "gear": null,
           "settings": "Standalone class-verified pet upkeep. No required manual Hekili settings; honour actual Lone Wolf talent and native Ability Require Toggle.",
           "caveat": "Unselected Draft. Full v0.11.0 native source tests 8/8 PASS across MM and SV in source pet-client-state and accepted normal-combat modes. No actual accepted pet summon/revive, arrival, pet damage, level 1–60, DPS or in-game validation."
+        },
+        {
+          "revision": "v1.2",
+          "apl_file": "roles/Hunter/Candidates/APL_Hunter_Survival_v1.2_Draft.txt",
+          "status": "Draft",
+          "sha256": "d8225bf9201d09a20430b4923a4b5b7f6f2b68d9d24f1eabbba58faa45b02213",
+          "min_source_release": "v0.12.1",
+          "evidence": [
+            "Exact in-memory full v1.1 + single dead-zone Hawk fallback, pinned v0.12.1 a4ca044512d7aacfdebca85cef617b1127115962. 36/36 native 144 worlds: https://github.com/tkbiccay/APLForever-Open/actions/runs/46194225237"
+          ],
+          "test_results": [
+            {
+              "kind": "native_in_memory_full_apl",
+              "source": "Hekili Forever v0.12.1 a4ca044512d7aacfdebca85cef617b1127115962",
+              "reference": "https://github.com/tkbiccay/APLForever-Open/actions/runs/46194225237",
+              "result": "PASS: 126 additional actual Hawk casts across12 positive matched SV worlds, raw0/short0 custom, L24 unlearned and 5/8yd boundary parity. Stored v1.2 byte equality and final full-file CI pending."
+            },
+            {
+              "kind": "native_stored_full_apl",
+              "source": "Hekili Forever v0.12.1 a4ca044512d7aacfdebca85cef617b1127115962",
+              "reference": "https://github.com/tkbiccay/APLForever-Open/actions/runs/46196498471",
+              "result": "PASS 36/36 native, 144 worlds, exact stored full v1.2 equality and hash verified; 126 additional actual Hawk casts across12 matched positive SV worlds, no custom raw or pre-press short failures, normal 5/8yd parity and L24 negative. 10/10 exact-head workflows green. Unknown/contradictory client observations and live proof NOT RUN."
+            }
+          ],
+          "rollback_reference": "roles/Hunter/Current/APL_Hunter_Survival_DPS_v1.0_Draft.txt",
+          "game_build": null,
+          "addon_version": "v0.12.1",
+          "talents": "Pinned Survival Melee source kit, source level24/25 truncation and level60; not actual player build",
+          "gear": "Source world only; synthetic pool inherited at lower levels",
+          "settings": "Standalone; no new settings. Major OFF tested in 144 worlds.",
+          "caveat": "Unselected full Draft. Exact stored full native 36/36, 144 worlds and 10/10 CI passed. Actual client unknown/contradictory range, actual pet recovery, actual Hawk damage and live proof remain unverified. Retain v1.1 temporarily as active comparator for range observation follow-up; no promotion."
         }
       ],
       "apl_name": "Hunter_Survival",
