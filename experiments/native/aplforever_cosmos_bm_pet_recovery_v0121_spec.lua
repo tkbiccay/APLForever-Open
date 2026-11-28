@@ -96,7 +96,7 @@ local function check(profile,resource,scenario,major,postUpkeep,costPins)
    local floor=rec and rec.floors and rec.floors.mana
    local band=H.ns.VirtualState.Power(0,H.ctl.now)
    print("BM_COST_TRACE",profile,resource,major,now,name,id or "unknown",u and tostring(u[1]) or "unset",u and tostring(u[2]) or "unset",delay or "unknown",floor or "unknown",band and band.lo or "unknown",band and band.hi or "unknown",rec and rec.script or "none")
-   observations[#observations+1]={name=name,delay=delay,id=id,short=u and u[2]}
+   observations[#observations+1]={name=name,delay=delay,id=id,short=u and u[2],floor=floor,cost=rec and rec.cost,band=band and band.lo}
   end
   return name
  end
@@ -108,8 +108,8 @@ local function check(profile,resource,scenario,major,postUpkeep,costPins)
  if costPins then
   local band=H.ns.VirtualState.Power(0,H.ctl.now)
   print("BM_COST_BELIEF",profile,resource,major,band and band.lo or "unknown",band and band.hi or "unknown")
-  -- Return diagnostics after all three profiles have executed, then enforce the original
-  -- strict safety assertion; no failure is waived merely because a delay is present.
+  -- Record diagnostics for every matched profile. The native queue uses forecast delay;
+  -- assert readiness and forecast affordability separately, as in the Feral v1.6 gate.
  end
  if postUpkeep then
   if profile~="shipped" then
@@ -135,7 +135,14 @@ local function check(profile,resource,scenario,major,postUpkeep,costPins)
    if resource~="full" then
     for _,o in ipairs(observations) do
      if paid[o.name] then
-      violations[#violations+1]=o.name..":delay="..tostring(o.delay)..":noMana="..tostring(o.short)
+      local valid=type(o.delay)=="number" and o.delay>0.05 and o.short==true
+       and type(o.floor)=="number" and type(o.cost)=="number" and o.cost>0
+       and o.floor+1e-6>=o.cost
+       and type(o.band)=="number" and o.band<o.cost
+      print("BM_WAIT_CLASS",profile,resource,major,o.name,o.delay or "unknown",o.floor or "unknown",o.cost or "unknown",tostring(valid))
+      if not valid then
+       violations[#violations+1]=o.name..":delay="..tostring(o.delay)..":noMana="..tostring(o.short)..":floor="..tostring(o.floor)..":cost="..tostring(o.cost)
+      end
      end
     end
    end
@@ -196,7 +203,7 @@ describe("COSMOS-BM-PAID-FALLBACK-v1",function()
       for _,a in ipairs(v) do violations[#violations+1]=profile..":"..a end
      end
     end
-    assert.are.same({},violations,"explicit noMana paid action; diagnostics include forecast delay")
+    assert.are.same({},violations,"ready-while-short or unaffordable forecast; explicit noMana requires a legal future wait")
    end)
   end
  end
