@@ -35,9 +35,9 @@ local function check(profile,resource,scenario,major,postUpkeep)
  t.cooldowns.value=major;t.cooldowns.override=false;t.cooldowns.infusion=false
  t.minor_cooldowns.value=false;t.minor_cooldowns.override=false;t.defensives.value=false;t.interrupts.value=false;t.movement.value=false
  H.ctl.inRange.target=true;H.ctl.level.target=60
- H.ctl.distance.target=12
- assert.is_true(H.Hekili.Engine.Subscribe("Primary",function() end))
  if postUpkeep then
+  H.ctl.distance.target=12
+  assert.is_true(H.Hekili.Engine.Subscribe("Primary",function() end))
   -- Exact plain fake-client aura row shape: pinned Game/harness/drive.lua @aura.
   -- Initial observed state, NOT a successful spell press or a write to APL belief.
   local function aura(id,duration)
@@ -54,6 +54,7 @@ local function check(profile,resource,scenario,major,postUpkeep)
  end
  H.ctl.combat=true;H.Fire("PLAYER_REGEN_DISABLED")
  H.Fire("PLAYER_TARGET_CHANGED")
+ if not postUpkeep then assert.is_true(H.Hekili.Engine.Subscribe("Primary",function() end)) end
  local function setPet(alive,exists,call,revive,noMana)
   H.ctl.exists.pet=exists;H.ctl.dead.pet=exists and not alive
   H.ctl.usable[883]={call,false};H.ctl.usable[982]={revive,noMana}
