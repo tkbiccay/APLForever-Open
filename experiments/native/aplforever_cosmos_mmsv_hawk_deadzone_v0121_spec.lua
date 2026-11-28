@@ -162,3 +162,89 @@ describe("COSMOS-SV-HAWK-BOUNDARY-v1",function()
   end
  end
 end)
+
+-- F1 independent client observations after upkeep; no completed casts claimed.
+describe("COSMOS-SV-HAWK-RANGE-OBS-v1",function()
+ local headless=require("Game.harness.headless")
+ local sp=specs[2]
+ local function client(profile,mode)
+  local C=sp.stock
+  local c=C.character()
+  local H=headless.new({character=c,pack=C.PACK})
+  assert.are.same({},H.loadErrors)
+  local lists,warnings=H.Hekili:ImportSimcAPL(sp.id,"APLForever-SV-Range-"..profile,sp.apl[profile],C.PACK)
+  assert.is_table(lists.default)
+  assert.is_falsy((warnings or ""):find("Unsupported action",1,true))
+  assert.is_falsy((warnings or ""):find("Unknown key",1,true))
+  H.Hekili.DB.profile.packs[C.PACK].lists=lists
+  H.Hekili:LoadScripts();H.Hekili:ReviewPacks()
+  assert.are.same({},H.errors)
+  local t=H.Hekili.DB.profile.toggles
+  t.cooldowns.value=false;t.cooldowns.override=false;t.cooldowns.infusion=false
+  t.minor_cooldowns.value=false;t.minor_cooldowns.override=false
+  t.defensives.value=false;t.interrupts.value=false;t.movement.value=false
+  H.ctl.distance.target=6
+  H.ctl.level.target=60;H.ctl.inRange.target=true
+  H.ctl.exists.pet=true;H.ctl.dead.pet=false
+  local function aura(id,duration)
+   return {name="Aura "..id,icon=0,spellId=id,applications=1,duration=duration,expirationTime=H.ctl.now+duration,sourceUnit="player",isFromPlayerOrPlayerPet=true}
+  end
+  H.ctl.auras.target.HARMFUL={aura(1130,120)}
+  H.Fire("PLAYER_TARGET_CHANGED");H.Fire("UNIT_AURA","target");H.Fire("UNIT_PET","player")
+  assert.is_true(H.Hekili.State:IsKnown("summon_hawk"))
+  local a=H.Hekili.Class.abilities.summon_hawk
+  local sid=assert(H.ns.VirtualState.KnownID(a.id))
+  H.ctl.usable[sid]={true,false}
+  H.ctl.cooldown[sid]={isActive=false,isOnGCD=false,startTime=0,duration=0}
+  if mode=="unknown" then
+   H.ctl.rangeLib="none" -- fake_api documented no bracket, spell range still observed at6
+  elseif mode=="out_of_range" then
+   -- Contradictory range input: bracket nominally near; Hawk rank explicitly outside.
+   -- Check observed predicates, not assumed geometry.
+   for _,id in ipairs(C.IDS.summon_hawk or {}) do H.ctl.ranges[id]={0,5} end
+  elseif mode=="cooldown" then
+   for _,key in ipairs({"summon_hawk","arcane_shot"}) do
+    for _,id in ipairs(C.IDS[key] or {}) do
+     H.ctl.cooldown[id]={isActive=true,isOnGCD=false,startTime=H.ctl.now,duration=6}
+    end
+   end
+  end
+  H.ctl.combat=true;H.Fire("PLAYER_REGEN_DISABLED")
+  H.Fire("SPELL_UPDATE_USABLE");H.Fire("SPELL_UPDATE_COOLDOWN")
+  assert.is_true(H.Hekili.Engine.Subscribe("Primary",function() end))
+  local seen={}
+  local now=H.ctl.now
+  for i=1,3 do
+   now=now+0.2
+   local ok,err=headless.cycle(H,now)
+   assert.is_true(ok,tostring(err));assert.are.same({},H.errors)
+   local out=H.Hekili.Engine.Output.Primary
+   local rec=out.count>0 and out.recs[1]
+   local state=H.Hekili.State
+   local v={name=rec and rec.actionName or "NO_ACTION",delay=rec and rec.delay or -1,
+    within=state.target.within5,outside=state.target.outside8,range=state.action.summon_hawk.in_range}
+   seen[#seen+1]=v
+   print("SV_HAWK_F1",profile,mode,i,v.name,v.delay,tostring(v.within),tostring(v.outside),tostring(v.range),sid)
+  end
+  return seen
+ end
+ for _,mode in ipairs({"known","unknown","out_of_range","cooldown"}) do
+  it("stored Survival post-upkeep range "..mode,function()
+   local old,new=client("candidate",mode),client("hawk",mode)
+   for i,v in ipairs(new) do
+    if mode=="known" then
+     assert.is_false(v.within);assert.is_false(v.outside);assert.is_true(v.range)
+     assert.are.equal("summon_hawk",v.name)
+    elseif mode=="unknown" then
+     assert.is_true(v.within);assert.is_true(v.outside)
+     assert.are.equal(old[i].name,v.name,"unknown bracket changed baseline recommendation")
+    elseif mode=="out_of_range" then
+     assert.is_false(v.range,"explicit Hawk range negative")
+     assert.is_true(v.name~="summon_hawk")
+    elseif mode=="cooldown" then
+     if v.name=="summon_hawk" then assert.is_true(v.delay>0.05,"cooldown displayed as ready") end
+    end
+   end
+  end)
+ end
+end)
