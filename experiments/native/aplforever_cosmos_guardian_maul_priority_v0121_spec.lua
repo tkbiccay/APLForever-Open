@@ -61,6 +61,40 @@ local function run(profile,seed,start,arm,mode)
    end
   end
   if installed then return end;installed=true
+  -- Passive truth-side accounting only. Never feed these values into the engine.
+  local emit=w.W.emit
+  local pendingTrace
+  local function traceEvent(ev)
+   local before=w.us.power
+   local queued=w.us.queued
+   local queuedCost=queued and queued.cost
+   local isMaul=ev.src==w.us and (ev.kind=="queue" or ev.kind=="strike" or ev.kind=="unqueue") and ev.spell==H.ns.VirtualState.KnownID(H.Hekili.Class.abilities.maul.id)
+   local result=emit(ev)
+   local after=w.us.power
+   if isMaul and ev.kind=="queue" then
+    assert.is_nil(pendingTrace,"overlapping Maul trace")
+    pendingTrace={t=ev.t,start=before,quote=queuedCost,up=0,down=0}
+    print("MAUL_LEDGER_OPEN",profile,seed,arm,mode,ev.t,before,queuedCost or "unknown")
+   elseif pendingTrace then
+    local delta=after-before
+    if isMaul and (ev.kind=="strike" or ev.kind=="unqueue") then
+     local q=pendingTrace
+     assert.is_true(math.abs(q.start+q.up-q.down-before)<1e-6,"queue-window resource conservation")
+     local due=ev.kind=="strike" and ev.cost or queuedCost
+     if ev.kind=="unqueue" then
+      assert.is_number(due,"repriced swing cost missing")
+      assert.is_true(before<due,"cancellation not explained by swing-time cost")
+     end
+     print("MAUL_LEDGER_CLOSE",profile,seed,arm,mode,q.t,ev.t,ev.kind,q.start,q.quote or "unknown",q.up,q.down,before,due or "unknown",after)
+     pendingTrace=nil
+    elseif math.abs(delta)>1e-9 then
+     if delta>0 then pendingTrace.up=pendingTrace.up+delta else pendingTrace.down=pendingTrace.down-delta end
+     print("MAUL_LEDGER_DELTA",profile,seed,arm,mode,pendingTrace.t,ev.t,ev.kind,ev.spell or 0,before,after,delta)
+    end
+   end
+   return result
+  end
+  w.W.emit=traceEvent
   local press=w.W.press
   w.W.press=function(e,key,p)
    local actual=e.power
