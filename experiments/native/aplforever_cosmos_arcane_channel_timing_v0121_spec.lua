@@ -1,7 +1,8 @@
 -- COSMOS-ARCANE-CHANNEL-TIMING-v1. Passive pre-press cast/channel ledger; default vs bounded reaction.
 local loop=require("Game.harness.loop")
 local root=assert(os.getenv("APLFOREVER_ROOT"))
-local mode="released"
+local mode=os.getenv("APLFOREVER_CAST_MODE") or "released"
+assert.is_true(mode=="released" or mode=="scratch")
 local function read(path)
  local f=assert(io.open(root.."/"..path,"rb"));local s=assert(f:read("*a"));f:close();return s
 end
@@ -32,7 +33,7 @@ local function trial(role,profile,seed,pct,plain,reaction)
  t.cooldowns.value=major;t.cooldowns.override=false;t.cooldowns.infusion=false
  t.minor_cooldowns.value=false;t.minor_cooldowns.override=false
  t.defensives.value=false;t.interrupts.value=false;t.movement.value=false
- local v={raw=0,short=0,accepted=0,actual=0,major=0}
+ local v={raw=0,short=0,accepted=0,actual=0,major=0,tie=0,other=0}
  local installed=false
  local function ledger(w,label,key,p)
   local e=w.us;local ch=e.channel;local bar=H.ctl.casting;local client=H.ctl.channel
@@ -48,7 +49,14 @@ local function trial(role,profile,seed,pct,plain,reaction)
   w.W.press=function(e,key,p)
    local pre=w.W.res(e,p.pt)
    if e==w.us and w.W.t>=loop.PULL then ledger(w,"pre_press",key,p) end
+   local delta=(e.castUntil or 0)-w.W.t
+   local ended=not e.hardSpell and not e.channel
    local ok,why=press(e,key,p)
+   if e==w.us and w.W.t>=loop.PULL and not ok then
+    local tied=why=="casting" and ended and delta>0 and delta<=loop.TIE
+    if tied then v.tie=v.tie+1 else v.other=v.other+1 end
+    print("ARCANE_CAST_REFUSAL_CLASS",mode,profile,seed,reaction,key,why,string.format("%.17g",delta),tostring(ended),tostring(tied))
+   end
    if e==w.us and w.W.t>=loop.PULL then
     if (p.cost or 0)>pre+1e-6 then v.short=v.short+1;print("MANA_TRANSFER_SHORT",mode,role.id,profile,seed,pct,plain,w.W.t,key,pre,p.cost) end
     if ok then v.accepted=v.accepted+1;if majorKeys[key] then v.major=v.major+1 end
@@ -70,7 +78,7 @@ local function trial(role,profile,seed,pct,plain,reaction)
    print("ARCANE_CAST_EVENT",profile,seed,reaction,ev.t,ev.kind,ev.spell or "none",ev.ends or ev.chanEnds or "none")
   end
  end
- print("ARCANE_TIMING_WORLD",profile,seed,reaction,v.actual,v.accepted,v.raw,v.short,v.major,rr.us.power)
+ print("ARCANE_TIMING_WORLD",mode,profile,seed,reaction,v.actual,v.accepted,v.raw,v.short,v.major,rr.us.power,v.tie,v.other)
  return v
 end
 describe("COSMOS-ARCANE-CHANNEL-TIMING-v1",function()
@@ -79,12 +87,18 @@ describe("COSMOS-ARCANE-CHANNEL-TIMING-v1",function()
   it("matched timing control "..seed,function()
    for _,profile in ipairs(role.profiles) do
     local a=trial(role,profile,seed,100,false,0)
-    local b=trial(role,profile,seed,100,false,0.2)
-    print("ARCANE_TIMING_MATCH",profile,seed,a.actual,b.actual,a.raw,b.raw,a.short,b.short,a.major,b.major)
-    assert.are.equal(0,a.short);assert.are.equal(0,b.short)
-    assert.is_true(a.actual>=4 and b.actual>=4)
-    if profile=="candidate" and seed==70533 then
-     assert.are.equal(1,a.raw,"original raw refusal must reproduce")
+    assert.are.equal(0,a.short);assert.is_true(a.actual>=4)
+    if mode=="released" then
+     local b=trial(role,profile,seed,100,false,0.2)
+     print("ARCANE_TIMING_MATCH",profile,seed,a.actual,b.actual,a.raw,b.raw,a.short,b.short,a.major,b.major)
+     assert.are.equal(0,b.short);assert.is_true(b.actual>=4)
+     if (profile=="candidate" and seed==70533) or (profile=="current" and seed==80521) then
+      assert.are.equal(1,a.raw,"original raw refusal must reproduce")
+      assert.are.equal(1,a.tie,"completed cast clock tie hypothesis")
+      assert.are.equal(0,a.other)
+     end
+    else
+     assert.are.equal(0,a.raw,"scratch must eliminate raw refusal")
     end
    end
   end)
