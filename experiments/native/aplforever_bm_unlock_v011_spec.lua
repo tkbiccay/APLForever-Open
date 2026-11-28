@@ -9,8 +9,8 @@ local stock = assert(require("Forever.helpers.hunter_world").BeastMasteryTurret)
 local root = assert(os.getenv("APLFOREVER_ROOT"))
 local learn = ws.learn("HUNTER")
 local files = {
-    current = "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.1_Draft.txt",
-    v14 = "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.4_Draft.txt",
+    current = "roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.1_Draft.txt",
+    v14 = "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt",
 }
 local levels = { 10, 24, 25, 40, 60 }
 local distances = { 6, 12 }

@@ -6,7 +6,7 @@ local headless=require("Game.harness.headless")
 local hunter=require("Forever.helpers.hunter_world")
 local C=assert(hunter.BeastMasteryTurret)
 local root=assert(os.getenv("APLFOREVER_ROOT"))
-local f=assert(io.open(root.."/roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.3_Draft.txt","rb"))
+local f=assert(io.open(root.."/roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.3_Draft.txt","rb"))
 local baseline=assert(f:read("*a"));f:close()
 local function replace(s,a,b)
     local i=assert(s:find(a,1,true),"missing expected exact source line")
@@ -22,7 +22,7 @@ variant=replace(variant,
 
 -- The NEW full v1.4 file must equal exactly the pre-verified in-memory
 -- experiment, including all other actions, abilities, lists and final tail.
-local candidateFile=assert(io.open(root.."/roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.4_Draft.txt","rb"))
+local candidateFile=assert(io.open(root.."/roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt","rb"))
 local actual=assert(candidateFile:read("*a"));candidateFile:close()
 assert.are.equal(variant,actual,
     "Stored BM v1.4 must match two source-tested Revive guards ONLY")

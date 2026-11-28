@@ -4,7 +4,7 @@ on:
     paths:
       - ".github/workflows/bm-v0110-three-fights-6yd.yml"
       - "experiments/native/aplforever_bm_v13_three_fights_6yd_v011_spec.lua"
-      - "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.3_Draft.txt"
+      - "roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.3_Draft.txt"
   workflow_dispatch:
 permissions:
   contents: read

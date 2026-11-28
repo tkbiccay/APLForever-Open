@@ -6,8 +6,8 @@ local hunter=require("Forever.helpers.hunter_world")
 local stock=assert(hunter.BeastMasteryTurret)
 local root=assert(os.getenv("APLFOREVER_ROOT"))
 local paths={
- current="roles/Hunter/Current/APL_Hunter_BeastMastery_v1.1_Draft.txt",
- candidate="roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.4_Draft.txt",
+ current="roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.1_Draft.txt",
+ candidate="roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt",
 }
 local content=setmetatable({
  WORLD=setmetatable({distance=12,mobHealth=1000000000},{__index=stock.WORLD})
