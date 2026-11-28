@@ -123,6 +123,22 @@ def _baseline_catalogue(root: Path) -> tuple[dict[str, Any] | None, str | None, 
         return None, baseline_ref, "prior catalogue baseline is malformed"
 
 
+def _status_relocation_name_allowed(origin: Path, path: Path, revision: dict[str, Any]) -> bool:
+    """Allow only an explicit reported-working designation; bytes still checked independently."""
+    if origin.name == path.name:
+        return True
+    transition = revision.get("status_transition")
+    return (isinstance(transition, dict)
+            and transition.get("from") == "Draft"
+            and transition.get("to") == "ReportedWorking"
+            and revision.get("status") == "ReportedWorking"
+            and bool(transition.get("date")) and bool(transition.get("basis"))
+            and path.name.endswith("_ReportedWorking.txt")
+            and origin.name == path.name.replace("_ReportedWorking.txt", "_Draft.txt")
+            and any(isinstance(e, dict) and e.get("kind") == "reported" and e.get("reference")
+                    for e in revision.get("evidence", [])))
+
+
 def _lifecycle_folder(role: dict[str, Any], revision: dict[str, Any]) -> str:
     """The selected testing profile is Current, not necessarily Approved."""
     protected = role.get("protected_rollback_apl")
@@ -266,8 +282,11 @@ def validate_repository(
                     or (enforce_layout and path.parent.as_posix() != expected_dir)
                     or (not enforce_layout and path.parent.as_posix() not in {"roles", expected_dir})):
                 errors.append(f"{rev_label}: non-canonical APL filename/layout {path_value!r}; expected {expected_dir}")
-            moved_from = revision.get("relocated_from")
-            if moved_from is not None:
+            history = revision.get("relocation_history", [])
+            if not isinstance(history, list):
+                errors.append(f"{rev_label}: relocation_history must be an array")
+                history = []
+            for moved_from in ([revision["relocated_from"]] if revision.get("relocated_from") is not None else []) + history:
                 origin = Path(moved_from) if isinstance(moved_from, str) else Path(".")
                 prior_dir = origin.parent.parts
                 prior_allowed = (prior_dir == ("roles",) or
@@ -275,7 +294,8 @@ def validate_repository(
                                   prior_dir[1] == role.get("class") and
                                   prior_dir[2] in {"Current", "Candidates", "Checkpoints", "Archive"}))
                 if (not isinstance(moved_from, str) or origin.is_absolute()
-                        or ".." in origin.parts or not prior_allowed or origin.name != path.name):
+                        or ".." in origin.parts or not prior_allowed
+                        or not _status_relocation_name_allowed(origin, path, revision)):
                     errors.append(f"{rev_label}: invalid relocated_from provenance: {moved_from!r}")
             if status == "Approved" and isinstance(revision.get("purity_review"), str) and revision["purity_review"].startswith("Required:"):
                 errors.append(f"{rev_label}: APL with unresolved spec/role purity review cannot be Approved")
@@ -428,8 +448,10 @@ def validate_repository(
                     if current_path != prior_path:
                         # One explicit path-only migration: same role, revision,
                         # basename, catalogue SHA-256 and original Git blob.
-                        if (revision.get("relocated_from") != prior_path
-                                or Path(current_path).name != Path(prior_path).name
+                        history = revision.get("relocation_history", [])
+                        origins = [revision.get("relocated_from")] + (history if isinstance(history, list) else [])
+                        if (prior_path not in origins
+                                or not _status_relocation_name_allowed(Path(prior_path), Path(current_path), revision)
                                 or revision.get("sha256") != prior.get("sha256")):
                             errors.append(f"Git baseline: unverified relocation of protected APL: {prior_path}")
                             continue

@@ -44,9 +44,9 @@ class AplLifecycleTests(unittest.TestCase):
         stale = set()
         for role in self.roles:
             for row in role["revisions"]:
-                prior = row.get("relocated_from")
-                if prior and len(Path(prior).parts) == 4 and prior != row["apl_file"] and not (ROOT / prior).exists():
-                    stale.add(prior)
+                for prior in [row.get("relocated_from"), *row.get("relocation_history", [])]:
+                    if prior and len(Path(prior).parts) == 4 and prior != row["apl_file"] and not (ROOT / prior).exists():
+                        stale.add(prior)
         files = []
         for directory in ("scripts", "tests", "experiments", ".github/workflows"):
             files.extend(p for p in (ROOT / directory).rglob("*")

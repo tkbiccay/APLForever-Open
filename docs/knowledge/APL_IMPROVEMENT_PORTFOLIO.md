@@ -7,7 +7,7 @@
 | Druid_Balance | v1.0 1cf83328f343 | v1.0 | Retain v1.0 after #33: 60 worlds, late Insect eliminated but one medium fight regressed; no consistent gain; revisit estimate confidence and AoE |
 | Druid_Feral | v1.6 701838368217 (owner-selected engineering baseline; v1.0 historical Archive) | v1.6 Draft | v1.5 measured Barkskin merged #116; owner-requested v1.6 merged #122, icons10/10 + combat10/10 (40 worlds), 9–14 follow-ons, raw0; live gate pending |
 | Druid_Guardian | v1.0 f386e158a5e2 | v1.6 | P0 #114 measured v1.6; #124 solo stealth 11/12 initial, missing off-form Mana hypothesis under retest; live gate pending |
-| Hunter_BeastMastery | v1.1 a9d752c5e6cd | v1.4 | P0 scoped v0.12.1 native candidate evidence #114; live gate pending |
+| Hunter_BeastMastery | v1.4 718182dca05b (owner-reported working) | v1.4 ReportedWorking | Protected Current, v1.0–v1.3 Archive. Prior v0.11 native tests and v0.12.1 P0 evidence retained; exact client context and live gates pending. Develop v1.5 separately. |
 | Hunter_Marksmanship | v1.0 43c78f4517f2 | v1.1 | Audit existing candidate measured benefit; improve or retain |
 | Hunter_Survival | v1.0 e58fe21c311c | v1.1 | Audit existing candidate measured benefit; improve or retain |
 | Mage_Arcane | v1.0 d89600259308 | v1.1 Draft | Measured explicit Fire Blast range guard: 1488→0 strict test-oracle refuses, 0→64 offensive, near parity; stored 13/13 and merged #119 |
