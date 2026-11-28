@@ -41,6 +41,13 @@ local function trial(profile,seed,lane,adapter)
   mobDamage={2,3},mobHealth=1e9,power=lane.rage,targetLevel=60,
   script=function(W,e)
    if stockWorld.script then stockWorld.script(W,e) end
+   -- Separate diagnostic context only; both arms have identical nonzero rates.
+   -- Released entities.lua defaults to block=0. This 25% stress rate is NOT
+   -- a claim of actual Shield Block chance, gear, mitigation or damage.
+   if lane.blockStress then
+    assert.are.equal(0,e.avoid.block)
+    e.avoid.block=0.25
+   end
    local previous=e.took
    e.took=function(world,src,act,...)
     local a=e.auras[auraId]
@@ -173,25 +180,44 @@ local function trial(profile,seed,lane,adapter)
  return v
 end
 describe("Warrior Shield Block two-charge batch lifetime versus released world",function()
- local applied,spent,depleted,expiry,stockOne,stockBlockNoSpend=0,0,0,0,0,0
- for _,seed in ipairs({30417,30437,30461}) do
-  for _,lane in ipairs({{name="one-full",attackers=1,rage=100},{name="three-full",attackers=3,rage=100},{name="three-zero",attackers=3,rage=0}}) do
-   it(("seed %d %s"):format(seed,lane.name),function()
-    for _,profile in ipairs({"shipped","current","candidate"}) do
-     local a=trial(profile,seed,lane,false)
-     local b=trial(profile,seed,lane,true)
-     if profile=="candidate" then
-      applied=applied+b.applied;spent=spent+b.spends;depleted=depleted+b.depleted;expiry=expiry+b.expiry
-      stockOne=stockOne+a.stockOne;stockBlockNoSpend=stockBlockNoSpend+a.stockBlockNoSpend
+ local totals={stock={applied=0,spent=0,depleted=0,expiry=0,stockOne=0,stockBlockNoSpend=0,blocks=0},
+  stress={applied=0,spent=0,depleted=0,expiry=0,stockOne=0,stockBlockNoSpend=0,blocks=0}}
+ for _,stress in ipairs({false,true}) do
+  for _,seed in ipairs({30417,30437,30461}) do
+   for _,lane in ipairs({{name="one-full",attackers=1,rage=100},{name="three-full",attackers=3,rage=100},{name="three-zero",attackers=3,rage=0}}) do
+    lane.blockStress=stress
+    lane.name=lane.name..(stress and "-stress" or "-stock")
+    it(("seed %d %s"):format(seed,lane.name),function()
+     for _,profile in ipairs({"shipped","current","candidate"}) do
+      local a=trial(profile,seed,lane,false)
+      local b=trial(profile,seed,lane,true)
+      if not stress then
+       assert.are.equal(0,a.blocks+b.blocks,"released zero-block control changed")
+      end
+      if profile=="candidate" then
+       local t=totals[stress and "stress" or "stock"]
+       t.applied=t.applied+b.applied;t.spent=t.spent+b.spends
+       t.depleted=t.depleted+b.depleted;t.expiry=t.expiry+b.expiry
+       t.stockOne=t.stockOne+a.stockOne;t.stockBlockNoSpend=t.stockBlockNoSpend+a.stockBlockNoSpend
+       t.blocks=t.blocks+a.blocks+b.blocks
+      end
      end
-    end
-   end)
+    end)
+   end
   end
  end
- it("actual charge-state opportunity: classify missing positive evidence as blocked",function()
-  print("W46_COVERAGE",applied,spent,depleted,expiry,stockOne,stockBlockNoSpend)
-  assert.is_true(applied>0 and stockOne>0,"no paired cast/application opportunity")
-  assert.is_true(spent>0 and stockBlockNoSpend>0,"no natural incoming block spend opportunity")
-  assert.is_true(depleted>0 and expiry>0,"no separate early depletion and natural expiry; blocked")
+ it("released zero-block control confirms missing charge opportunity",function()
+  local t=totals.stock
+  print("W46_STOCK_COVERAGE",t.applied,t.spent,t.depleted,t.expiry,t.stockOne,t.stockBlockNoSpend,t.blocks)
+  assert.is_true(t.applied>0 and t.stockOne>0)
+  assert.are.equal(0,t.spent+t.depleted+t.stockBlockNoSpend+t.blocks)
+  assert.is_true(t.expiry>0)
+ end)
+ it("controlled rate exercises natural RNG blocks, spend, depletion and expiry",function()
+  local t=totals.stress
+  print("W46_STRESS_COVERAGE",t.applied,t.spent,t.depleted,t.expiry,t.stockOne,t.stockBlockNoSpend,t.blocks)
+  assert.is_true(t.applied>0 and t.stockOne>0,"no paired cast/application opportunity")
+  assert.is_true(t.spent>0 and t.stockBlockNoSpend>0,"no natural incoming block spend opportunity")
+  assert.is_true(t.depleted>0 and t.expiry>0,"no separate early depletion and natural expiry; blocked")
  end)
 end)
