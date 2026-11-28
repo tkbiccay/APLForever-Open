@@ -1,0 +1,63 @@
+name: "Multiverse — Shank source-model root-cause counterfactual"
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/cosmos-shank-model-v0121.yml"
+      - "experiments/native/shank_model_counterfactual.py"
+      - "docs/Tests_Cosmos_Shank_Model_v0121.md"
+      - "experiments/native/aplforever_assassination_stealth_rootcause_v0121_spec.lua"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  causal-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: project
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: zmsl/hekili
+          ref: a4ca044512d7aacfdebca85cef617b1127115962
+          path: upstream/hekili
+          persist-credentials: false
+      - name: Verify immutable comparators and exact released source
+        run: |
+          test "$(git -C upstream/hekili rev-parse HEAD)" = "a4ca044512d7aacfdebca85cef617b1127115962"
+          test "$(git -C project hash-object experiments/native/aplforever_assassination_stealth_rootcause_v0121_spec.lua)" = "711e2aefbbd305a7dd09071533b08e08e4bc7761"
+          python project/scripts/validate_repository.py
+      - name: Bootstrap
+        working-directory: upstream/hekili
+        run: make bootstrap
+      - name: Released control (45 worlds)
+        working-directory: upstream/hekili
+        env:
+          APLFOREVER_ROOT: ${{ github.workspace }}/project
+        run: |
+          set -o pipefail
+          cp "$APLFOREVER_ROOT/experiments/native/aplforever_assassination_stealth_rootcause_v0121_spec.lua" tests/Forever/aplforever_shank_model_probe_spec.lua
+          .lua/bin/busted --verbose tests/Forever/aplforever_shank_model_probe_spec.lua | tee "$RUNNER_TEMP/shank-stock.log"
+      - name: Apply single test-only source line
+        run: python project/experiments/native/shank_model_counterfactual.py --apply upstream/hekili
+      - name: Model-only intervention (45 matched worlds)
+        working-directory: upstream/hekili
+        env:
+          APLFOREVER_ROOT: ${{ github.workspace }}/project
+        run: |
+          set -o pipefail
+          .lua/bin/busted --verbose tests/Forever/aplforever_shank_model_probe_spec.lua | tee "$RUNNER_TEMP/shank-model.log"
+      - name: Compare exact matched outputs
+        run: python project/experiments/native/shank_model_counterfactual.py --compare "$RUNNER_TEMP/shank-stock.log" "$RUNNER_TEMP/shank-model.log"
+      - name: Preserve raw counterfactual logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shank-model-counterfactual-logs
+          path: |
+            ${{ runner.temp }}/shank-stock.log
+            ${{ runner.temp }}/shank-model.log
+          if-no-files-found: warn
+          retention-days: 14

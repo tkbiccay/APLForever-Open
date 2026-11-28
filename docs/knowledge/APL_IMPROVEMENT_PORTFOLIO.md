@@ -6,8 +6,8 @@
 |---|---|---|---|
 | Druid_Balance | v1.0 1cf83328f343 | v1.0 | Retain v1.0 after #33: 60 worlds, late Insect eliminated but one medium fight regressed; no consistent gain; revisit estimate confidence and AoE |
 | Druid_Feral | v1.6 701838368217 (owner-selected engineering baseline; v1.0 historical Archive) | v1.6 Draft | v1.5 measured Barkskin merged #116; owner-requested v1.6 merged #122, icons10/10 + combat10/10 (40 worlds), 9–14 follow-ons, raw0; live gate pending |
-| Druid_Guardian | v1.0 f386e158a5e2 | v1.7 Draft | #124 opener/paid shift; #140 measured 48 worlds, combined Barkskin gates pass, mixed solo action counts; merged and pending live, retain v1.0 |
-| Hunter_BeastMastery | v1.4 718182dca05b (owner-reported working) | v1.5 Draft | #139 merged 45 worlds: generic remains latest, potential recovery exposure34→21 but Hawk112→109, offensive219→214; retain v1.4, no unsafe earliest-expiry guard |
+| Druid_Guardian | v1.0 f386e158a5e2 | v1.7 Draft | #140 48 worlds stealth/defence; #153 18/18,54 worlds power bands restore5 paid Maul strikes vs0 default, core128→124, raw0. Observation contributes, mixed throughput; no live/library guarantee; retain v1.0 |
+| Hunter_BeastMastery | v1.4 718182dca05b (owner-reported working) | v1.5 Draft | #139 earliest-expiry ambiguity, mixed performance; #152 18/18,54 worlds L24/25 reserve bypass verified, L25 quarter Hawk28→30, offence71→71, end Mana mixed; raw0 both. Retain v1.4, v1.5 unselected |
 | Hunter_Marksmanship | v1.0 43c78f4517f2 | v1.1 | Audit existing candidate measured benefit; improve or retain |
 | Hunter_Survival | v1.0 e58fe21c311c | v1.1 | Audit existing candidate measured benefit; improve or retain |
 | Mage_Arcane | v1.0 d89600259308 | v1.1 Draft | Measured explicit Fire Blast range guard: 1488→0 strict test-oracle refuses, 0→64 offensive, near parity; stored 13/13 and merged #119 |
