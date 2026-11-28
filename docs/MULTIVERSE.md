@@ -1,10 +1,29 @@
-# Multiverse — the APLForever combat laboratory
+# APLForever Omniverse — Multiverse laboratory and Cosmos contract
 
 Owner naming and design direction, 28 November 2026. **Multiverse** is our existing source-pinned headless research, simulation, counterfactual and regression laboratory; **Cosmos** is its versioned, reproducible world/scenario specification: fixed laws, initial conditions, explicitly varied parameters and observation model. APLForever remains the project; Hekili Forever remains the independent upstream engine. No new runtime dependency, AI model, game emulator or GPU requirement.
 
+## Omniverse engineering ecosystem
+
+**Omniverse** is our umbrella name for the integrated engineering workflow, not another simulation engine. APLForever is the project and its standalone APLs are the product. Our objective is Quadruple-A quality: highly optimised, accurate, responsive, adaptive, robust PvE rotations that perform well within real Forever mechanics and observable state. This is an engineering aspiration, not a new certification or a promise of theoretical maximum DPS.
+
+| Ecosystem component | Existing implementation / responsibility |
+| --- | --- |
+| Research and knowledge | Source-pinned mechanics, multiple independent Forever guides, shipped reference and prior evidence; catalogue and transfer index |
+| Cosmos | Reusable scenario specification: Laws, Constants, Variables, Constraints, Unknowns; exact released source, fixture and observation assumptions |
+| Multiverse | Existing source-native test orchestration, controlled comparisons, counterfactuals, regression and evaluation |
+| Universe / World | Independent instantiated combat environment with specified conditions |
+| Agent | One full standalone APL policy (default, protected/working, candidate or in-memory hypothesis) |
+| Episode | One executed test attempt in a world; count completed executions, not planned or simultaneous runs |
+| Event timeline | Timestamped truth/observation/recommendation/action trace; actual cast is distinct from accepted request |
+| Experimental timelines | Tracked Git branches and PRs, parallel where efficient; never abandon; main is the canonical development timeline |
+| Evaluation and refinement | Safety/castability, progression, stability, efficiency and role-appropriate measured performance; causal isolation, risk-scoped repeated review, cross-role transfer with proof |
+| Consolidation and live validation | Protected-main publication of justified work, exact rollbacks; real Azeroth testing and explicit owner approval separate |
+
+The six-pass workflow remains authoritative; Omniverse connects rather than replaces it. No arbitrary pass, episode or branch quota. Use existing code, tests, data and records; do not rename every path, build a duplicate harness, add mandatory runtime settings, introduce a GPU dependency or divert APL development into architecture churn. A scope change or new external engine remains an owner decision.
+
 ## Inspiration and limits
 
-Inspired by [NVIDIA Cosmos](https://www.nvidia.com/en-us/ai/cosmos/) and [NVIDIA's simulation-to-real gap guidance](https://perspectives.nvidia.com/synthethic-data-generation/minimizing-sim-to-real-gap-nvidia-synthetic-data/), not affiliated with NVIDIA and not using its models. We refine human-readable deterministic APLs using controlled source-native experiments and feedback, not neural-network training. Existing Hekili native fixtures are deliberately partial approximations of Azeroth. Never call this a full digital twin, calibrated damage simulator or replacement for gameplay. A combat world is one execution with a specific configuration; matched worlds are not necessarily simultaneous or independently sampled. Count actual completed executions, not merely planned configurations.
+Inspired by NVIDIA Omniverse and Cosmos simulation-first engineering concepts; not affiliated with NVIDIA and not using its models. We refine human-readable deterministic APLs using controlled source-native experiments and feedback, not neural-network training. Existing Hekili native fixtures are deliberately partial approximations of Azeroth. Never call this a full digital twin, calibrated damage simulator or replacement for gameplay. A combat world is one execution with a specific configuration; matched worlds are not necessarily simultaneous or independently sampled. Count actual completed executions, not merely planned configurations.
 
 ## Vocabulary
 

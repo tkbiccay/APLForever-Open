@@ -62,9 +62,9 @@ See our [project priorities](docs/PROJECT_PRIORITIES.md) and [AI-first working m
 
 **Workflow:** make a short-lived review/CI branch → check hashes, import and relevant source-native tests → merge safe work (including **unselected Draft Candidates**) into protected `main` → [automatic safe cleanup of merged branches](.github/workflows/safe-merged-branch-cleanup.yml). Promoting a Candidate into `Current` or `Approved` is an entirely separate, explicit evidence-backed action. Never do routine development on historical merged branches.
 
-## Multiverse — our virtual Azeroth laboratory
+## Omniverse — our APL engineering ecosystem
 
-[Multiverse](docs/MULTIVERSE.md) is our headless combat research lab; **Cosmos** defines reproducible world laws, scenario conditions, variable axes and observation limits. Inspired by NVIDIA's simulation-first physical AI development, we use controlled matched worlds to refine standalone APLs before targeted live gameplay. This is source-native APL engineering, not neural-network training or a full Azeroth simulator. See the lab's first named Cosmos and evidence contract.
+[Omniverse](docs/MULTIVERSE.md) connects our research, simulation, root-cause refinement, evidence and live verification to develop high-performance standalone APLs. **Multiverse** is our headless combat research lab; **Cosmos** defines reproducible world laws, scenario conditions, variable axes and observation limits. Inspired by NVIDIA's simulation-first physical AI development, we use controlled matched worlds to refine standalone APLs before targeted live gameplay. This is source-native APL engineering, not neural-network training or a full Azeroth simulator. See the lab's first named Cosmos and evidence contract.
 
 ## Headless-first evidence, without pretend approvals
 
