@@ -1,0 +1,78 @@
+name: "Multiverse — independent Shank model transfer"
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/cosmos-rogue-shank-transfer-v0121.yml"
+      - "experiments/native/compare_shank_transfer.py"
+      - "docs/Tests_Cosmos_Shank_Transfer_v0121.md"
+      - "experiments/native/shank_model_counterfactual.py"
+      - "experiments/native/aplforever_cosmos_combat_stealth_cd_v0121_spec.lua"
+      - "experiments/native/aplforever_cosmos_subtlety_ghostly_v0121_spec.lua"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - role: combat
+            prefix: COMBAT_COSMOS
+            probe: experiments/native/aplforever_cosmos_combat_stealth_cd_v0121_spec.lua
+            blob: 5324924bdfa37b9d22e10e6f8380c3c7430d0ec8
+          - role: subtlety
+            prefix: SUBTLETY_COSMOS
+            probe: experiments/native/aplforever_cosmos_subtlety_ghostly_v0121_spec.lua
+            blob: 099dce56fd22c6e6cd580e7db1a460274dd263c9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: project
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: zmsl/hekili
+          ref: a4ca044512d7aacfdebca85cef617b1127115962
+          path: upstream/hekili
+          persist-credentials: false
+      - name: Verify immutable source and existing probes
+        run: |
+          test "$(git -C upstream/hekili rev-parse HEAD)" = "a4ca044512d7aacfdebca85cef617b1127115962"
+          test "$(git -C project hash-object ${{ matrix.probe }})" = "${{ matrix.blob }}"
+          test "$(git -C project hash-object experiments/native/shank_model_counterfactual.py)" = "740246b21b07c834b6b71f4f8be8e25f844c86d9"
+          python project/scripts/validate_repository.py
+      - name: Bootstrap
+        working-directory: upstream/hekili
+        run: make bootstrap
+      - name: Released control
+        working-directory: upstream/hekili
+        env:
+          APLFOREVER_ROOT: ${{ github.workspace }}/project
+        run: |
+          set -o pipefail
+          cp "$APLFOREVER_ROOT/${{ matrix.probe }}" tests/Forever/aplforever_shank_transfer_spec.lua
+          .lua/bin/busted --verbose tests/Forever/aplforever_shank_transfer_spec.lua | tee "$RUNNER_TEMP/stock.log"
+      - name: Apply exact published test-only Shank intervention
+        run: python project/experiments/native/shank_model_counterfactual.py --apply upstream/hekili
+      - name: Matched scratch model
+        working-directory: upstream/hekili
+        env:
+          APLFOREVER_ROOT: ${{ github.workspace }}/project
+        run: |
+          set -o pipefail
+          .lua/bin/busted --verbose tests/Forever/aplforever_shank_transfer_spec.lua | tee "$RUNNER_TEMP/model.log"
+      - name: Compare independent receiving-role outcomes
+        run: python project/experiments/native/compare_shank_transfer.py "${{ matrix.prefix }}" "$RUNNER_TEMP/stock.log" "$RUNNER_TEMP/model.log"
+      - name: Preserve raw logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shank-transfer-${{ matrix.role }}
+          path: |
+            ${{ runner.temp }}/stock.log
+            ${{ runner.temp }}/model.log
+          if-no-files-found: warn
+          retention-days: 14
