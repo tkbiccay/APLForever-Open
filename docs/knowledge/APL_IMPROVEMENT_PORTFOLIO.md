@@ -6,22 +6,22 @@
 |---|---|---|---|
 | Druid_Balance | v1.0 1cf83328f343 | v1.0 | Retain v1.0 after #33: 60 worlds, late Insect eliminated but one medium fight regressed; no consistent gain; revisit estimate confidence and AoE |
 | Druid_Feral | v1.6 701838368217 (owner-selected engineering baseline; v1.0 historical Archive) | v1.6 Draft | v1.5 measured Barkskin merged #116; owner-requested v1.6 merged #122, icons10/10 + combat10/10 (40 worlds), 9–14 follow-ons, raw0; live gate pending |
-| Druid_Guardian | v1.0 f386e158a5e2 | v1.7 Draft | #124 merged, 29/29 CI; actual controlled solo opener and paid Bear shift, 36 worlds, 16–22 follow-ons, no live proof; retain v1.0 |
-| Hunter_BeastMastery | v1.4 718182dca05b (owner-reported working) | v1.5 Draft | #135 merged 28/28, 9/9 native/27 worlds; low-Mana Arcane15→0, Hawk79→76, mixed Mana; retain v1.4, v1.5 experimental weekend option |
+| Druid_Guardian | v1.0 f386e158a5e2 | v1.7 Draft | #124 opener/paid shift; #140 measured 48 worlds, combined Barkskin gates pass, mixed solo action counts; pending publication and live, retain v1.0 |
+| Hunter_BeastMastery | v1.4 718182dca05b (owner-reported working) | v1.5 Draft | #139 merged 45 worlds: generic remains latest, potential recovery exposure34→21 but Hawk112→109, offensive219→214; retain v1.4, no unsafe earliest-expiry guard |
 | Hunter_Marksmanship | v1.0 43c78f4517f2 | v1.1 | Audit existing candidate measured benefit; improve or retain |
 | Hunter_Survival | v1.0 e58fe21c311c | v1.1 | Audit existing candidate measured benefit; improve or retain |
 | Mage_Arcane | v1.0 d89600259308 | v1.1 Draft | Measured explicit Fire Blast range guard: 1488→0 strict test-oracle refuses, 0→64 offensive, near parity; stored 13/13 and merged #119 |
 | Mage_Fire | v1.0 500a40752f3f | v1.1 | Audit existing candidate measured benefit; improve or retain |
 | Mage_Frost | v1.0 f05a17a34b9d | v1.0 | Retain v1.0 after #34: 45 worlds, low-Mana Cone eliminated but costs/progression mixed; merged #118, seek independent improvement |
 | Paladin_Protection | v1.0 8f1ba35a4663 | v1.1 | #132 merged 36 worlds; 75 actual charge spends, 11 depletions, 19 expiries; candidate lower final Mana; retain v1.0 |
-| Paladin_Retribution | v1.0 dcbfa7e6c9ba (protected); v1.2 historical engineering comparator | v1.3 Draft | #120 measured emergency shield against v1.2, 30 worlds, native 10/10; compare against exact protected v1.0 before claiming broader improvement |
+| Paladin_Retribution | v1.0 dcbfa7e6c9ba (protected, confirmed not importable) | v1.3 Draft | #138 exact compiler failure, v1.2/v1.3 clean combat 54 worlds; no current valid cast comparison. Urgent compatibility path: keep v1.0 hash, assess existing v1.2 vs shipped and full v1.3, never silently promote |
 | Priest_Shadow | v1.0 66ee308453ae | v1.0 | #121 merged 19/19 native, 54 worlds, all matched outcomes identical; effective toggle auto-enable verified; retain Current |
 | Rogue_Assassination | v1.0 f817fe4ab906 | v1.1 | Audit existing candidate measured benefit; improve or retain |
 | Rogue_Combat | v1.0 ff69f6d4baa3 | v1.1 | Audit existing candidate measured benefit; improve or retain |
 | Rogue_Subtlety | v1.0 3d5fa90ecfd4 | v1.1 | Audit existing candidate measured benefit; improve or retain |
 | Shaman_Elemental | v1.0 fd19fe1d83d9 | v1.0 | #123 measured 36 worlds: free low-Mana CL 1→21, all costs unchanged, three pairs fewer completions; retain, merged #123 (28/28 CI, 13/13 native) |
 | Shaman_Enhancement | v1.0 76c3ed75a4b0 | v1.1 | #134 merged 36 worlds: charge adapter, 18 matched offence/end-Mana pairs identical; retain both, no measured rotation gain |
-| Warlock_Affliction | v1.0 65c664533b69 | v1.1 Draft | #125 merged 34/34,99 worlds; quarter-Mana partial Wrack benefit with short-pull tradeoff; unselected, no live/DPS proof |
+| Warlock_Affliction | v1.0 65c664533b69 | v1.1 Draft | #125 partial Wrack mixed; #137 actual proc spend22 across custom, quarter Mana zero; retain v1.0, no unaffordable Bolt or Tap |
 | Warlock_Demonology | v1.0 067ae757344a (DEMO-006) | v1.0 | #130 merged Brand observability experiment, 16/16,24 worlds; retain exact reported working rollback; no speculative refresh |
 | Warlock_Destruction | v1.0 560235675b98 | v1.0 | #128 merged rank-aware Conflagrate,35 native tests/54 worlds; mixed, retain |
 | Warrior_Arms | v1.0 3bb923e9b071 | v1.2 | Measured v1.2 health safety, 17/17 native, merged #115; boss HP cost/live unproved |
@@ -35,3 +35,10 @@ Exact hashes and paths in [catalogue](../../catalogue/roles.json). 23 Supported;
 
 
 **45/50 checkpoint:** #46 and #47 measured but pending final publication; do not count as role improvements. All 61 APL hashes remain protected, no gameplay status change.
+
+
+## Post-breadth execution gate (49/50 checkpoint)
+- Close #50 only after exact-head and postmerge evidence. No artificial improvement counter; classify each role independently: measured candidate improvement, justified retain, compatibility-blocked, or awaiting stronger evidence. Distinguish static/import, controlled native, real combat and live. No automatic promotion.
+- Priority exception: Ret exact protected v1.0 has a current-release compiler failure (PR #138); preserve bytes, test already-importable v1.2/v1.3 as engineering alternatives with source-native comparisons and document usable Draft explicitly. No replacement of protected selection without owner/live gate.
+- Joint P0 BM and Guardian: do not repeat Hawk reserve/earliest expiry or isolated Barkskin; retain v1.4/v1.0. Next examine live feedback or independently test actual cast timing/queue with valid source support; Feral P1 follows. Under-served roles remain approximately 3/4 of evidence work until all latest-release combat/fallback coverage is meaningful.
+- For each of 23 supported roles, compare exact protected/current (or explicit invalid-input failure), shipped and latest full candidate; reuse previous proof, classify missing latest-release evidence, measure meaningful gain or retain; no manufactured edits. Five healer roles remain blocked on verified group triage. All 61 bytes protected. [ROLE_COVERAGE](ROLE_COVERAGE.md) guides evidence gaps.
