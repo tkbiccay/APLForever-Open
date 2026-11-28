@@ -33,3 +33,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/cleanup_merged_branches.py --apply
+
+      - name: Archive and retire only explicitly reviewed closed unmerged heads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/retire_reviewed_branches.py --apply

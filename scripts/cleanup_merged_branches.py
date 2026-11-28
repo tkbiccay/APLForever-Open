@@ -70,13 +70,15 @@ class GitHub:
         self.repo = repository
         self.token = token
 
-    def request(self, path: str, method: str = "GET") -> object:
+    def request(self, path: str, method: str = "GET", payload: dict | None = None) -> object:
         req = urllib.request.Request(
             API + "/repos/" + self.repo + path,
             method=method,
+            data=json.dumps(payload).encode("utf-8") if payload is not None else None,
             headers={
                 "Authorization": "Bearer " + self.token,
                 "Accept": "application/vnd.github+json",
+                "Content-Type": "application/json",
                 "X-GitHub-Api-Version": "2022-11-28",
                 "User-Agent": "APLForever-merged-branch-cleanup",
             },

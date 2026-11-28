@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "reviewed_on": "2026-11-28",
+  "authorisation": "Owner approved archival exception after review of the three named historical branches on 28 November 2026; future entries require explicit documented retirement decision and protected-main review.",
+  "retirements": [
+    {
+      "branch": "compat/v0100-release-source-native",
+      "sha": "9b473c06f39cd5b2436f4c9bcf30fde04300c621",
+      "pr": 13,
+      "tag": "archive/retired-pr-13-9b473c06f39c",
+      "reason": "Retired v0.10.0 failed compatibility experiment; superseded by published v0.11.0 and v0.12.1; preserve negative evidence.",
+      "evidence": "https://github.com/tkbiccay/APLForever-Open/pull/13",
+      "run": "https://github.com/tkbiccay/APLForever-Open/actions/runs/44713978698"
+    },
+    {
+      "branch": "experiment/hunter-bm-cheetah-combat-v011-20261120",
+      "sha": "b401cbb594275c08bbb6e73d540ac675bfc54569",
+      "pr": 42,
+      "tag": "archive/retired-pr-42-b401cbb59427",
+      "reason": "Rejected moving-Cheetah override: 3/4, fail. Preserve the exact negative experiment, never merge the rejected change.",
+      "evidence": "https://github.com/tkbiccay/APLForever-Open/pull/42",
+      "run": "https://github.com/tkbiccay/APLForever-Open/actions/runs/44810820161"
+    },
+    {
+      "branch": "test/rogue-assassination-low-energy-v011-20261123",
+      "sha": "efbb6009dc832a26f8ab5358356490409260b2b8",
+      "pr": 88,
+      "tag": "archive/retired-pr-88-efbb6009dc83",
+      "reason": "Closed duplicate; PR #89 merged corrected combat-indexed comparison. Preserve original failing fixture and evidence.",
+      "evidence": "https://github.com/tkbiccay/APLForever-Open/pull/88",
+      "run": "https://github.com/tkbiccay/APLForever-Open/actions/runs/45142895645",
+      "superseded_by": 89
+    }
+  ]
+}
