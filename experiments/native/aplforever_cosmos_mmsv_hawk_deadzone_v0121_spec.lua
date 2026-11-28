@@ -6,9 +6,9 @@ local function read(path)
  local f=assert(io.open(root.."/"..path,"rb"));local s=assert(f:read("*a"));f:close();return s
 end
 local specs={
- {id="Hunter_Marksmanship",name="MM",stock=hunter.MarksmanshipTurret,normal=12,
+ {id="Hunter_Marksmanship",name="MM",stock=hunter.MarksmanshipTurret,normal=12,hawkKnown=false,
   current="roles/Hunter/Current/APL_Hunter_Marksmanship_DPS_v1.0_Draft.txt",candidate="roles/Hunter/Candidates/APL_Hunter_Marksmanship_v1.1_Draft.txt"},
- {id="Hunter_Survival",name="SV",stock=hunter.SurvivalMelee,normal=5,
+ {id="Hunter_Survival",name="SV",stock=hunter.SurvivalMelee,normal=5,hawkKnown=true,
   current="roles/Hunter/Current/APL_Hunter_Survival_DPS_v1.0_Draft.txt",candidate="roles/Hunter/Candidates/APL_Hunter_Survival_v1.1_Draft.txt"}
 }
 for _,sp in ipairs(specs) do
@@ -33,7 +33,7 @@ local function trial(sp,profile,seed,yd,pct)
   for k in pairs(lists) do assert.is_true(H.Hekili:IsListActive(C.PACK,k),k) end
  end
  assert.are.same({},H.errors)
- assert.is_true(H.Hekili.State:IsKnown("summon_hawk"),"positive known Hawk control")
+ assert.are.equal(sp.hawkKnown,H.Hekili.State:IsKnown("summon_hawk"),"source kit known/unlearned control")
  local t=H.Hekili.DB.profile.toggles
  t.cooldowns.value=false;t.cooldowns.override=false;t.cooldowns.infusion=false
  t.minor_cooldowns.value=false;t.minor_cooldowns.override=false
@@ -98,7 +98,13 @@ describe("COSMOS-MMSV-HAWK-DEADZONE-v1",function()
      for _,v in ipairs({b,c}) do assert.are.equal(0,v.raw);assert.are.equal(0,v.short) end
      if yd==6 then
       assert.are.equal(0,b.illegal);assert.are.equal(0,c.illegal)
-      assert.is_true(c.hawk>=1,"legal dead-zone Hawk opportunity not reached")
+      if sp.hawkKnown then
+       assert.is_true(c.hawk>=1,"legal dead-zone Hawk opportunity not reached")
+      else
+       assert.are.equal(0,c.hawk,"unlearned Hawk cast")
+       assert.are.same(b.counts,c.counts,"unlearned Hawk fallback changed requests")
+       assert.are.equal(b.mana,c.mana)
+      end
      else
       assert.are.same(b.counts,c.counts,"normal-range policy changed")
       assert.are.equal(b.mana,c.mana)
