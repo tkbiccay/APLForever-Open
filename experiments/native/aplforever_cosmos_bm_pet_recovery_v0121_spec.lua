@@ -11,7 +11,7 @@ local function first(H)
  local out=assert(H.Hekili.Engine.Output.Primary)
  return out.count>0 and out.recs[1] and out.recs[1].actionName or "NO_ACTION"
 end
-local function check(profile,resource,scenario,major)
+local function check(profile,resource,scenario,major,postUpkeep)
  local c=C.character()
  c.known[#c.known+1]=883;c.known[#c.known+1]=982
  assert.are.equal(0,c.power.type)
@@ -35,9 +35,25 @@ local function check(profile,resource,scenario,major)
  t.cooldowns.value=major;t.cooldowns.override=false;t.cooldowns.infusion=false
  t.minor_cooldowns.value=false;t.minor_cooldowns.override=false;t.defensives.value=false;t.interrupts.value=false;t.movement.value=false
  H.ctl.inRange.target=true;H.ctl.level.target=60
+ H.ctl.distance.target=12
+ assert.is_true(H.Hekili.Engine.Subscribe("Primary",function() end))
+ if postUpkeep then
+  -- Exact plain fake-client aura row shape: pinned Game/harness/drive.lua @aura.
+  -- Initial observed state, NOT a successful spell press or a write to APL belief.
+  local function aura(id,duration)
+   return {name="Aura "..id,icon=0,spellId=id,applications=1,duration=duration,
+    expirationTime=H.ctl.now+duration,sourceUnit="player",isFromPlayerOrPlayerPet=true}
+  end
+  H.ctl.auras.player.HELPFUL={aura(13165,3600)}
+  H.ctl.auras.target.HARMFUL={aura(1130,120)}
+  H.Fire("PLAYER_TARGET_CHANGED");H.Fire("UNIT_AURA","player");H.Fire("UNIT_AURA","target")
+  assert.is_true(H.Hekili.State:IsKnown("bestial_wrath"),"positive control must know BW")
+  H.ctl.usable[19574]={resource~="zero",resource=="zero"}
+  H.ctl.cooldown[19574]={isActive=false,isOnGCD=false,startTime=0,duration=0}
+  H.Fire("SPELL_UPDATE_USABLE");H.Fire("SPELL_UPDATE_COOLDOWN")
+ end
  H.ctl.combat=true;H.Fire("PLAYER_REGEN_DISABLED")
  H.Fire("PLAYER_TARGET_CHANGED")
- assert.is_true(H.Hekili.Engine.Subscribe("Primary",function() end))
  local function setPet(alive,exists,call,revive,noMana)
   H.ctl.exists.pet=exists;H.ctl.dead.pet=exists and not alive
   H.ctl.usable[883]={call,false};H.ctl.usable[982]={revive,noMana}
@@ -47,6 +63,8 @@ local function check(profile,resource,scenario,major)
  elseif scenario=="dead" then setPet(false,true,false,resource~="zero",resource=="zero")
  elseif scenario=="unavailable" then setPet(false,true,false,false,false)
  elseif scenario=="alive-stale" then setPet(true,true,true,true,false)
+ elseif scenario=="absent-unavailable" then setPet(false,false,false,false,false)
+ elseif scenario=="healthy" then setPet(true,true,false,false,false)
  else error("unknown scenario") end
  local now=H.ctl.now
  local function sample()
@@ -59,7 +77,28 @@ local function check(profile,resource,scenario,major)
  -- Controlled observation transition only: no fabricated successful Call/Revive.
  setPet(true,true,false,false,false)
  local after={sample(),sample(),sample()}
- print("BM_PET_COSMOS",profile,resource,scenario,major,table.concat(before,","),table.concat(after,","),"F1_ONLY")
+ print(postUpkeep and "BM_POST_UPKEEP" or "BM_PET_COSMOS",profile,resource,scenario,major,table.concat(before,","),table.concat(after,","),"F1_ONLY")
+ if postUpkeep then
+  if profile~="shipped" then
+   for _,a in ipairs(before) do
+    assert.is_true(a~="aspect_of_the_hawk","upkeep masks positive control")
+    assert.is_true(a~="call_pet" and a~="revive_pet","recovery unavailable/healthy control")
+    if scenario~="healthy" or not major or resource=="zero" then
+     assert.is_true(a~="bestial_wrath","invalid BW before healthy pet")
+    end
+   end
+   for _,a in ipairs(after) do
+    assert.is_true(a~="aspect_of_the_hawk","upkeep masks post-event test")
+    assert.is_true(a~="call_pet" and a~="revive_pet","stale recovery")
+    if not major or resource=="zero" then assert.is_true(a~="bestial_wrath","BW disabled or noMana") end
+   end
+   if resource=="full" and major then
+    assert.are.equal("bestial_wrath",after[1],"positive healthy-pet BW after observation")
+    if scenario=="healthy" then assert.are.equal("bestial_wrath",before[1],"positive healthy-pet BW") end
+   end
+  end
+  return
+ end
  if profile~="shipped" then
   for _,a in ipairs(before) do
    if scenario~="alive-stale" or not major then assert.is_true(a~="bestial_wrath","inappropriate Bestial Wrath") end
@@ -80,6 +119,20 @@ describe("COSMOS-BM-PET-RECOVERY-v15-v1",function()
    for _,major in ipairs({false,true}) do
     it(resource.." "..scenario.." Major="..tostring(major),function()
      for _,profile in ipairs({"shipped","current","candidate"}) do check(profile,resource,scenario,major) end
+    end)
+   end
+  end
+ end
+end)
+
+-- Independent already-active upkeep arm; recovery unavailable so the pet cooldown lane is reachable.
+-- Secret usable answers are controlled observations, not proof of real hidden Mana affordability.
+describe("COSMOS-BM-POST-UPKEEP-BW-v1",function()
+ for _,resource in ipairs({"full","zero","secret"}) do
+  for _,scenario in ipairs({"absent-unavailable","unavailable","healthy"}) do
+   for _,major in ipairs({false,true}) do
+    it(resource.." "..scenario.." Major="..tostring(major),function()
+     for _,profile in ipairs({"shipped","current","candidate"}) do check(profile,resource,scenario,major,true) end
     end)
    end
   end
