@@ -8,7 +8,7 @@ local loop = require("Game.harness.loop")
 local hunter = require("Forever.helpers.hunter_world")
 local root = assert(os.getenv("APLFOREVER_ROOT"), "APLFOREVER_ROOT missing")
 local C = assert(hunter.BeastMasteryTurret, "published BeastMasteryTurret fixture missing")
-local path = "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.2_Draft.txt"
+local path = "roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.2_Draft.txt"
 
 local function read()
     local file = assert(io.open(root .. "/" .. path, "rb"))

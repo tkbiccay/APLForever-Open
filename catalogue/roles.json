@@ -506,23 +506,23 @@
       "spec": "BeastMastery",
       "role": "DPS",
       "support_status": "Supported",
-      "validation_status": "Draft",
-      "preferred_apl": null,
-      "last_working_apl": null,
+      "validation_status": "NeedsRetest",
+      "preferred_apl": "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt",
+      "last_working_apl": "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt",
       "last_approved_apl": null,
       "shipped_default_apl": null,
       "latest_revision": "v1.4",
       "limitations": [
         "Archived Hunter BM ranged/melee actions may represent a valid DPS weave; verify talent, pet, range, swing timing, safety and benefit before promotion.",
-        "v1.2 under Candidates is not selected, preferred, reported-working or Approved; source world can test accepted Hawk casts but cannot prove real pet damage or live cooldown-manager observation.",
+        "Archived v1.2 is not selected, preferred, reported-working or Approved; source world can test accepted Hawk casts but cannot prove real pet damage or live cooldown-manager observation.",
         "Hunter BM v1.3 pet Bestial Wrath source-range correction is an unselected experiment; cannot prove real pet DPS, optional cooldown intent or in-game safety until tested.",
-        "BM v1.4 Lone Wolf/Revive correction is unselected and needs full-file source-native and real-game validation; main pet actual revive/arrival and player intent unobservable in existing headless world.",
+        "BM v1.4 is owner-reported working and selected Current; actual revive/arrival, player intent, installed build, level and scenarios remain unverified. Historical source-native results retained.",
         "Pre10 v0.11 native 12/12 PASS rank/range negative check; released BM Turret fixture lacks level-1 Raptor Strike and Auto Shot; 4/6yd only source setup action and no three real combat presses. Needs genuine low-level kit fixture or player gameplay; not Approved or source proof of full level1–9 rotation."
       ],
       "revisions": [
         {
           "revision": "v1.0",
-          "apl_file": "roles/Hunter/Current/APL_Hunter_BeastMastery_DPS_v1.0_Draft.txt",
+          "apl_file": "roles/Hunter/Archive/APL_Hunter_BeastMastery_DPS_v1.0_Draft.txt",
           "status": "Draft",
           "sha256": "8b552b6dd6fc9f0c4221e75242ef147c840242b3c03c3e2a75d46aedfe039eba",
           "evidence": [],
@@ -539,14 +539,14 @@
           "caveat": "Archived development draft only: not a working, preferred or Approved APL",
           "legacy_filename": true,
           "purity_review": "Review pending: BM melee weaving is possible; assess kit timing, intended build and matched output, not a blanket purity failure.",
-          "relocated_from": "roles/Hunter/Archive/APL_Hunter_BeastMastery_DPS_v1.0_Draft.txt",
+          "relocated_from": "roles/Hunter/Current/APL_Hunter_BeastMastery_DPS_v1.0_Draft.txt",
           "relocation_history": [
             "roles/APL_Hunter_BeastMastery_DPS_v1.0_Draft.txt"
           ]
         },
         {
           "revision": "v1.1",
-          "apl_file": "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.1_Draft.txt",
+          "apl_file": "roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.1_Draft.txt",
           "status": "Draft",
           "sha256": "a9d752c5e6cdc11fc369fcb6627b73686cc52b5139ed2df4c6628db6c7826d96",
           "min_source_release": "v0.8.5",
@@ -554,7 +554,7 @@
             "Source-native v0.8.5 Hunter pet registration and shipped guards; candidate not yet approved"
           ],
           "test_results": [],
-          "rollback_reference": "roles/Hunter/Current/APL_Hunter_BeastMastery_DPS_v1.0_Draft.txt",
+          "rollback_reference": "roles/Hunter/Archive/APL_Hunter_BeastMastery_DPS_v1.0_Draft.txt",
           "game_build": null,
           "addon_version": null,
           "talents": null,
@@ -562,14 +562,15 @@
           "settings": null,
           "caveat": "Source-pinned development candidate; actual Call/Revive casts and post-cast pet transitions not yet validated in game.",
           "purity_review": "Pet-upkeep only; source-verified Lone Wolf gate and main-pet Bestial Wrath state; retain original custom ranged/melee architecture.",
-          "relocated_from": "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.1_Draft.txt",
+          "relocated_from": "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.1_Draft.txt",
           "relocation_history": [
-            "roles/APL_Hunter_BeastMastery_v1.1_Draft.txt"
+            "roles/APL_Hunter_BeastMastery_v1.1_Draft.txt",
+            "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.1_Draft.txt"
           ]
         },
         {
           "revision": "v1.2",
-          "apl_file": "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.2_Draft.txt",
+          "apl_file": "roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.2_Draft.txt",
           "status": "Draft",
           "sha256": "6abe7e0ff17ff3bfadf9dd8fe234399457127c3535272447b355120f2f5325cd",
           "min_source_release": "v0.9.0",
@@ -578,18 +579,20 @@
             "Public PR #8 source-native six-yard out-of-range negative comparator (shipped Serpent Sting 109 refused; v1.1 zero) and in-memory Hawk accepted-cast positive test"
           ],
           "test_results": [],
-          "rollback_reference": "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.1_Draft.txt",
+          "rollback_reference": "roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.1_Draft.txt",
           "game_build": null,
           "addon_version": "v0.9.0",
           "talents": null,
           "gear": null,
           "settings": null,
           "caveat": "UNSELECTED Draft Candidate only; pet/hawk survival and in-game damage are unverified. In-game validation and separate confirmed current/working selection required.",
-          "purity_review": "Complete standalone Hunter BM priority. Only one evidence-backed guard changed from v1.1: Summon Hawk independently checks its registered 0-35 yard range and pet.hawk.count<2, rather than requiring all Hunter ranged shots' minimum 8 yards."
+          "purity_review": "Complete standalone Hunter BM priority. Only one evidence-backed guard changed from v1.1: Summon Hawk independently checks its registered 0-35 yard range and pet.hawk.count<2, rather than requiring all Hunter ranged shots' minimum 8 yards.",
+          "relocation_history": [],
+          "relocated_from": "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.2_Draft.txt"
         },
         {
           "revision": "v1.3",
-          "apl_file": "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.3_Draft.txt",
+          "apl_file": "roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.3_Draft.txt",
           "status": "Draft",
           "sha256": "cae9e9dc333ae4c487982d385e2e6bf6d2b248e771765212be90a457d9e726fd",
           "min_source_release": "v0.11.0",
@@ -605,23 +608,29 @@
               "result": "PASS: 4/4 scenarios, 0 refusals, 0 errors; six-yard Major ON Bestial Wrath 0→1 with Hawks 5→5; 12-yard Major ON BW 1→1 and Hawks 4→4; Major OFF BW always 0; 3 post-BW accepted actions; no DPS or in-game proof"
             }
           ],
-          "rollback_reference": "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.2_Draft.txt",
+          "rollback_reference": "roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.2_Draft.txt",
           "game_build": null,
           "addon_version": "v0.11.0",
           "talents": null,
           "gear": null,
           "settings": "No new manual settings. Native Major toggle still respected.",
-          "caveat": "UNSELECTED Draft; source-native castability v0.11.0 PASS with 6–12yd and Major toggles; actual pet damage, 1–60, live cooldown behaviour and real-game proof unverified."
+          "caveat": "UNSELECTED Draft; source-native castability v0.11.0 PASS with 6–12yd and Major toggles; actual pet damage, 1–60, live cooldown behaviour and real-game proof unverified.",
+          "relocation_history": [],
+          "relocated_from": "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.3_Draft.txt"
         },
         {
           "revision": "v1.4",
-          "apl_file": "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.4_Draft.txt",
-          "status": "Draft",
+          "apl_file": "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt",
+          "status": "ReportedWorking",
           "sha256": "718182dca05bbb926652a8b824127a212651bcbdf930d820c5afd726b613aae5",
           "min_source_release": "v0.11.0",
           "evidence": [
             "Source-native in-memory A/B full-BM v1.3 vs 51-point BM+Lone Wolf exact two-Revive-guard transform, v0.11.0 @ 86b739cbc4e6afbcbc693c3790ee81197fc6234b: https://github.com/tkbiccay/APLForever-Open/actions/runs/44812216114 (6/6 PASS, first three repeated icons); full v1.4 source-native CI pending",
-            "Full stored-source native 10/10 test PASS https://github.com/tkbiccay/APLForever-Open/actions/runs/44812780314: v1.4 byte-match to original verified in-memory conditional change, six Lone Wolf/on-off pet reactions and four matched normal BM source-world legal cast comparisons."
+            "Full stored-source native 10/10 test PASS https://github.com/tkbiccay/APLForever-Open/actions/runs/44812780314: v1.4 byte-match to original verified in-memory conditional change, six Lone Wolf/on-off pet reactions and four matched normal BM source-world legal cast comparisons.",
+            {
+              "kind": "reported",
+              "reference": "Owner gameplay report, 28 November 2026: Beast Mastery v1.4 works well; use it as Current. No build, level, talent, gear, or scenario details supplied."
+            }
           ],
           "test_results": [
             {
@@ -649,18 +658,26 @@
               "result": "PASS 12/12 source-native tests; 36 full shipped/Current v1.1/v1.4 profiles at levels 1/4/6/9 x 4/6/12yd plus 4 unaugmented 4yd v1.4 controls (40 total). Test-only published wowsims.content kit Raptor Strike (rank1 ID2973 learned lv1) uses released Hunter class and hunter-world next-swing model. At 4yd Current and full v1.4 had 7 accepted queues/6 actual paid next-swing strikes with 60 Mana spent levels1/4/6 or 150 at level9 and zero refuses, vs 1 setup/zero strikes without kit. 6yd still one setup/no combat; 12yd behaviour unchanged. Source BM pre-pet and Mana/weapon scaling are unfaithful; off-GCD queues are not GCD fillers or live game proof. Shipped at level4/6/9 short range 211 refused ranged attempts. Candidate remains unselected Draft."
             }
           ],
-          "rollback_reference": "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.3_Draft.txt",
+          "rollback_reference": "roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.3_Draft.txt",
           "game_build": null,
           "addon_version": "v0.11.0",
           "talents": null,
           "gear": null,
           "settings": "No manual setting dependency; native Major Cooldowns and Ability Require Toggle remain respected.",
-          "caveat": "UNSELECTED Draft. Published v0.11 BM source-native Raptor positive at 4yd only with exact released spell added to TEST fixture, not stored APL; 7 accepted queues/6 paid strikes per lv1/4/6/9 seed and 0 refuses, still 6yd dead-zone, unfaithful pre-10 pet/Mana and no three GCD/live proof. Earlier 10/10 Lone Wolf + Hawk model tests apply only to specified source worlds. Current v1.1, candidate and all 45 APLs protected; live player proof and damage needed."
+          "caveat": "Reported Working / Needs Retest. Owner explicitly designated v1.4 Current; exact original bytes retained. Prior source evidence remains scoped; level, talents, gear, installed release, real pet transitions, range and performance not independently verified. Not Approved.",
+          "relocation_history": [],
+          "relocated_from": "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.4_Draft.txt",
+          "status_transition": {
+            "from": "Draft",
+            "to": "ReportedWorking",
+            "date": "2026-11-28",
+            "basis": "Owner reports Beast Mastery v1.4 works well and expressly selects Current; exact bytes unchanged."
+          }
         }
       ],
       "apl_name": "Hunter_BeastMastery",
-      "protected_rollback_apl": "roles/Hunter/Current/APL_Hunter_BeastMastery_DPS_v1.0_Draft.txt",
-      "native_test_apl": "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.1_Draft.txt"
+      "protected_rollback_apl": "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt",
+      "native_test_apl": "roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.1_Draft.txt"
     },
     {
       "class": "Hunter",

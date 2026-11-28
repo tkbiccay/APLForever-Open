@@ -13,8 +13,8 @@ on:
       - "roles/Mage/Candidates/APL_Mage_Fire_v1.1_Draft.txt"
       - "catalogue/roles.json"
       - "Catalogue_All_Roles.md"
-      - "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.1_Draft.txt"
-      - "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.4_Draft.txt"
+      - "roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.1_Draft.txt"
+      - "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt"
   workflow_dispatch:
 permissions:
   contents: read

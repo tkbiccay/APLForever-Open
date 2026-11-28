@@ -11,8 +11,8 @@ local function read(path)
     local s=assert(f:read("*a"));f:close();return s
 end
 local files={
-  v13="roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.3_Draft.txt",
-  v14="roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.4_Draft.txt",
+  v13="roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.3_Draft.txt",
+  v14="roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt",
 }
 local function run(which,distance,major)
     local content=setmetatable({

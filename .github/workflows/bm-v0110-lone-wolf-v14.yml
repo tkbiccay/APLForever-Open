@@ -3,7 +3,7 @@ on:
   pull_request:
     paths:
       - ".github/workflows/bm-v0110-lone-wolf-v14.yml"
-      - "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.4_Draft.txt"
+      - "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt"
       - "experiments/native/aplforever_bm_lone_wolf_v14_spec.lua"
       - "experiments/native/aplforever_bm_lone_wolf_v14_combat_spec.lua"
   workflow_dispatch:

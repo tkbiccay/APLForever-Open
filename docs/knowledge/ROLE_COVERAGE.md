@@ -4,6 +4,8 @@
 
 ## What coverage means
 
+**Current baseline note (28 November):** Feral DPS v1.6 is protected Current (engineering Draft); Hunter BM v1.4 is Reported Working / Needs Retest, protected Current. The historical source experiments below retain their original comparator revisions and scope; old mentions of Current describe the then-tested file, not today's selection. Use the [Current index](../../Catalogue_All_Roles.md).
+
 **Importer:** [PR #79](https://github.com/tkbiccay/APLForever-Open/pull/79) source-native v0.11 `ImportSimcAPL`/script compilation checked **all 23 Supported Current/Archive full APLs**: 21 clean, Feral Current v1.0 three known `health.pct` compiler errors, Warrior Arms v1.0 one precombat `health.pct` error. This is not gameplay or accepted-cast compatibility.
 
 **Targeted:** a spec's actual released-source world advances the **complete** shipped versus exact Current/last-working versus Candidate, records REAL accepted/refused actions and follow-on/final fallbacks in at least one meaningful positive/negative scenario. A named scoped test does NOT cover levels 1–60, all toggles, PvE modes, missing source observables or numerical DPS unless explicitly stated. "Not inventoried" is **not evidence none exists** in historical tests.

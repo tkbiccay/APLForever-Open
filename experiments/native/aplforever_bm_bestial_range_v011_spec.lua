@@ -8,8 +8,8 @@ local root = assert(os.getenv("APLFOREVER_ROOT"))
 local function read(path)
     local f=assert(io.open(root.."/"..path,"rb")); local s=assert(f:read("*a"));f:close();return s
 end
-local old=read("roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.2_Draft.txt")
-local candidate=read("roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.3_Draft.txt")
+local old=read("roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.2_Draft.txt")
+local candidate=read("roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.3_Draft.txt")
 local function swapOnce(s,a,b)
     local i=assert(s:find(a,1,true),"missing expected exact source line")
     assert.is_nil(s:find(a,i+#a,true),"ambiguous priority source")

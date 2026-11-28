@@ -16,7 +16,7 @@
 | Research/Tests/Changelog/Limitations per role | [docs/](./) and [handover](knowledge/CONTINUATION_HANDOVER.md) |
 | Original goals, safety and priorities | [AGENTS.md](../AGENTS.md), [PROJECT_PRIORITIES.md](PROJECT_PRIORITIES.md) |
 
-**Lifecycle example:** BM v1.0 is protected Current; v1.1 and later active drafts are Candidates. Exact native test selections remain separate. Guardian v1.0 remains Reported Working / Needs Retest.
+**Lifecycle examples:** BM v1.4 is protected Current (Reported Working / Needs Retest); BM v1.0–v1.3 are Archive and v1.5 is the next Draft only when implemented. Feral DPS v1.6 is protected Current; v1.0–v1.5 are Archive. Guardian v1.0 remains Reported Working / Needs Retest. Other supported roles use v1.0 unless explicitly changed by the owner. See the [Current index](../Catalogue_All_Roles.md). Exact historical native test selections remain separate.
 
 ## One lean change at a time
 
