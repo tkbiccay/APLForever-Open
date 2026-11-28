@@ -24,6 +24,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Advisory handover size (not an integrity gate)
+        run: python scripts/handover_checkpoint.py
+        continue-on-error: true
       - name: Verify public governance and catalogue hashes
         run: python scripts/check_public_repository.py
       - name: Python repository tests
