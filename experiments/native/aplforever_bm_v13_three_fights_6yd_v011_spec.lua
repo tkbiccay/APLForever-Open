@@ -6,8 +6,8 @@ local hunter=require("Forever.helpers.hunter_world")
 local stock=assert(hunter.BeastMasteryTurret)
 local root=assert(os.getenv("APLFOREVER_ROOT"))
 local paths={
- ["v1.2"]="roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.2_Draft.txt",
- ["v1.3"]="roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.3_Draft.txt",
+ ["v1.2"]="roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.2_Draft.txt",
+ ["v1.3"]="roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.3_Draft.txt",
 }
 local function read(path)
     local f=assert(io.open(root.."/"..path,"rb"))

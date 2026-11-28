@@ -9,7 +9,7 @@ on:
       - "experiments/native/aplforever_bm_hha_v010_spec.lua"
       - "experiments/native/aplforever_bm_pet_reaction_v010_spec.lua"
       - ".github/workflows/bm-hha-v010-experiment.yml"
-      - "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.2_Draft.txt"
+      - "roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.2_Draft.txt"
 permissions:
   contents: read
 concurrency:
