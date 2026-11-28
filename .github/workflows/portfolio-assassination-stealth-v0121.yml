@@ -1,0 +1,43 @@
+name: "Portfolio Assassination v0.12.1 — Stealth-loss root cause"
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/portfolio-assassination-stealth-v0121.yml"
+      - "experiments/native/aplforever_assassination_stealth_rootcause_v0121_spec.lua"
+      - "docs/Tests_Portfolio_Assassination_Stealth_Rootcause_v0121.md"
+      - "roles/Rogue/Current/APL_Rogue_Assassination_v1.0_Draft.txt"
+      - "roles/Rogue/Candidates/APL_Rogue_Assassination_v1.1_Draft.txt"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-assassination:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: project
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: zmsl/hekili
+          ref: a4ca044512d7aacfdebca85cef617b1127115962
+          path: upstream/hekili
+          persist-credentials: false
+      - name: Verify source and immutable comparators
+        run: |
+          test "$(git -C upstream/hekili rev-parse HEAD)" = "a4ca044512d7aacfdebca85cef617b1127115962"
+          python project/scripts/validate_repository.py
+          echo "f817fe4ab906e82c3244a886457216822824c2598cd53cbf619610b4709ee4e0  project/roles/Rogue/Current/APL_Rogue_Assassination_v1.0_Draft.txt" | sha256sum -c -
+          echo "380dbbd82db40e6f8a9dca67e7e6b89bbcde24becfc847cd39d59665ebf87ad9  project/roles/Rogue/Candidates/APL_Rogue_Assassination_v1.1_Draft.txt" | sha256sum -c -
+      - name: Bootstrap released source
+        working-directory: upstream/hekili
+        run: make bootstrap
+      - name: Natural loss observation and actual cast counterfactual
+        working-directory: upstream/hekili
+        env:
+          APLFOREVER_ROOT: ${{ github.workspace }}/project
+        run: |
+          cp "$APLFOREVER_ROOT/experiments/native/aplforever_assassination_stealth_rootcause_v0121_spec.lua" tests/Forever/aplforever_assassination_stealth_rootcause_v0121_spec.lua
+          .lua/bin/busted --verbose tests/Forever/aplforever_assassination_stealth_rootcause_v0121_spec.lua
