@@ -1,6 +1,8 @@
 -- COSMOS-MMSV-HAWK-DEADZONE-v1. Two independent kit/range policies; no production edit.
 local loop=require("Game.harness.loop")
 local hunter=require("Forever.helpers.hunter_world")
+local ws=require("Forever.helpers.wowsims")
+local learn=ws.learn("HUNTER")
 local root=assert(os.getenv("APLFOREVER_ROOT"))
 local function read(path)
  local f=assert(io.open(root.."/"..path,"rb"));local s=assert(f:read("*a"));f:close();return s
@@ -18,8 +20,12 @@ for _,sp in ipairs(specs) do
  sp.apl.hawk,n=sp.apl.candidate:gsub("actions%+=/call_action_list,name=ranged,if=target%.outside8",anchor.."\nactions+=/summon_hawk,if=action.summon_hawk.known&action.summon_hawk.in_range&!target.within5&!target.outside8&pet.hawk.count<2")
  assert.are.equal(1,n,"single independent range fallback")
 end
-local function trial(sp,profile,seed,yd,pct)
+local function trial(sp,profile,seed,yd,pct,level)
  local stock=sp.stock
+ if level then
+  assert.are.equal("SV",sp.name)
+  stock=ws.content(stock,{pack=stock.PACK,level=level,learn=learn,talents=ws.header("hunter_survival_melee").talents,race=ws.race("hunter_survival_melee")})
+ end
  local initial=stock.WORLD.max*pct/100
  local C=setmetatable({WORLD=setmetatable({power=initial,distance=yd,mobHealth=1e9},{__index=stock.WORLD})},{__index=stock})
  local L=loop.new(C);local H=L.us
@@ -33,7 +39,8 @@ local function trial(sp,profile,seed,yd,pct)
   for k in pairs(lists) do assert.is_true(H.Hekili:IsListActive(C.PACK,k),k) end
  end
  assert.are.same({},H.errors)
- assert.are.equal(sp.hawkKnown,H.Hekili.State:IsKnown("summon_hawk"),"source kit known/unlearned control")
+ local known=sp.hawkKnown and (not level or level>=25)
+ assert.are.equal(known,H.Hekili.State:IsKnown("summon_hawk"),"source kit known/unlearned control")
  local t=H.Hekili.DB.profile.toggles
  t.cooldowns.value=false;t.cooldowns.override=false;t.cooldowns.infusion=false
  t.minor_cooldowns.value=false;t.minor_cooldowns.override=false
@@ -79,7 +86,7 @@ local function trial(sp,profile,seed,yd,pct)
  end
  local by=rr.pressedBy or {}
  v.counts=by;v.mana=rr.us.power
- print("MMSV_GAP_WORLD",sp.name,profile,seed,yd,pct,v.accepted,v.actual,v.hawk,v.raptor,v.cancel,v.auto,v.raw,v.short,v.illegal,v.mana)
+ print("MMSV_GAP_WORLD",sp.name,profile,seed,yd,pct,v.accepted,v.actual,v.hawk,v.raptor,v.cancel,v.auto,v.raw,v.short,v.illegal,v.mana,level or 60)
  if profile~="shipped" then
   assert.are.equal(0,(by.rapid_fire or 0)+(by.blood_fury or 0)+(by.berserking or 0)+(by.use_items or 0)+(by.elunes_light or 0),"Major OFF")
  end
@@ -112,6 +119,41 @@ describe("COSMOS-MMSV-HAWK-DEADZONE-v1",function()
      end
     end)
    end
+  end
+ end
+end)
+
+-- Holdout: no assumed rank or artificial Mana replenishment. Source levelling
+-- helper inherits synthetic pool size and truncates talent build, not a player guide.
+describe("COSMOS-SV-HAWK-BOUNDARY-v1",function()
+ local sp=specs[2]
+ for _,seed in ipairs({60411,60421,60433}) do
+  for _,lane in ipairs({{24,6,25},{25,6,25},{25,6,0},{60,6,0},{60,5,25},{60,8,25}}) do
+   local level,yd,pct=unpack(lane)
+   it("SV holdout "..seed.." level "..level.." distance "..yd.." Mana "..pct,function()
+    local g={}
+    for _,profile in ipairs({"shipped","current","candidate","hawk"}) do
+     g[profile]=trial(sp,profile,seed,yd,pct,level<60 and level or nil)
+    end
+    local b,c=g.candidate,g.hawk
+    for _,v in ipairs({b,c}) do assert.are.equal(0,v.raw);assert.are.equal(0,v.short) end
+    if yd==6 then
+     assert.are.equal(0,b.illegal);assert.are.equal(0,c.illegal)
+     if level>=25 then
+      assert.is_true(c.hawk>=1,"learned Hawk did not progress at six yards")
+      assert.are.equal(0,b.hawk,"existing dead-zone baseline changed")
+     else
+      assert.are.equal(0,c.hawk,"unlearned Hawk used")
+      assert.are.same(b.counts,c.counts)
+      assert.are.equal(b.mana,c.mana)
+     end
+    elseif yd==5 then
+     assert.are.same(b.counts,c.counts,"melee boundary changed")
+     assert.are.equal(b.mana,c.mana)
+    end
+    -- Exact 8yd is measured separately; do not assume range predicate inclusivity.
+    print("SV_HAWK_HOLDOUT",seed,level,yd,pct,b.actual,c.actual,b.hawk,c.hawk,b.raptor,c.raptor,b.raw,c.raw,b.mana,c.mana)
+   end)
   end
  end
 end)
