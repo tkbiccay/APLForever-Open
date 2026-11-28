@@ -1,0 +1,41 @@
+name: "Multiverse Feral v0.12.1 — Ferocious Bite reserve"
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/cosmos-feral-bite-v0121.yml"
+      - "experiments/native/aplforever_cosmos_feral_bite_v0121_spec.lua"
+      - "roles/Druid/Current/APL_Druid_Feral_v1.6_Draft.txt"
+      - "roles/Druid/Archive/APL_Druid_Feral_v1.5_Draft.txt"
+      - "docs/Tests_Cosmos_Feral_Bite_v0121.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: project
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: zmsl/hekili
+          ref: a4ca044512d7aacfdebca85cef617b1127115962
+          path: upstream/hekili
+          persist-credentials: false
+      - name: Verify released source pin and immutable APLs
+        run: |
+          test "$(git -C upstream/hekili rev-parse HEAD)" = "a4ca044512d7aacfdebca85cef617b1127115962"
+          python project/scripts/validate_repository.py
+          echo '701838368217898cdc0e2035a2c17ee8bbc3f4d692a992171b382194234bcc62  project/roles/Druid/Current/APL_Druid_Feral_v1.6_Draft.txt' | sha256sum -c -
+          echo '79385bc5f160890b546559f062c5d76c60275112c592ed20d0ab02d429b8a7d7  project/roles/Druid/Archive/APL_Druid_Feral_v1.5_Draft.txt' | sha256sum -c -
+      - name: Bootstrap pinned native world
+        working-directory: upstream/hekili
+        run: make bootstrap
+      - name: Compare actual Bite outcomes and cap opportunity
+        working-directory: upstream/hekili
+        run: |
+          cp "$GITHUB_WORKSPACE/project/experiments/native/aplforever_cosmos_feral_bite_v0121_spec.lua" tests/Forever/aplforever_cosmos_feral_bite_v0121_spec.lua
+          APLFOREVER_ROOT="$GITHUB_WORKSPACE/project" .lua/bin/busted --verbose tests/Forever/aplforever_cosmos_feral_bite_v0121_spec.lua
