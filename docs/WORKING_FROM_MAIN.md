@@ -12,6 +12,7 @@
 | Protected fallback | the exact catalogue protected rollback or actual last-working import (which may be archived) — never relocate existing hashes casually |
 | History / archived comparators | `roles/<Class>/Archive/` |
 | Exact Forever talents, abilities and toggles | [knowledge/](../knowledge/) and [generated source references](reference/) |
+| Multiverse lab and Cosmos scenario contract | [MULTIVERSE.md](MULTIVERSE.md) |
 | Native headless tests | [tests/native/](../tests/native/) and [CI workflows](../.github/workflows/) |
 | Research/Tests/Changelog/Limitations per role | [docs/](./) and [handover](knowledge/CONTINUATION_HANDOVER.md) |
 | Original goals, safety and priorities | [AGENTS.md](../AGENTS.md), [PROJECT_PRIORITIES.md](PROJECT_PRIORITIES.md) |
