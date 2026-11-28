@@ -1,4 +1,6 @@
-# v0.8.2 testing baselines
+# v0.8.2 testing baselines — historical compatibility only
+
+For current APLs use the [Current / protected rollback index](../Catalogue_All_Roles.md). These pinned v0.8.2 comparisons deliberately retain archived revisions and do not select today's working pack.
 
 [Download the verified ZIP artifact]([private historical reference; not publicly accessible]). The bundle was built at APLForever commit `8633e7d` after native verification. [Repository validation]([private historical reference; not publicly accessible])
 
@@ -15,7 +17,7 @@ Guardian and Demonology use their reported-working baseline. For Demonology veri
 | `Druid_Balance` | DPS | [v1.0](../roles/Druid/Current/APL_Druid_Balance_DPS_v1.0_Draft.txt) | Draft | `1cf83328f343e20a8efc93ed06645e862979e8d2f8bfce79acdcfcbedc55c1c2` | Restore prior profile | Eclipse and low Mana |
 | `Druid_Feral` | DPS | [v1.0](../roles/Druid/Archive/APL_Druid_Feral_DPS_v1.0_Draft.txt) | Draft | `f2f72d0621c8e709c7df8f2ccff248ce0af604a1c02e115a5ad725cf93d288f1` | Restore prior profile | Form changes and Energy |
 | `Druid_Guardian` | Tank | [v1.0](../roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt) | ReportedWorking | `f386e158a5e262e309dac7d0fd2929fb8e16e02b1378d71b5956c1bf6b99a786` | [Same revision](../roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt) | Defensives OFF and queued Maul |
-| `Hunter_BeastMastery` | DPS | [v1.0](../roles/Hunter/Current/APL_Hunter_BeastMastery_DPS_v1.0_Draft.txt) | Draft | `8b552b6dd6fc9f0c4221e75242ef147c840242b3c03c3e2a75d46aedfe039eba` | Restore prior profile | Pet and ranged dead zone |
+| `Hunter_BeastMastery` | DPS | [v1.0](../roles/Hunter/Archive/APL_Hunter_BeastMastery_DPS_v1.0_Draft.txt) | Draft | `8b552b6dd6fc9f0c4221e75242ef147c840242b3c03c3e2a75d46aedfe039eba` | Restore prior profile | Pet and ranged dead zone |
 | `Hunter_Marksmanship` | DPS | [v1.0](../roles/Hunter/Current/APL_Hunter_Marksmanship_DPS_v1.0_Draft.txt) | Draft | `43c78f4517f260e54d59cb2bac06f7464bdc78306d1df6a2977b4366c335bc9a` | Restore prior profile | Auto Shot timing and range |
 | `Hunter_Survival` | DPS | [v1.0](../roles/Hunter/Current/APL_Hunter_Survival_DPS_v1.0_Draft.txt) | Draft | `e58fe21c311c90d49c7cac8424f369ff08199d5c6cb35adbab2a03374ae7b12c` | Restore prior profile | Melee weaving and range |
 | `Mage_Arcane` | DPS | [v1.0](../roles/Mage/Current/APL_Mage_Arcane_v1.0_Draft.txt) | Draft | `d89600259308d74e56dc96decd2af9a27c60d561d90fe2cca1a2ed15b359a036` | Restore prior profile | Clearcasting and low Mana |

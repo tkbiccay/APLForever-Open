@@ -18,8 +18,8 @@ local specs={
   {
     id="Hunter_BeastMastery", key="BM",
     base=require("Forever.helpers.hunter_world").BeastMasteryTurret,
-    current="roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.1_Draft.txt",
-    candidate="roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.4_Draft.txt",
+    current="roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.1_Draft.txt",
+    candidate="roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt",
     lists={"precombat","default","melee","major_cooldowns"},
     cooldown="rapid_fire", extra="bestial_wrath", distance=12,
     offensive={arcane_shot=true,aimed_shot=true,multi_shot=true,

@@ -4,7 +4,7 @@
 
 A fun, independent passion project: people and AI collaborating to explore better, safer gameplay recommendations. We share what works, what fails, and what we still don't know. No inflated DPS claims or pretence that AI-generated code is automatically correct.
 
-> **Project status (19 November 2026):** `main` is our single canonical working location. [Hunter BM v1.2 Draft Candidate](roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.2_Draft.txt), [Hunter BM v1.1 historical test Candidate](roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.1_Draft.txt), the [Guardian reported-working rollback](roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt), and the [source-pinned Hunter/Druid reference](knowledge/README.md) are all present on `main`. PRs #6, #8 and #9 merged after green CI; merge **never** means a Candidate was Approved. Positive high-Rage Maul remains blocked. The old private repository is read-only.
+> **Current APLs (28 November 2026):** `main` is the single canonical location. Start with the [role catalogue](Catalogue_All_Roles.md) and [protected rollback registry](docs/knowledge/PROTECTED_ROLLBACKS.md), not the newest filename. Feral DPS [v1.6](roles/Druid/Current/APL_Druid_Feral_v1.6_Draft.txt) is the owner-designated engineering baseline; Hunter BM [v1.4](roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt) is owner-reported working / Needs Retest. [Guardian v1.0](roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt) remains reported working. All other supported roles retain v1.0. Folder placement is not gameplay approval. Older revisions are in Archive; future standalone drafts are in Candidates. The old private repository remains read-only.
 
 ## Project fun facts
 
