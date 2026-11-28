@@ -104,3 +104,32 @@ describe("COSMOS-ARCANE-CHANNEL-TIMING-v1",function()
   end)
  end
 end)
+
+-- F0/F2 predicate isolation: the sentinel refuses intentionally AFTER casting,
+-- GCD, cooldown and cost checks. These are guard unit controls, not combat casts.
+describe("COSMOS-SETTLED-CAST-NEGATIVE-CONTROLS-v1 "..mode,function()
+ local world=require("Game.harness.world")
+ local cases={
+  {name="settled-tie",delta=1.4210854715202004e-14,expect=mode=="scratch" and "requires:sentinel" or "casting"},
+  {name="settled-exact",delta=0,expect="requires:sentinel"},
+  {name="settled-long",delta=0.001,expect="casting"},
+  {name="active-hard-tie",delta=1.4210854715202004e-14,hard=true,expect="casting"},
+  {name="active-channel-tie",delta=1.4210854715202004e-14,channel=true,expect="casting"},
+  {name="settled-tie-gcd",delta=1.4210854715202004e-14,gcd=0.1,expect=mode=="scratch" and "gcd" or "casting"},
+  {name="settled-tie-cost",delta=1.4210854715202004e-14,cost=101,expect=mode=="scratch" and "cost" or "casting"},
+  {name="settled-tie-cooldown",delta=1.4210854715202004e-14,cd=0.2,expect=mode=="scratch" and "cooldown" or "casting"}
+ }
+ for _,c in ipairs(cases) do
+  it(c.name,function()
+   local W=world.new(90511)
+   W.t=64
+   local e={power=100,pt=0,res={},castUntil=W.t+c.delta,gcdUntil=W.t+(c.gcd or 0),cdUntil={probe=W.t+(c.cd or 0)}}
+   if c.hard then e.hardSpell=133 end
+   if c.channel then e.channel={spell=12051,ends=e.castUntil,t0=56,tick=1,n=7} end
+   local ok,why=W.press(e,"probe",{spell=133,cost=c.cost or 0,pt=0,gcd=1.5,requires=function() return false,"sentinel" end})
+   print("ARCANE_CAST_GUARD",mode,c.name,tostring(ok),why)
+   assert.is_false(ok);assert.are.equal(c.expect,why)
+   assert.are.equal(0,#W.truth,"refused guard must not produce truth effects")
+  end)
+ end
+end)
