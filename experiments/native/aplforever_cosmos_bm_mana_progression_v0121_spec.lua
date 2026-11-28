@@ -34,6 +34,8 @@ local function trial(profile,seed,case)
  local trace={raw=0,offence=0,post=0,hawk=0,arcane=0,cost=0,low=0,arcaneLow=0,autos=0,seen=false,actual=0,actualHawk=0,actualArcane=0,actualPost=0,actualCost=0,idle=0}
  local installed=false
  local firstPaid,short,positiveWait,readyShort=nil,0,0,0
+ local preShort,postSpend,unpaired=0,0,0
+ local lastPress
  local rr=loop.run(L,seed,{duration=case.duration,on=function(w,_,time)
   if time>=loop.PULL and w.us.power<400 then trace.low=trace.low+1 end
   if time>=loop.PULL then
@@ -41,15 +43,29 @@ local function trial(profile,seed,case)
    if rec and type(rec.cost)=="number" and rec.cost>0 and rec.resource_type=="mana" and w.us.power+1e-6<rec.cost then
     short=short+1
     if type(rec.delay)=="number" and rec.delay>0.05 then positiveWait=positiveWait+1
-    elseif type(rec.delay)=="number" then readyShort=readyShort+1 end
+    elseif type(rec.delay)=="number" then
+     readyShort=readyShort+1
+     -- The upstream o.on callback runs AFTER this tick's press. Distinguish a spent
+     -- resource from a genuinely short pre-press read, never feed truth into APL.
+     local paired=lastPress and math.abs(lastPress.t-time)<1e-6 and lastPress.key==rec.actionName
+     local spent=paired and lastPress.ok and lastPress.pre+1e-6>=rec.cost and lastPress.post+1e-6<rec.cost
+     if spent then postSpend=postSpend+1 else unpaired=unpaired+1 end
+     print("BM_POST_POLL_SHORT",profile,seed,case.name,time,rec.actionName,rec.cost,rec.delay,w.us.power,tostring(paired),tostring(spent),paired and lastPress.pre or "none",paired and lastPress.post or "none")
+    end
    end
   end
   if installed then return end;installed=true
   local press=w.W.press
   w.W.press=function(e,key,p)
    local mana=e.power;local left=math.max(0,(e.castUntil or 0)-w.W.t)
+   local pre=w.W.res(e,p.pt)
    local ok,why=press(e,key,p)
    if e==w.us and w.W.t>=loop.PULL then
+    lastPress={t=w.W.t,key=key,pre=pre,post=w.W.res(e,p.pt),ok=ok}
+    if (p.cost or 0)>pre+1e-6 then
+     preShort=preShort+1
+     print("BM_PRE_PRESS_SHORT",profile,seed,case.name,w.W.t,key,pre,p.cost,ok,why or "none")
+    end
     if ok and (p.cost or 0)>0 and not firstPaid then
      firstPaid={time=w.W.t,mana=mana,key=key,cost=p.cost}
      print("BM_FIRST_PAID",profile,seed,case.name,w.W.t,key,mana,p.cost)
@@ -94,7 +110,10 @@ local function trial(profile,seed,case)
  trace.mana=rr.us.power;trace.counts=c
  trace.major=major;trace.initial=initial
  print("BM_MANA_PROGRESSION",profile,seed,case.name,initial,rr.presses,raw,trace.actual,trace.actualPost,trace.actualHawk,trace.actualArcane,trace.autos,trace.actualCost,trace.mana,trace.low,major,c.bestial_wrath or 0,c.rapid_fire or 0,short,positiveWait,readyShort)
+ print("BM_ALIGNMENT",profile,seed,case.name,preShort,readyShort,postSpend,unpaired)
+ assert.are.equal(readyShort,postSpend+unpaired)
  if profile~="shipped" then
+  assert.are.equal(0,preShort,"actual pre-press cost exceeds true Mana")
   if not case.major then assert.are.equal(0,major,"Major OFF") end
   assert.are.equal(0,raw,"custom source-refused press")
   assert.is_not_nil(firstPaid,"no paid cast request after regeneration")
