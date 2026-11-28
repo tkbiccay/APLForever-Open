@@ -68,16 +68,7 @@ local function trial(profile,seed,lane,adapter)
  if profile~="shipped" then
   local lists,warnings=H.Hekili:ImportSimcAPL("Paladin_Retribution","APLForever-Ret-Judgement-"..profile,files[profile],C.PACK)
   for _,k in ipairs({"precombat","default","crusader_open","seals","major_cooldowns","aoe","final_fallback"}) do assert.is_table(lists[k]) end
-  -- v1.0 historically has an unsupported Blessing of Might action.
-  -- Preserve exact input; only its specific importer warning is allowed and reported.
-  for line in (warnings or ""):gmatch("[^\r\n]+") do
-   if line:find("Unsupported action",1,true) then
-    assert.are.equal("current",profile,"new unsupported action")
-    assert.is_truthy(line:lower():find("blessing_of_might",1,true),"unexpected unsupported action")
-    v.importWarning=v.importWarning+1
-    print("R48_IMPORT_LIMIT",profile,line)
-   end
-  end
+  assert.is_falsy((warnings or ""):find("Unsupported action",1,true))
   assert.is_falsy((warnings or ""):find("Unknown key",1,true))
   H.Hekili.DB.profile.packs[C.PACK].lists=lists;H.Hekili:LoadScripts();H.Hekili:ReviewPacks()
   for k in pairs(lists) do assert.is_true(H.Hekili:IsListActive(C.PACK,k),k) end
@@ -102,6 +93,7 @@ local function trial(profile,seed,lane,adapter)
   if installed then return end;installed=true
   local press=w.W.press
   w.W.press=function(e,key,p)
+   local alreadyJudged=v.crusaderJudged>0
    local ok,why=press(e,key,p)
    if e==w.us and w.W.t>=loop.PULL then
     if not ok then
@@ -112,7 +104,7 @@ local function trial(profile,seed,lane,adapter)
       v.offence=v.offence+1
       if first then v.follow=v.follow+1 end
       first=true
-      if v.crusaderJudged>0 then v.post=v.post+1 end
+      if alreadyJudged then v.post=v.post+1 end
      end
     end
    end
@@ -149,13 +141,30 @@ local function trial(profile,seed,lane,adapter)
  end
  return v
 end
+describe("Ret exact protected v1.0 importer limitation",function()
+ it("reports the known unsupported action AND exact compiler failure, without running invalid combat",function()
+  local L=loop.new(stock);local H=L.us
+  assert.are.same({},H.loadErrors);assert.are.same({},H.errors)
+  local lists,warnings=H.Hekili:ImportSimcAPL("Paladin_Retribution","APLForever-Ret-v10-exact-negative",files.current,stock.PACK)
+  assert.is_table(lists)
+  assert.is_truthy((warnings or ""):find("Line 1: Unsupported action 'blessing_of_might'.",1,true),"known warning changed; reassess")
+  assert.is_falsy((warnings or ""):find("Unknown key",1,true))
+  H.Hekili.DB.profile.packs[stock.PACK].lists=lists
+  H.Hekili:LoadScripts();H.Hekili:ReviewPacks()
+  assert.are.equal(2,#H.errors,"unexpected compiler error set; reassess")
+  assert.is_truthy(H.errors[1]:find("Unable to compile 'action.blessing_of_might.known'",1,true))
+  assert.is_truthy(H.errors[2]:find("precombat:1 conditions",1,true))
+  for _,err in ipairs(H.errors) do assert.is_truthy(err:find("attempt to index field 'blessing_of_might' (a nil value)",1,true)) end
+  print("R48_PROTECTED_IMPORT_BLOCKED",warnings,H.errors[1],H.errors[2])
+ end)
+end)
 describe("Ret actual boss Crusader application and landed white refresh vs stock",function()
  local applied,refresh,missing=0,0,0
  for _,seed in ipairs({30417,30437,30461}) do
   for _,lane in ipairs({{name="boss-full",boss=true,pct=1},{name="boss-quarter",boss=true,pct=0.25},
    {name="normal-full",boss=false,pct=1}}) do
    it(("seed %d %s"):format(seed,lane.name),function()
-    for _,profile in ipairs({"shipped","current","v12","v13"}) do
+    for _,profile in ipairs({"shipped","v12","v13"}) do
      local a=trial(profile,seed,lane,false)
      local b=trial(profile,seed,lane,true)
      if lane.boss and profile~="shipped" then
