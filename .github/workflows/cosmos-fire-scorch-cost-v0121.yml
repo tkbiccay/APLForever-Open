@@ -1,0 +1,43 @@
+name: "Multiverse Fire v0.12.1 — Scorch cost and pre-press safety"
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/cosmos-fire-scorch-cost-v0121.yml"
+      - "experiments/native/aplforever_cosmos_fire_scorch_cost_v0121_spec.lua"
+      - "docs/Tests_Cosmos_Fire_Scorch_Cost_v0121.md"
+      - "roles/Mage/Current/APL_Mage_Fire_v1.0_Draft.txt"
+      - "roles/Mage/Candidates/APL_Mage_Fire_v1.1_Draft.txt"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-fire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: project
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: zmsl/hekili
+          ref: a4ca044512d7aacfdebca85cef617b1127115962
+          path: upstream/hekili
+          persist-credentials: false
+      - name: Verify source and immutable comparators
+        run: |
+          test "$(git -C upstream/hekili rev-parse HEAD)" = "a4ca044512d7aacfdebca85cef617b1127115962"
+          python project/scripts/validate_repository.py
+          echo "500a40752f3f3c1ec125262ce243996c1fb69b3da8a91af5c59ca6c3d165982a  project/roles/Mage/Current/APL_Mage_Fire_v1.0_Draft.txt" | sha256sum -c -
+          echo "dde6ce369f549ae38f68364ddc8c7e794519cc3bffba0356f8af5604c9426250  project/roles/Mage/Candidates/APL_Mage_Fire_v1.1_Draft.txt" | sha256sum -c -
+      - name: Bootstrap
+        working-directory: upstream/hekili
+        run: make bootstrap
+      - name: Execute matched Scorch affordability Cosmos
+        working-directory: upstream/hekili
+        env:
+          APLFOREVER_ROOT: ${{ github.workspace }}/project
+        run: |
+          cp "$APLFOREVER_ROOT/experiments/native/aplforever_cosmos_fire_scorch_cost_v0121_spec.lua" tests/Forever/aplforever_cosmos_fire_scorch_cost_v0121_spec.lua
+          .lua/bin/busted --verbose tests/Forever/aplforever_cosmos_fire_scorch_cost_v0121_spec.lua
