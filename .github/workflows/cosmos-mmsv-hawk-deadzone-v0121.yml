@@ -9,6 +9,7 @@ on:
       - "roles/Hunter/Current/APL_Hunter_Survival_DPS_v1.0_Draft.txt"
       - "roles/Hunter/Candidates/APL_Hunter_Marksmanship_v1.1_Draft.txt"
       - "roles/Hunter/Candidates/APL_Hunter_Survival_v1.1_Draft.txt"
+      - "roles/Hunter/Candidates/APL_Hunter_Survival_v1.2_Draft.txt"
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,6 +36,7 @@ jobs:
           echo "e58fe21c311c90d49c7cac8424f369ff08199d5c6cb35adbab2a03374ae7b12c  project/roles/Hunter/Current/APL_Hunter_Survival_DPS_v1.0_Draft.txt" | sha256sum -c -
           echo "fa434dbcfaf802ff1fbfc2d5f667b67aa840dc4603825018aeb2026aad8be007  project/roles/Hunter/Candidates/APL_Hunter_Marksmanship_v1.1_Draft.txt" | sha256sum -c -
           echo "34e47115c07fff0234ce03520d480ad3d035753cec38e1968d6557671b2df43f  project/roles/Hunter/Candidates/APL_Hunter_Survival_v1.1_Draft.txt" | sha256sum -c -
+          echo "d8225bf9201d09a20430b4923a4b5b7f6f2b68d9d24f1eabbba58faa45b02213  project/roles/Hunter/Candidates/APL_Hunter_Survival_v1.2_Draft.txt" | sha256sum -c -
       - name: Bootstrap
         working-directory: upstream/hekili
         run: make bootstrap
