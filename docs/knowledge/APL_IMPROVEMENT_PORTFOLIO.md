@@ -16,7 +16,7 @@
 | Paladin_Protection | v1.0 8f1ba35a4663 | v1.1 | #132 merged 36 worlds; 75 actual charge spends, 11 depletions, 19 expiries; candidate lower final Mana; retain v1.0 |
 | Paladin_Retribution | v1.0 dcbfa7e6c9ba (protected, confirmed not importable) | v1.3 Draft | #138 exact compiler failure, v1.2/v1.3 clean combat 54 worlds; no current valid cast comparison. Urgent compatibility path: keep v1.0 hash, assess existing v1.2 vs shipped and full v1.3, never silently promote |
 | Priest_Shadow | v1.0 66ee308453ae | v1.0 | #121 merged 19/19 native, 54 worlds, all matched outcomes identical; effective toggle auto-enable verified; retain Current |
-| Rogue_Assassination | v1.0 f817fe4ab906 | v1.1 | Audit existing candidate measured benefit; improve or retain |
+| Rogue_Assassination | v1.0 f817fe4ab906 | v1.1 | #147 10/10,45 worlds: plain loss observation 1503 Garrote refusals→0; secret-only loss 1500 refusals across3, v1.1 raw0 despite stale belief; verified fixture cause, mitigation retained, live gap; no promotion |
 | Rogue_Combat | v1.0 ff69f6d4baa3 | v1.1 | Audit existing candidate measured benefit; improve or retain |
 | Rogue_Subtlety | v1.0 3d5fa90ecfd4 | v1.1 | Audit existing candidate measured benefit; improve or retain |
 | Shaman_Elemental | v1.0 fd19fe1d83d9 | v1.0 | #123 measured 36 worlds: free low-Mana CL 1→21, all costs unchanged, three pairs fewer completions; retain, merged #123 (28/28 CI, 13/13 native) |
