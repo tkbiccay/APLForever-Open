@@ -20,6 +20,10 @@ for _,sp in ipairs(specs) do
  local n
  sp.apl.hawk,n=sp.apl.candidate:gsub("actions%+=/call_action_list,name=melee,if=target%.within5","actions+=/call_action_list,name=melee,if=target.within5&!target.outside5")
  assert.are.equal(1,n,"single melee branch confirmation guard")
+ if sp.name=="SV" then
+  sp.apl.proxy,n=sp.apl.candidate:gsub("actions%+=/call_action_list,name=melee,if=target%.within5","actions+=/call_action_list,name=melee,if=target.within5&(!target.outside5|(action.strider_kick.known&action.strider_kick.in_range))")
+  assert.are.equal(1,n,"single independently ranged melee proxy")
+ end
 end
 local function trial(sp,profile,seed,yd,pct,missing)
  local stock=sp.stock
@@ -37,6 +41,7 @@ local function trial(sp,profile,seed,yd,pct,missing)
  end
  assert.are.same({},H.errors)
  local known=sp.hawkKnown
+ if profile=="proxy" then assert.is_true(H.Hekili.State:IsKnown("strider_kick"),"source melee proxy learned control") end
  assert.are.equal(known,H.Hekili.State:IsKnown("summon_hawk"),"source kit known/unlearned control")
  if missing then H.ctl.rangeLib="none" end
  local t=H.Hekili.DB.profile.toggles
@@ -100,7 +105,7 @@ end
 describe("COSMOS-HUNTER-UNKNOWN-MELEE-v1",function()
  for _,sp in ipairs(specs) do
   for _,seed in ipairs({70411,70421,70433}) do
-   for _,lane in ipairs({{5,false},{5,true},{6,true},{12,true}}) do
+   for _,lane in ipairs({{5,false},{12,false},{5,true},{6,true},{12,true}}) do
     local yd,missing=unpack(lane)
     it(sp.name.." seed "..seed.." distance "..yd.." missing "..tostring(missing),function()
      local g={}
@@ -115,7 +120,10 @@ describe("COSMOS-HUNTER-UNKNOWN-MELEE-v1",function()
      if not missing then
       assert.are.same(b.counts,c.counts,"known melee control changed")
       assert.are.equal(b.mana,c.mana)
-      assert.is_true(c.actual+c.raptor>=4)
+      if sp.name=="MM" and yd==5 then
+       assert.is_false(g.hawk.counts.raptor_strike~=nil,"turret negative melee control")
+       assert.are.equal(0,c.actual+c.raptor)
+      else assert.is_true(c.actual+c.raptor>=4) end
      elseif yd==12 then
       assert.is_true(c.actual>=4,"ranged progression lost")
      end
@@ -123,6 +131,33 @@ describe("COSMOS-HUNTER-UNKNOWN-MELEE-v1",function()
      -- Require no unsafe press; preserve loss of actual melee swings if any.
     end)
    end
+  end
+ end
+end)
+
+-- The first guard blocks valid unknown-bracket melee, so only test a source kit
+-- with a separately learned ordinary melee spell that has a modeled range answer.
+-- This does not prove a secret or nil spell-specific range is safe.
+describe("COSMOS-SV-MELEE-PROXY-v1",function()
+ local sp=specs[3]
+ for _,seed in ipairs({80411,80421,80433}) do
+  for _,lane in ipairs({{5,false},{5,true},{6,true},{12,true}}) do
+   local yd,missing=unpack(lane)
+   it("SV proxy "..seed.." distance "..yd.." missing "..tostring(missing),function()
+    local b=trial(sp,"candidate",seed,yd,100,missing)
+    local c=trial(sp,"hawk",seed,yd,100,missing)
+    local d=trial(sp,"proxy",seed,yd,100,missing)
+    print("SV_MELEE_PROXY",seed,yd,missing,b.actual,c.actual,d.actual,b.raptor,c.raptor,d.raptor,b.raw,c.raw,d.raw,b.illegal,c.illegal,d.illegal,b.mana,c.mana,d.mana)
+    assert.are.equal(0,d.raw);assert.are.equal(0,d.short);assert.are.equal(0,d.illegal)
+    if yd==5 then
+     assert.are.same(b.counts,d.counts,"must retain valid melee action counts")
+     assert.are.equal(b.mana,d.mana)
+     assert.is_true(d.raptor>=1,"actual melee strike positive control")
+    else
+     assert.is_true(d.actual>=4,"legal follow-on progression")
+     assert.are.equal(0,d.raptor)
+    end
+   end)
   end
  end
 end)
