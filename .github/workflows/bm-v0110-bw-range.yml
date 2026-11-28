@@ -3,7 +3,7 @@ on:
   pull_request:
     paths:
       - ".github/workflows/bm-v0110-bw-range.yml"
-      - "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.3_Draft.txt"
+      - "roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.3_Draft.txt"
       - "experiments/native/aplforever_bm_bestial_range_v011_spec.lua"
   workflow_dispatch:
 permissions:

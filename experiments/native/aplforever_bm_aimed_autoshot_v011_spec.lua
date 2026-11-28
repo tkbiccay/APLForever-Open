@@ -5,7 +5,7 @@ local loop = require("Game.harness.loop")
 local hunter = require("Forever.helpers.hunter_world")
 local root = assert(os.getenv("APLFOREVER_ROOT"))
 local stock = assert(hunter.BeastMasteryTurret)
-local filename = "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.3_Draft.txt"
+local filename = "roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.3_Draft.txt"
 local f=assert(io.open(root.."/"..filename,"rb"))
 local original=assert(f:read("*a"));f:close()
 local old = "actions+=/aimed_shot,if=target.outside8&action.aimed_shot.in_range&ranged_remains>action.aimed_shot.cast+0.15"
