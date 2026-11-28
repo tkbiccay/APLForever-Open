@@ -5,6 +5,7 @@ on:
       - ".github/workflows/cosmos-arcane-channel-timing-v0121.yml"
       - "experiments/native/aplforever_cosmos_arcane_channel_timing_v0121_spec.lua"
       - "docs/Tests_Cosmos_Arcane_Channel_Timing_v0121.md"
+      - "experiments/native/arcane_cast_tie_scratch.py"
       - "roles/Mage/Current/APL_Mage_Arcane_v1.0_Draft.txt"
       - "roles/Mage/Candidates/APL_Mage_Arcane_v1.1_Draft.txt"
   workflow_dispatch:
@@ -41,3 +42,13 @@ jobs:
         run: |
           cp "$APLFOREVER_ROOT/experiments/native/aplforever_cosmos_arcane_channel_timing_v0121_spec.lua" tests/Forever/aplforever_cosmos_arcane_channel_timing_v0121_spec.lua
           .lua/bin/busted --verbose tests/Forever/aplforever_cosmos_arcane_channel_timing_v0121_spec.lua
+      - name: Execute isolated settled-cast clock-tie control
+        if: always()
+        working-directory: upstream/hekili
+        env:
+          APLFOREVER_ROOT: ${{ github.workspace }}/project
+          APLFOREVER_CAST_MODE: scratch
+        run: |
+          python "$APLFOREVER_ROOT/experiments/native/arcane_cast_tie_scratch.py"
+          .lua/bin/busted --verbose tests/Forever/aplforever_cosmos_arcane_channel_timing_v0121_spec.lua
+          git restore -- tests/Game/harness/world.lua
