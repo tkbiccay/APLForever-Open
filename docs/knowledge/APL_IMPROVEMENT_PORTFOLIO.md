@@ -6,7 +6,7 @@
 |---|---|---|---|
 | Druid_Balance | v1.0 1cf83328f343 | v1.0 | Retain v1.0 after #33: 60 worlds, late Insect eliminated but one medium fight regressed; no consistent gain; revisit estimate confidence and AoE |
 | Druid_Feral | v1.6 701838368217 (owner-selected engineering baseline; v1.0 historical Archive) | v1.6 Draft | v1.5 measured Barkskin merged #116; owner-requested v1.6 merged #122, icons10/10 + combat10/10 (40 worlds), 9–14 follow-ons, raw0; live gate pending |
-| Druid_Guardian | v1.0 f386e158a5e2 | v1.7 Draft | #124 opener/paid shift; #140 measured 48 worlds, combined Barkskin gates pass, mixed solo action counts; pending publication and live, retain v1.0 |
+| Druid_Guardian | v1.0 f386e158a5e2 | v1.7 Draft | #124 opener/paid shift; #140 measured 48 worlds, combined Barkskin gates pass, mixed solo action counts; merged and pending live, retain v1.0 |
 | Hunter_BeastMastery | v1.4 718182dca05b (owner-reported working) | v1.5 Draft | #139 merged 45 worlds: generic remains latest, potential recovery exposure34→21 but Hawk112→109, offensive219→214; retain v1.4, no unsafe earliest-expiry guard |
 | Hunter_Marksmanship | v1.0 43c78f4517f2 | v1.1 | Audit existing candidate measured benefit; improve or retain |
 | Hunter_Survival | v1.0 e58fe21c311c | v1.1 | Audit existing candidate measured benefit; improve or retain |
@@ -42,3 +42,6 @@ Exact hashes and paths in [catalogue](../../catalogue/roles.json). 23 Supported;
 - Priority exception: Ret exact protected v1.0 has a current-release compiler failure (PR #138); preserve bytes, test already-importable v1.2/v1.3 as engineering alternatives with source-native comparisons and document usable Draft explicitly. No replacement of protected selection without owner/live gate.
 - Joint P0 BM and Guardian: do not repeat Hawk reserve/earliest expiry or isolated Barkskin; retain v1.4/v1.0. Next examine live feedback or independently test actual cast timing/queue with valid source support; Feral P1 follows. Under-served roles remain approximately 3/4 of evidence work until all latest-release combat/fallback coverage is meaningful.
 - For each of 23 supported roles, compare exact protected/current (or explicit invalid-input failure), shipped and latest full candidate; reuse previous proof, classify missing latest-release evidence, measure meaningful gain or retain; no manufactured edits. Five healer roles remain blocked on verified group triage. All 61 bytes protected. [ROLE_COVERAGE](ROLE_COVERAGE.md) guides evidence gaps.
+
+
+**50/50 closure:** #140 final 25/25 CI, merged 28f849bc0a932916c4116be933ecc63088d58dba, postmerge integrity verified. Independent exact compatibility audit #141 measured 38/39 clean, 1 known Ret v1.0 blocked, no unexpected errors; 39 distinct protected/latest profiles, 61 hashes. Feral nested health guard flagged conservatively, Arms v1.0 known unguarded Bloodrage. No automatic APL selection. Next under-served role Fury v1.3 independent current-release cast/rage/Movement-OFF comparison versus exact v1.0 and shipped, reuse v0.11 evidence rather than claim it transfers.
