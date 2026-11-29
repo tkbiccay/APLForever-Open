@@ -1703,7 +1703,7 @@
       "last_working_apl": "roles/Warlock/Current/APL_Warlock_Demonology_DPS_v1.0_ReportedWorking.txt",
       "last_approved_apl": null,
       "shipped_default_apl": "roles/Warlock/Archive/APL_Warlock_Demonology_DPS_v0.8_Default.txt",
-      "latest_revision": "v1.0",
+      "latest_revision": "v1.1",
       "limitations": [],
       "revisions": [
         {
@@ -1752,6 +1752,24 @@
           "caveat": "Source-derived default COMPARATOR, not preferred. Exact import-normalised output and in-game result unverified. Default still has conditional auto Life Tap.",
           "legacy_filename": true,
           "relocated_from": "roles/APL_Warlock_Demonology_DPS_v0.8_Default.txt"
+        },
+        {
+          "revision": "v1.1",
+          "apl_file": "roles/Warlock/Candidates/APL_Warlock_Demonology_v1.1_Draft.txt",
+          "status": "Draft",
+          "sha256": "c5f138a18feafaae9075c542e2bd903cdbc1db0a9b5efb39c8ac8eeff21d3aaf",
+          "min_source_release": "v0.12.1",
+          "evidence": [
+            "29 Nov 2026 pinned Warlock.lua summon_imp and demonic_sacrifice alias; prior #130 DEMO-006 exact baseline. Full precombat pet restoration candidate, native tests pending."
+          ],
+          "test_results": [],
+          "rollback_reference": "roles/Warlock/Current/APL_Warlock_Demonology_DPS_v1.0_ReportedWorking.txt",
+          "game_build": null,
+          "addon_version": "v0.12.1",
+          "talents": null,
+          "gear": null,
+          "settings": "Standalone precombat recovery; all existing curse options and toggles preserved, no new setting.",
+          "caveat": "Unselected full Draft. Missing-pet precombat Imp only; intentionally no automatic in-combat summon or sacrifice; no Life Tap. Actual summon completion, Mana cost, observation and gameplay validation pending."
         }
       ],
       "apl_name": "Warlock_Demonology",
