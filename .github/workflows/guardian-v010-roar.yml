@@ -40,7 +40,7 @@ jobs:
         working-directory: upstream/hekili
         run: test "$(git rev-parse HEAD)" = "3c2cf3e32472cc807b1ba29d992fc13a273da8ee"
 
-      - name: Verify full historical hashes and keep Guardian Current unchanged
+      - name: Verify exact historical comparator independently of owner-selected Current
         working-directory: aplforever
         run: |
           python scripts/validate_repository.py
@@ -52,12 +52,18 @@ jobs:
           r = next(row for row in data["roles"] if row["apl_name"] == "Druid_Guardian")
           # Historical exact revisions and rollback are checked below; new candidates may coexist.
           assert {"v1.0", "v1.3", "v1.4", "v1.5"}.issubset({v["revision"] for v in r["revisions"]})
-          assert r["preferred_apl"] == r["last_working_apl"] == "roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt"
+          # v0.10 tests must retain the original comparator after an owner promotion.
+          historical = next(v for v in r["revisions"] if v["revision"] == "v1.0")
+          assert historical["apl_file"] == r["native_test_apl"]
+          assert historical["sha256"] == "f386e158a5e262e309dac7d0fd2929fb8e16e02b1378d71b5956c1bf6b99a786"
+          assert historical["status"] == "ReportedWorking"
+          assert r["preferred_apl"] == r["last_working_apl"] == r["protected_rollback_apl"]
+          assert select_revision(r, "v0.12.1")["sha256"] == "c318d2cdc2e63efd505735ed6cdc22b6fbdc88e6637c55a29c7f87248ee407ad"
           assert select_revision(r, "v0.10.0")["revision"] == "v1.0"
           assert next(v for v in r["revisions"] if v["revision"] == "v1.3")["sha256"] == "200d7109ffcc345c41b05312a49b658b9a456a6f17fb56ea952f84d1d57079e0"
           assert next(v for v in r["revisions"] if v["revision"] == "v1.4")["sha256"] == "03cc2ef5df2ed18228e8437adf9218ea59f9e2e816243978bee9c68aa501c464"
           assert next(v for v in r["revisions"] if v["revision"] == "v1.5")["sha256"] == "75de4388516e3e70cd77f292901c1205f1176dc3561ac9b54dac8fef6c2abcc2"
-          print("Guardian v1.5 unselected, exact 6 Guardian revisions and working rollback preserved")
+          print("Guardian historical v1.0 comparator and owner-selected v1.8 Current independently preserved")
           PY
           python scripts/build_native_manifest.py --output "$RUNNER_TEMP/aplforever-native-manifest.lua" --source-release v0.10.0
           {
