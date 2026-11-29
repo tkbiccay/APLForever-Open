@@ -32,11 +32,23 @@ local function trial(profile,seed,lane)
  t.cooldowns.value=false;t.cooldowns.override=false;t.cooldowns.infusion=false
  t.minor_cooldowns.value=false;t.minor_cooldowns.override=false;t.defensives.value=false;t.interrupts.value=false;t.movement.value=false
  t.mode.value=lane.mode
+ -- Released State.reset clamps the Primary AoE display to spec.aoe (not
+ -- the number of attacking mobs in the world). Explicit test-profile
+ -- threshold, not an APL setting requirement or a direct Belief write.
+ local sid=H.Hekili.State.spec.id
+ local sp=assert(H.Hekili.DB.profile.specs[sid])
+ print("GUARDIAN_PACK_PROFILE",profile,seed,lane.name,sid,sp.aoe,H.Hekili.Engine.settings.specs[sid].aoe)
+ if lane.mode=="aoe" then sp.aoe=3 end
+ local samples=0
  local v={raw=0,short=0,early=0,observed=0,core=0,first=math.huge,auras=0,uptime=0,cancel=0,strike=0}
  local installed=false
  local r=loop.run(L,seed,{duration=65,arm="bands",on=function(w,_,time)
   if time>=loop.PULL then
    local S=H.Hekili.State
+   if samples<3 then
+    samples=samples+1
+    print("GUARDIAN_PACK_OBS",profile,seed,lane.name,time,tostring(S.group),tostring(S.aggro),S.active_enemies,S.true_active_enemies,S.min_targets,S.max_targets,H.Hekili.Engine.settings.toggles.mode.value,H.Hekili.Engine.settings.specs[sid].aoe)
+   end
    if S.group==lane.group and S.aggro==lane.threat and (lane.mode~="aoe" or S.active_enemies>=3) then v.observed=v.observed+1 end
   end
   if installed then return end;installed=true
