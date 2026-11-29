@@ -20,6 +20,8 @@ local function trial(profile,seed,lane)
  for k,v in pairs(stock.WORLD.pet) do pet[k]=v end
  pet.up=lane=="healthy"
  local C=setmetatable({WORLD=setmetatable({power=initial,distance=25,mobHealth=1e9,pet=pet,
+ -- Pre-existing sacrifice must be present BEFORE the first recommendation.
+ buffs=not absent and {{18791,7200}} or {},
  script=function(W,e)
   if absent then
    -- No sacrificed aura and no demon at initialisation. Source summon
@@ -30,7 +32,16 @@ local function trial(profile,seed,lane)
    if lane=="sacrificed" then e.demon=nil end
   end
   W.moveTo(e,25)
- end},{__index=stock.WORLD})},{__index=stock})
+ end},{__index=stock.WORLD}),OBSERVE=setmetatable({plainPower={[0]="ooc"},powerMax=true},{__index=stock.OBSERVE})},{__index=stock})
+ -- Trace the very first press via the resolver, before the post-press hook.
+ function C.resolve(key,H,e)
+  local p=stock.resolve(key,H,e)
+  if key=="summon_imp" then
+   local S=H.Hekili.State
+   print("DEMO_PET_FIRST_RESOLVE",profile,seed,lane,tostring(e and e.auras[18791]~=nil),e and e.power or -1,S.mana.lo,p.cost,tostring(S.buff.touch_of_fire.up),tostring(S.buff.demonic_sacrifice.up),S.action.shadow_bolt.cost,S.action.immolate.cost,S.action.corruption.cost,S.action.bane_of_agony.cost)
+  end
+  return p
+ end
  local L=loop.new(C);local H=L.us
  assert.are.same({},H.loadErrors);assert.are.same({},H.Hekili.Class.loadErrors or {})
  if profile~="shipped" then
