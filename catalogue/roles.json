@@ -1704,7 +1704,9 @@
       "last_approved_apl": null,
       "shipped_default_apl": "roles/Warlock/Archive/APL_Warlock_Demonology_DPS_v0.8_Default.txt",
       "latest_revision": "v1.1",
-      "limitations": [],
+      "limitations": [
+        "Released v0.12.1 pet.up phantom expiry from zero lastCast+3600 at early clock; pet.alive alternative passes scoped native gate. Actual live pet health/curse visibility and pet damage unverified."
+      ],
       "revisions": [
         {
           "revision": "v1.0",
@@ -1762,16 +1764,24 @@
           "evidence": [
             "29 Nov 2026 pinned Warlock.lua summon_imp and demonic_sacrifice alias; prior #130 DEMO-006 exact baseline. Full precombat pet restoration candidate, native tests pending.",
             "Failed first exact candidate c5f138a18feafaae9075c542e2bd903cdbc1db0a9b5efb39c8ac8eeff21d3aaf at a7ea074ae62598ad5027bd7500b61a8097e0dcac: native 6/12, intentional sacrifice and quarter-Mana unwanted summons; repository rejected inherited settings.assigned_curse. https://github.com/tkbiccay/APLForever-Open/actions/runs/46243437226. Prior exact bytes remain at that commit. Refined explicit constituent aura guards, dynamic opener reserve and no settings; validation pending.",
-            "Confirmed clock-dependent pet.up phantom expiry, exact old hash f25e106746ead6ac87acaece5278d656ad0e7ce701f52aa966f6abaed309e79b head 722fa8188003be53cda8375d0f1f8861688b6d05; 27/30 https://github.com/tkbiccay/APLForever-Open/actions/runs/46260438636. New full APL uses released pet.alive; tests pending. No upstream modification."
+            "Confirmed clock-dependent pet.up phantom expiry, exact old hash f25e106746ead6ac87acaece5278d656ad0e7ce701f52aa966f6abaed309e79b head 722fa8188003be53cda8375d0f1f8861688b6d05; 27/30 https://github.com/tkbiccay/APLForever-Open/actions/runs/46260438636. New full APL uses released pet.alive; tests pending. No upstream modification.",
+            "Full exact stored pet.alive alternative 30/30 native; all 10 workflows green at 55783f4b388ebf6df6f4c89d5d1b02831ee0e21e; https://github.com/tkbiccay/APLForever-Open/actions/runs/46265822154"
           ],
-          "test_results": [],
+          "test_results": [
+            {
+              "kind": "native_stored_full_apl",
+              "source": "Hekili Forever v0.12.1 a4ca044512d7aacfdebca85cef617b1127115962",
+              "reference": "https://github.com/tkbiccay/APLForever-Open/actions/runs/46265822154",
+              "result": "PASS 30/30; 36 F3 worlds and 21 F1 instances/63 samples. Three missing-demon summons completed with pet arrival and 61 offensive follow-ons; nine unaffected controls exact action/Mana parity; no custom raw/short/Tap or duplicate predicted summon. First icon persistence at L1/4/8 early and L1/4/8/60 late; sacrifice and boss curse controls passed. Pet damage and live proof unavailable."
+            }
+          ],
           "rollback_reference": "roles/Warlock/Current/APL_Warlock_Demonology_DPS_v1.0_ReportedWorking.txt",
           "game_build": null,
           "addon_version": "v0.12.1",
           "talents": null,
           "gear": null,
           "settings": "Standalone boss Elements fallback only; never replace an observed other curse. Existing cooldown off-switches unchanged. No required settings.",
-          "caveat": "Unselected Draft; pet.alive alternative pending exact validation; live pet health observation, curse intent and actual recovery unverified. No Life Tap or in-combat summon."
+          "caveat": "Native-validated unselected Draft; full native 30/30 and ten workflows passed at measured head. Pet health observation, live recovery/curse intent, lower-level actual Mana pools, remaining PvE contexts and net DPS unverified. No Life Tap or in-combat summon; protect DEMO-006."
         }
       ],
       "apl_name": "Warlock_Demonology",
