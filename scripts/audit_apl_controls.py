@@ -20,7 +20,7 @@ TOKEN = re.compile(r"(?<![\w.])(settings|toggle)\.([a-z_][a-z0-9_]*)\b")
 # Exceptions document exact pre-policy bytes, not permission to create a new
 # settings-dependent APL or select one as Approved. New Sha -> fails closed.
 HISTORICAL_SETTINGS = {
-    ("roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
+    ("roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
      "f386e158a5e262e309dac7d0fd2929fb8e16e02b1378d71b5956c1bf6b99a786"):
         {"settings.maintain_demoralizing_roar"},
     ("roles/Warlock/Current/APL_Warlock_Demonology_DPS_v1.0_ReportedWorking.txt",
@@ -31,7 +31,7 @@ HISTORICAL_SETTINGS = {
         {"settings.assigned_curse"},
     # A previously produced v1.3 Draft on PR #22, historically BEFORE the
     # 20 Nov maintainer-wide rule. v1.4 is intended to supersede it.
-    ("roles/Druid/Candidates/APL_Druid_Guardian_v1.3_Draft.txt",
+    ("roles/Druid/Archive/APL_Druid_Guardian_v1.3_Draft.txt",
      "200d7109ffcc345c41b05312a49b658b9a456a6f17fb56ea952f84d1d57079e0"):
         {"settings.maintain_demoralizing_roar"},
 }

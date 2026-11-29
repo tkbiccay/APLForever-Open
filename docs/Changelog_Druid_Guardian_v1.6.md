@@ -1,6 +1,6 @@
 # Changelog — Guardian v1.6
 
-**21 November 2026 · New fully self-contained Guardian Tank Draft, UNSELECTED.** Published Hekili Forever v0.11.0 at zmsl/hekili commit 86b739cbc4e6afbcbc693c3790ee81197fc6234b. Full v1.6 APL file [here](../roles/Druid/Candidates/APL_Druid_Guardian_v1.6_Draft.txt), SHA256 **c9eaeca6f10bc89bb28cc6db11394324ce1125c0b9e58430ebf96d6e9118f6f0**.
+**21 November 2026 · New fully self-contained Guardian Tank Draft, UNSELECTED.** Published Hekili Forever v0.11.0 at zmsl/hekili commit 86b739cbc4e6afbcbc693c3790ee81197fc6234b. Full v1.6 APL file [here](../roles/Druid/Archive/APL_Druid_Guardian_v1.6_Draft.txt), SHA256 **c9eaeca6f10bc89bb28cc6db11394324ce1125c0b9e58430ebf96d6e9118f6f0**.
 
 **Exactly one complete-APL change from immutable v1.5:** appended **&gcd.remains=0** to the existing native-toggle-controlled Barkskin action. The verified expression prevents v1.5 from being recommended three times while a source-world GCD is still running. Previous partial experimental guard (<=0.05) only reduced three GCD refusals to one and was **rejected**, not shipped.
 

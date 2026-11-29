@@ -81,6 +81,26 @@ class NativeManifestTests(unittest.TestCase):
             )
             self.assertEqual(verified, self.expected_protected_revision_count())
 
+    def test_owner_druid_v18_designations_preserve_history(self) -> None:
+        data = json.loads((ROOT / "catalogue" / "roles.json").read_text(encoding="utf-8"))
+        for name, sha, old in (
+            ("Druid_Feral", "1b2bbc4ac66458d3ff6b5667dab02d25c2177c49e89c285862521f44876429db", "v1.6"),
+            ("Druid_Guardian", "c318d2cdc2e63efd505735ed6cdc22b6fbdc88e6637c55a29c7f87248ee407ad", "v1.0"),
+        ):
+            role = next(r for r in data["roles"] if r["apl_name"] == name)
+            current = next(v for v in role["revisions"] if v["apl_file"] == role["protected_rollback_apl"])
+            self.assertEqual("v1.8", current["revision"])
+            self.assertEqual("ReportedWorking", current["status"])
+            self.assertEqual(sha, current["sha256"])
+            self.assertEqual(role["preferred_apl"], role["last_working_apl"])
+            self.assertEqual(current["apl_file"], role["last_working_apl"])
+            self.assertIsNone(role["last_approved_apl"])
+            self.assertEqual("NeedsRetest", role["validation_status"])
+            prior = next(v for v in role["revisions"] if v["revision"] == old)
+            self.assertIn("/Archive/", prior["apl_file"])
+            self.assertEqual(current, manifest.select_revision(role, "v0.12.1"))
+            self.assertNotEqual(current, manifest.select_revision(role, "v0.11.0"))
+
     def test_fury_guarded_candidate_does_not_displace_protected_current(self) -> None:
         # The newest Fury v1.1 is a standalone Draft under Candidates; all
         # supported release manifests still use the exact v1.0 Current.

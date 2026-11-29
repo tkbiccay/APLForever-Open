@@ -11,7 +11,7 @@ end
 local apl={
  current=read("roles/Druid/Archive/APL_Druid_Feral_DPS_v1.0_Draft.txt"),
  prior=read("roles/Druid/Archive/APL_Druid_Feral_v1.5_Draft.txt"),
- new=read("roles/Druid/Current/APL_Druid_Feral_v1.6_Draft.txt")
+ new=read("roles/Druid/Archive/APL_Druid_Feral_v1.6_Draft.txt")
 }
 local originalCharacter=stock.character
 local oldEffects={}

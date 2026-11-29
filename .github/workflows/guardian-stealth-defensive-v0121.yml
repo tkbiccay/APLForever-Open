@@ -5,9 +5,9 @@ on:
       - ".github/workflows/guardian-stealth-defensive-v0121.yml"
       - "experiments/native/aplforever_guardian_stealth_defensive_v0121_spec.lua"
       - "docs/Tests_Breadth_Guardian_Stealth_Defensive_v0121.md"
-      - "roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt"
-      - "roles/Druid/Candidates/APL_Druid_Guardian_v1.6_Draft.txt"
-      - "roles/Druid/Candidates/APL_Druid_Guardian_v1.7_Draft.txt"
+      - "roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt"
+      - "roles/Druid/Archive/APL_Druid_Guardian_v1.6_Draft.txt"
+      - "roles/Druid/Archive/APL_Druid_Guardian_v1.7_Draft.txt"
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,9 +30,9 @@ jobs:
         run: |
           test "$(git -C upstream/hekili rev-parse HEAD)" = "a4ca044512d7aacfdebca85cef617b1127115962"
           python project/scripts/validate_repository.py
-          echo "f386e158a5e262e309dac7d0fd2929fb8e16e02b1378d71b5956c1bf6b99a786  project/roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt" | sha256sum -c -
-          echo "c9eaeca6f10bc89bb28cc6db11394324ce1125c0b9e58430ebf96d6e9118f6f0  project/roles/Druid/Candidates/APL_Druid_Guardian_v1.6_Draft.txt" | sha256sum -c -
-          echo "47fd6bd92230619eee15ffb1ef0f823ce7ccd768ea5678deb70f0ca93df8aa40  project/roles/Druid/Candidates/APL_Druid_Guardian_v1.7_Draft.txt" | sha256sum -c -
+          echo "f386e158a5e262e309dac7d0fd2929fb8e16e02b1378d71b5956c1bf6b99a786  project/roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt" | sha256sum -c -
+          echo "c9eaeca6f10bc89bb28cc6db11394324ce1125c0b9e58430ebf96d6e9118f6f0  project/roles/Druid/Archive/APL_Druid_Guardian_v1.6_Draft.txt" | sha256sum -c -
+          echo "47fd6bd92230619eee15ffb1ef0f823ce7ccd768ea5678deb70f0ca93df8aa40  project/roles/Druid/Archive/APL_Druid_Guardian_v1.7_Draft.txt" | sha256sum -c -
       - name: Bootstrap released source
         working-directory: upstream/hekili
         run: make bootstrap

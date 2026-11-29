@@ -6,7 +6,7 @@ local root=assert(os.getenv("APLFOREVER_ROOT"))
 local function read(path)
  local f=assert(io.open(root.."/"..path,"rb"));local s=assert(f:read("*a"));f:close();return s
 end
-local apl={working=read("roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt"),v17=read("roles/Druid/Candidates/APL_Druid_Guardian_v1.7_Draft.txt"),v18=read("roles/Druid/Candidates/APL_Druid_Guardian_v1.8_Draft.txt")}
+local apl={working=read("roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt"),v17=read("roles/Druid/Archive/APL_Druid_Guardian_v1.7_Draft.txt"),v18=read("roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt")}
 local start,stop=assert(apl.v17:find("(group&time>=5)",1,true))
 assert.are.equal(apl.v17:sub(1,start-1).."(group&(time>=5|(active_enemies>=3&action.swipe_bear.known&rage.lo>=action.demoralizing_roar.cost+action.swipe_bear.cost)))"..apl.v17:sub(stop+1),apl.v18)
 local function trial(profile,seed,lane)

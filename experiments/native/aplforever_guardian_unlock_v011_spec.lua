@@ -13,8 +13,8 @@ local learn = setmetatable({
     [417141] = math.huge, [1328617] = math.huge, [1328616] = 34,
 }, { __index = ws.learn("DRUID") })
 local files = {
-    working = "roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
-    candidate = "roles/Druid/Candidates/APL_Druid_Guardian_v1.5_Draft.txt",
+    working = "roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
+    candidate = "roles/Druid/Archive/APL_Druid_Guardian_v1.5_Draft.txt",
 }
 local cases = {
     { level = 9,  label = "caster-before-bear", attackers = 1 },
