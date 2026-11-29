@@ -279,7 +279,7 @@
           "talents": null,
           "gear": null,
           "settings": "Existing Defensives toggle only",
-          "caveat": "Reported Working / Needs Retest; owner-selected Current and protected rollback. Prior native proof remains scoped; exact client import and targeted live warning/mitigation/throughput evidence not independently verified. Not Approved. Unselected health-warning-only Draft based on protected v1.6. Split equivalent group/AoE and known-health single solo Barkskin. Native warning disappearance and measured behaviour parity passed; live warning disappearance pending. v1.7 range-order alternative rejected independently, not included.",
+          "caveat": "Reported Working / Needs Retest; owner-selected Current and protected rollback. Prior native proof remains scoped; exact client import and targeted live warning/mitigation/throughput evidence not independently verified. Not Approved. Before selection, this was a health-warning-only Draft based on protected v1.6. Split equivalent group/AoE and known-health single solo Barkskin. Native warning disappearance and measured behaviour parity passed; live warning disappearance pending. v1.7 range-order alternative rejected independently, not included.",
           "relocation_history": [],
           "relocated_from": "roles/Druid/Candidates/APL_Druid_Feral_v1.8_Draft.txt",
           "status_transition": {
@@ -566,7 +566,7 @@
           "talents": "Source Guardian Bear build",
           "gear": "Source synthetic world",
           "settings": "No new settings; existing toggles and actual aggro preserved",
-          "caveat": "Reported Working / Needs Retest; owner-selected Current and protected rollback. Prior native proof remains scoped; exact client import and targeted live warning/mitigation/throughput evidence not independently verified. Not Approved. Native-validated unselected Draft; benefit scoped to three observed/selected enemies and adequate Rage, tested with explicit manual AoE threshold3, not automatic enemy count. Default profile threshold2 will not by itself satisfy >=3; no required setting change. Damage prevention, threat, live group/solo and remaining levelling/defensive ON tests unverified. Final publication CI separate.",
+          "caveat": "Reported Working / Needs Retest; owner-selected Current and protected rollback. Prior native proof remains scoped; exact client import and targeted live warning/mitigation/throughput evidence not independently verified. Not Approved. Before selection, this was a native-validated Draft; benefit scoped to three observed/selected enemies and adequate Rage, tested with explicit manual AoE threshold3, not automatic enemy count. Default profile threshold2 will not by itself satisfy >=3; no required setting change. Damage prevention, threat, live group/solo and remaining levelling/defensive ON tests unverified. Final publication CI separate.",
           "relocation_history": [],
           "relocated_from": "roles/Druid/Candidates/APL_Druid_Guardian_v1.8_Draft.txt",
           "status_transition": {
