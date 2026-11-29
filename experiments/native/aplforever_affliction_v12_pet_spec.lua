@@ -9,6 +9,12 @@ local oldLine="actions.precombat=summon_imp,if=action.summon_imp.known&!pet.up"
 local newLine="actions.precombat=summon_imp,if=action.summon_imp.known&!pet.alive&!buff.burning_shadow.up&!buff.fel_stamina.up&!buff.touch_of_fire.up&!buff.fel_energy.up&!action.summon_imp.executing&mana.lo>=action.summon_imp.cost+action.shadow_bolt.cost+action.corruption.cost+action.bane_of_agony.cost"
 assert.are.equal(oldLine,apl.current:sub(1,#oldLine))
 assert.are.equal(newLine..apl.current:sub(#oldLine+1),apl.candidate)
+-- Test-only full-string ablations; never alter stored APL or upstream.
+local reserve="&mana.lo>=action.summon_imp.cost+action.shadow_bolt.cost+action.corruption.cost+action.bane_of_agony.cost"
+assert.are.equal(reserve,newLine:sub(-#reserve))
+apl.no_reserve=newLine:sub(1,-#reserve-1)..apl.current:sub(#oldLine+1)
+apl.old_presence=newLine:gsub("!pet%.alive","!pet.up")..apl.current:sub(#oldLine+1)
+apl.sacrifice_only=oldLine.."&!buff.burning_shadow.up&!buff.fel_stamina.up&!buff.touch_of_fire.up&!buff.fel_energy.up"..apl.current:sub(#oldLine+1)
 local function install(H,profile,C)
  assert.are.same({},H.loadErrors);assert.are.same({},H.Hekili.Class.loadErrors or {})
  if profile~="shipped" then
@@ -91,6 +97,20 @@ local function trial(profile,seed,lane)
   W.moveTo(e,25)
  end},{__index=stock.WORLD}),OBSERVE=setmetatable({plainPower={[0]="ooc"},powerMax=true},{__index=stock.OBSERVE})},{__index=stock})
  local L=loop.new(C);local H=L.us;install(H,profile,C)
+ -- Source loop resets oracle state before resolve; driver may still hold a
+ -- forecast, so record both distinctly and never use either to drive truth.
+ local first=true
+ function C.resolve(key,oracle,e)
+  if first then
+   first=false
+   local function show(label,I)
+    local S=I.Hekili.State
+    print("AFF_PET_FIRST",profile,seed,lane,label,key,tostring(I.ctl.exists.pet),tostring(S.pet.up),tostring(S.pet.alive),tostring(S.buff.burning_shadow.up),tostring(S.buff.fel_stamina.up),tostring(S.buff.touch_of_fire.up),tostring(S.buff.fel_energy.up),tostring(S.action.summon_imp.executing),S.mana.lo,S.action.summon_imp.cost,S.action.shadow_bolt.cost,S.action.corruption.cost,S.action.bane_of_agony.cost,tostring(e.auras[18789]~=nil),e.power)
+   end
+   show("oracle-reset",oracle);show("driver-forecast",H)
+  end
+  return stock.resolve(key,oracle,e)
+ end
  local v={raw=0,short=0,summon=0,afterPull=0,petUp=0,actual=0,tap=0,follow=0}
  local installed=false
  local rr=loop.run(L,seed,{duration=60,on=function(w)
@@ -141,5 +161,19 @@ describe("Affliction complete native pet-intent comparisons",function()
     end
    end)
   end
+ end
+end)
+
+-- Keep all original strict gates. Ablation outcomes are diagnostic, not a
+-- waiver, and do not alter production selection. Three distinct axes:
+-- reserve alone, permanent presence alone, both absent (sacrifice only).
+describe("Affliction failed-first causal ablation",function()
+ for _,lane in ipairs({"absent","sacrificed","healthy","low"}) do
+  it("compare guard variants "..lane,function()
+   for _,profile in ipairs({"no_reserve","old_presence","sacrifice_only"}) do
+    local v=trial(profile,94711,lane)
+    print("AFF_PET_ABLATION",profile,lane,v.summon,v.petUp,v.actual,v.follow,v.raw,v.short,v.mana,tostring(v.sacrifice))
+   end
+  end)
  end
 end)
