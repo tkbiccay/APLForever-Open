@@ -517,7 +517,8 @@
         "Archived v1.2 is not selected, preferred, reported-working or Approved; source world can test accepted Hawk casts but cannot prove real pet damage or live cooldown-manager observation.",
         "Hunter BM v1.3 pet Bestial Wrath source-range correction is an unselected experiment; cannot prove real pet DPS, optional cooldown intent or in-game safety until tested.",
         "BM v1.4 is owner-reported working and selected Current; actual revive/arrival, player intent, installed build, level and scenarios remain unverified. Historical source-native results retained.",
-        "Pre10 v0.11 native 12/12 PASS rank/range negative check; released BM Turret fixture lacks level-1 Raptor Strike and Auto Shot; 4/6yd only source setup action and no three real combat presses. Needs genuine low-level kit fixture or player gameplay; not Approved or source proof of full level1–9 rotation."
+        "Pre10 v0.11 native 12/12 PASS rank/range negative check; released BM Turret fixture lacks level-1 Raptor Strike and Auto Shot; 4/6yd only source setup action and no three real combat presses. Needs genuine low-level kit fixture or player gameplay; not Approved or source proof of full level1–9 rotation.",
+        "v1.6 learned Wing Clip explicit negative guards contradictory bracket, native scoped gain. Fully missing spell+bracket or pre-L12 remains permissive; L12 6yd before Hawk has no legal filler in tested kit. Real client range and pet recovery pending."
       ],
       "revisions": [
         {
@@ -700,16 +701,24 @@
           "sha256": "d4947a366840f8ab9b4157438e0cf1e0606879606eed40af0fd12885c88de003",
           "min_source_release": "v0.12.1",
           "evidence": [
-            "#174 scoped Survival guard verified; #168 stock BM turret lacks learned melee kit; #44938679671 augmented source BM Raptor strike proof. Independent BM receiving-kit validation pending. Existing pet_out correctly excludes predicted guardians; no pet change."
+            "#174 scoped Survival guard verified; #168 stock BM turret lacks learned melee kit; #44938679671 augmented source BM Raptor strike proof. Independent BM receiving-kit validation pending. Existing pet_out correctly excludes predicted guardians; no pet change.",
+            "Exact full stored candidate 21/21 native, 60 F3,12 F1 instances/36 samples, 11/11 workflows passed at 8496e1db47b909b85a5fdd4a169a6fe1da36c94b; https://github.com/tkbiccay/APLForever-Open/actions/runs/46275114951"
           ],
-          "test_results": [],
+          "test_results": [
+            {
+              "kind": "native_stored_full_apl",
+              "source": "Hekili Forever v0.12.1 a4ca044512d7aacfdebca85cef617b1127115962",
+              "reference": "https://github.com/tkbiccay/APLForever-Open/actions/runs/46275114951",
+              "result": "PASS 21/21. Partial range loss at6/12yd: v1.4/v1.5 each 1956 refused/illegal requests→0 v1.6, actual offensive0→85 (24 Hawk at6yd +61 at12yd), 9 unaffected pairs exact counts/Mana incl60/60 Raptor strikes. All15 v1.6 raw/short/illegal0. Shipped at6yd 972 refusals, at12yd 66 casts vs61 v1.6, higher end Mana custom; no proven DPS advantage. L12 explicit negative NO_ACTION at6yd before Hawk learned; L11 or fully missing range permissive. No live."
+            }
+          ],
           "rollback_reference": "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt",
           "game_build": null,
           "addon_version": "v0.12.1",
           "talents": "Source BM turret plus learned baseline Raptor/Wing Clip test kit",
           "gear": "Source world synthetic gear",
           "settings": "Standalone; existing toggles unchanged",
-          "caveat": "Unselected Draft; native exact full comparison pending. Fully missing range remains permissive; actual pet recovery and net DPS unverified. Based on v1.4, not mixed v1.5."
+          "caveat": "Native-validated unselected Draft; scoped partial-range improvement. Full absence of observations and pre-Wing Clip range remain permissive; L12 at6yd no castable continuation in tested kit, deliberate no-action. Real pet recovery, live range and net DPS unverified. Final publication CI separate."
         }
       ],
       "apl_name": "Hunter_BeastMastery",
