@@ -1989,12 +1989,16 @@
           "revision": "v1.1",
           "apl_file": "roles/Warlock/Candidates/APL_Warlock_Destruction_v1.1_Draft.txt",
           "status": "Draft",
-          "sha256": "527e86c4f84cf69d10e011cb75ac80f3cb08b234d69f646077bea9e89774a0c3",
+          "sha256": "2bd65ac4fe330a33f452d6bc2fbe107f26b1e63cf75957c7b75f34d6469d4f3a",
           "min_source_release": "v0.12.1",
           "evidence": [
             {
               "kind": "source",
               "reference": "Warlock.lua L279–315, L379–389, L535–580, L1091–1095; warlock_world.lua Destruction pack and reagent/cost handling; #175/#182 prior evidence, independent Destruction gates pending."
+            },
+            {
+              "kind": "native",
+              "reference": "Failed first exact head cc700640799684dbc2fbcfb80bbce0c7f1308c13 SHA256 527e86c4f84cf69d10e011cb75ac80f3cb08b234d69f646077bea9e89774a0c3: https://github.com/tkbiccay/APLForever-Open/actions/runs/46311556115 compiled soul_shards.current against scalar (3 errors); original bytes retained in PR commit. Remove redundant explicit shard expression, retain released sharded() usability and independent actual zero-shard fallback gate. Retest pending."
             }
           ],
           "test_results": [],
@@ -2004,7 +2008,7 @@
           "talents": "Released Destruction fixture",
           "gear": "Released synthetic world",
           "settings": "No new required settings or combat summons; preserve existing sacrifice alias and combat rotation.",
-          "caveat": "Unselected Draft, two precombat lines only. Native tests not yet run. No live or DPS proof."
+          "caveat": "Unselected Draft, two precombat lines only; first unmerged variant rejected for scalar resource compilation. Native shard usability remains mandatory, zero-shard actual Imp gate unchanged. Refined exact candidate native/live tests pending."
         }
       ],
       "apl_name": "Warlock_Destruction",
