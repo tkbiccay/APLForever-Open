@@ -264,11 +264,12 @@
       "last_working_apl": "roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
       "last_approved_apl": null,
       "shipped_default_apl": null,
-      "latest_revision": "v1.7",
+      "latest_revision": "v1.8",
       "limitations": [
         "Guardian v1.5 aggro-driven Roar can under-maintain debuff when threat is hidden. Source-native tests control the client aggro response; no real threat, output, in-game or high-Rage Maul proof.",
         "21 Nov 2026 v0.11 source-native long-fight verified Guardian v1.5 landed Roar 30s expiry and safe resist retry, but source kit omits Barkskin so Defensives ON behaviour and real mitigation remain untested. Roar accepted presses may resist and are not equal to debuff auras; prior false-positive red checks preserved. No promotion.",
-        "v1.5 newly source-tested with class-backed TEST-ONLY Guardian Barkskin: Defensives ON at 4yd caused 3 repeated ready-but-GCD-refused Barkskin first icons (source 44943855823). v1.6 unselected Draft adds strictly verified gcd.remains=0 to complete Barkskin line; bounded 5/5 in-memory AND STORED full-file source proof 44945344925 zero refusals. Real tank damage prevention and client threat still unmeasured; preserve reported-working v1.0."
+        "v1.5 newly source-tested with class-backed TEST-ONLY Guardian Barkskin: Defensives ON at 4yd caused 3 repeated ready-but-GCD-refused Barkskin first icons (source 44943855823). v1.6 unselected Draft adds strictly verified gcd.remains=0 to complete Barkskin line; bounded 5/5 in-memory AND STORED full-file source proof 44945344925 zero refusals. Real tank damage prevention and client threat still unmeasured; preserve reported-working v1.0.",
+        "v1.8 earlier group Roar scoped to observed/selected >=3 enemies and sufficient Rage; native manual threshold3, true observed count1, default threshold2. No claim of all-mob debuff application or damage reduction."
       ],
       "revisions": [
         {
@@ -476,6 +477,32 @@
           "gear": "Source Guardian fixture",
           "settings": "Manual solo Prowl only; native toggles retained",
           "caveat": "Unselected Draft. Modelled hit/miss, paid Bear transition and ordinary tank parity in test-only adapter; actual live facing, damage mitigation, unlocks, Barkskin ON and Maul regression remain pending. Reported-working v1.0 protected."
+        },
+        {
+          "revision": "v1.8",
+          "apl_file": "roles/Druid/Candidates/APL_Druid_Guardian_v1.8_Draft.txt",
+          "status": "Draft",
+          "sha256": "c318d2cdc2e63efd505735ed6cdc22b6fbdc88e6637c55a29c7f87248ee407ad",
+          "min_source_release": "v0.12.1",
+          "evidence": [
+            "29 Nov source-reviewed grouped pack early Roar opportunity; #58/#64 landed Roar/aggro prior proof; #158 rejected early Maul unchanged. Full matched validation pending.",
+            "Exact full stored v1.8 16/16 native,60 F3,11/11 workflows at 7e7df5ea190a60b5b9084e4c1e2169b46e6ae36e; https://github.com/tkbiccay/APLForever-Open/actions/runs/46288498390"
+          ],
+          "test_results": [
+            {
+              "kind": "native_stored_full_apl",
+              "source": "Hekili Forever v0.12.1 a4ca044512d7aacfdebca85cef617b1127115962",
+              "reference": "https://github.com/tkbiccay/APLForever-Open/actions/runs/46288498390",
+              "result": "PASS 16/16. Manual AoE threshold3, observed true count1, game default originally2. Three high-Rage grouped worlds first landed Roar6.6/7/9.8→0.4s; first15s target aura coverage21.6→43.8s total, core17/20/20→17/19/21, Maul3→3 cancels0→0. Twelve unaffected v1.7/v1.8 exact counts/Rage/coverage parity. All15 candidate raw/short0, core297 vs297 v1.7,313 working,334 shipped; shipped/working zero Roar under game defaults. Real threat, per-target coverage and mitigation unmodelled."
+            }
+          ],
+          "rollback_reference": "roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
+          "game_build": null,
+          "addon_version": "v0.12.1",
+          "talents": "Source Guardian Bear build",
+          "gear": "Source synthetic world",
+          "settings": "No new settings; existing toggles and actual aggro preserved",
+          "caveat": "Native-validated unselected Draft; benefit scoped to three observed/selected enemies and adequate Rage, tested with explicit manual AoE threshold3, not automatic enemy count. Default profile threshold2 will not by itself satisfy >=3; no required setting change. Damage prevention, threat, live group/solo and remaining levelling/defensive ON tests unverified. Final publication CI separate."
         }
       ],
       "notes": [
