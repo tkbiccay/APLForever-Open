@@ -50,7 +50,7 @@
       "last_working_apl": null,
       "last_approved_apl": null,
       "shipped_default_apl": null,
-      "latest_revision": "v1.6",
+      "latest_revision": "v1.7",
       "limitations": [
         "Archived Cat/Bear/caster branches require evidence-based review: distinguish legitimate pre-unlock and defensive shifts from sustained off-role rotation. Preserve original APL unchanged.",
         "Unpromoted Feral DPS v1.1 Candidate must prove Shred/Claw castability by position and resolve combo-point and Shifting Power observability. Current v1.0 remains a Draft, not proven working.",
@@ -244,6 +244,24 @@
           "caveat": "Unselected Draft; v1.5 plus stealth list. Stored native tests pass; both advanced openers require rear position, targeting proxy not geometry. Modelled hit/miss only. Actual client positioning, unlocks, Poised/Clearcasting, damage and live test pending.",
           "relocation_history": [],
           "relocated_from": "roles/Druid/Candidates/APL_Druid_Feral_v1.6_Draft.txt"
+        },
+        {
+          "revision": "v1.7",
+          "apl_file": "roles/Druid/Candidates/APL_Druid_Feral_v1.7_Draft.txt",
+          "status": "Draft",
+          "sha256": "d791e193b4613d841b6a651aa9d4ac5242d30ad0f06d7dfd212cf94373efd722",
+          "min_source_release": "v0.12.1",
+          "evidence": [
+            "29 Nov hypothesis: contradictory missing range bracket may prematurely prefer ranged FF over Rake. #174/#178 transfer method; #122/#159/#161 existing Feral gates unchanged. Native pending."
+          ],
+          "test_results": [],
+          "rollback_reference": "roles/Druid/Current/APL_Druid_Feral_v1.6_Draft.txt",
+          "game_build": null,
+          "addon_version": "v0.12.1",
+          "talents": "Source Feral build",
+          "gear": "Synthetic released source world",
+          "settings": "Standalone; no new settings",
+          "caveat": "Unselected experimental Draft; single list ordering change; no live or DPS evidence. No reliable rear geometry or wholly missing-range solution."
         }
       ],
       "apl_name": "Druid_Feral",
