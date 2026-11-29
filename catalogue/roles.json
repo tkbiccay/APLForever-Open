@@ -264,7 +264,7 @@
       "last_working_apl": "roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
       "last_approved_apl": null,
       "shipped_default_apl": null,
-      "latest_revision": "v1.7",
+      "latest_revision": "v1.8",
       "limitations": [
         "Guardian v1.5 aggro-driven Roar can under-maintain debuff when threat is hidden. Source-native tests control the client aggro response; no real threat, output, in-game or high-Rage Maul proof.",
         "21 Nov 2026 v0.11 source-native long-fight verified Guardian v1.5 landed Roar 30s expiry and safe resist retry, but source kit omits Barkskin so Defensives ON behaviour and real mitigation remain untested. Roar accepted presses may resist and are not equal to debuff auras; prior false-positive red checks preserved. No promotion.",
@@ -476,6 +476,24 @@
           "gear": "Source Guardian fixture",
           "settings": "Manual solo Prowl only; native toggles retained",
           "caveat": "Unselected Draft. Modelled hit/miss, paid Bear transition and ordinary tank parity in test-only adapter; actual live facing, damage mitigation, unlocks, Barkskin ON and Maul regression remain pending. Reported-working v1.0 protected."
+        },
+        {
+          "revision": "v1.8",
+          "apl_file": "roles/Druid/Candidates/APL_Druid_Guardian_v1.8_Draft.txt",
+          "status": "Draft",
+          "sha256": "c318d2cdc2e63efd505735ed6cdc22b6fbdc88e6637c55a29c7f87248ee407ad",
+          "min_source_release": "v0.12.1",
+          "evidence": [
+            "29 Nov source-reviewed grouped pack early Roar opportunity; #58/#64 landed Roar/aggro prior proof; #158 rejected early Maul unchanged. Full matched validation pending."
+          ],
+          "test_results": [],
+          "rollback_reference": "roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
+          "game_build": null,
+          "addon_version": "v0.12.1",
+          "talents": "Source Guardian Bear build",
+          "gear": "Source synthetic world",
+          "settings": "No new settings; existing toggles and actual aggro preserved",
+          "caveat": "Unselected Draft. Earlier grouped pack Roar only with observed threat and Rage reserve for learned Swipe. Actual mitigation, per-target AoE debuffs and threat not modelled. Native and live gates pending."
         }
       ],
       "notes": [
