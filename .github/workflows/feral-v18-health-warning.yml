@@ -5,7 +5,7 @@ on:
       - ".github/workflows/feral-v18-health-warning.yml"
       - "experiments/native/aplforever_feral_v18_health_warning_spec.lua"
       - "docs/Tests_Druid_Feral_v1.8.md"
-      - "roles/Druid/Candidates/APL_Druid_Feral_v1.8_Draft.txt"
+      - "roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorking.txt"
       - "scripts/audit_apl_observability.py"
       - "tests/test_apl_observability.py"
   workflow_dispatch:
@@ -30,8 +30,8 @@ jobs:
         run: |
           test "$(git -C upstream/hekili rev-parse HEAD)" = "a4ca044512d7aacfdebca85cef617b1127115962"
           python project/scripts/validate_repository.py
-          echo "701838368217898cdc0e2035a2c17ee8bbc3f4d692a992171b382194234bcc62  project/roles/Druid/Current/APL_Druid_Feral_v1.6_Draft.txt" | sha256sum -c -
-          echo "1b2bbc4ac66458d3ff6b5667dab02d25c2177c49e89c285862521f44876429db  project/roles/Druid/Candidates/APL_Druid_Feral_v1.8_Draft.txt" | sha256sum -c -
+          echo "701838368217898cdc0e2035a2c17ee8bbc3f4d692a992171b382194234bcc62  project/roles/Druid/Archive/APL_Druid_Feral_v1.6_Draft.txt" | sha256sum -c -
+          echo "1b2bbc4ac66458d3ff6b5667dab02d25c2177c49e89c285862521f44876429db  project/roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorking.txt" | sha256sum -c -
       - name: Bootstrap released source
         working-directory: upstream/hekili
         run: make bootstrap

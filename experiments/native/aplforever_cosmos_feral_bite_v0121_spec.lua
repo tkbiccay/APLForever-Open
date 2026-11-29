@@ -10,7 +10,7 @@ local function read(path)
 end
 local apl={
   current=read("roles/Druid/Archive/APL_Druid_Feral_v1.5_Draft.txt"),
-  four=read("roles/Druid/Current/APL_Druid_Feral_v1.6_Draft.txt")
+  four=read("roles/Druid/Archive/APL_Druid_Feral_v1.6_Draft.txt")
 }
 local n
 apl.bite,n=apl.four:gsub("!buff%.clearcasting%.up&energy%.lo>=70","!buff.clearcasting.up&energy.lo>=55")

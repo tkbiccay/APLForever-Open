@@ -2,6 +2,9 @@
 
 **Launched:** Saturday **21 November 2026**, Europe/London. This is an enthusiastic, evidence-driven AI-built hobby project; **quality and safety outrank producing 1,000 commits**.
 
+
+**29 November owner designation:** Feral DPS v1.8 and Guardian Tank v1.8 now owner-selected Current / Reported Working / Needs Retest; all prior Druid comparisons below are historical. Preserve BM v1.4 and other protected roles. No formal approval. [Evidence #183](https://github.com/tkbiccay/APLForever-Open/issues/183).
+
 ## Automation and what the counter means
 
 Existing ChatGPT task **APLForever Sprint 1000**, ID `6b00c3284bd48191add6444c4983fb75`, updated 21 Nov 2026. Schedule `DTSTART:20261121T120000` (Europe/London) and `RRULE:FREQ=HOURLY;COUNT=1000`: **up to 1,000 scheduled hourly opportunities**, first **21 Nov 2026 12:00 UK**, last scheduled slot approximately **2 Jan 2027 03:00 GMT**. An automation occurrence may be delayed, retried, have no worthwhile code change, fail or be missed; **the scheduler's slot index is NOT the count of successful AI sprints, tests, or merged PRs**. The actual run history maintained by the automation is the source of truth for completed runs; report failures and empty/blocked cycles without creating vanity commits. The 1,000-count schedule ends automatically; continuation beyond the limit requires a new explicit decision. The separate **Saturday 08:00 UK gameplay checklist** remains independent.

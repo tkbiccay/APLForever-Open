@@ -20,3 +20,7 @@
 Archived import historically migrated as `roles/Druid/Current/APL_Druid_Feral_DPS_v1.0_Draft.txt` (not an Approved or reported-working profile). [PR #64]([private historical reference; not publicly accessible]) source-native first comparator confirmed no Shred but accepted Claw/Rake; no in-game observation attached.
 
 See [Research](Research_Druid_Feral_v1.1.md), [Tests](Tests_Druid_Feral_v1.1.md) and [Limitations](Limitations_Druid_Feral.md).
+
+
+## Owner Current designation — 29 November 2026
+Feral v1.8 reported working and explicitly selected as Current / protected / preferred / last-working, Needs Retest, not Approved. Exact APL bytes preserved; older revisions archived. [Owner report #183](https://github.com/tkbiccay/APLForever-Open/issues/183). Actual client revision, game build, level, talent, gear and encounter details not supplied. Prior notes below/above describe historical revisions; no quantified live performance or full validation inferred.

@@ -7,9 +7,9 @@ local root=assert(os.getenv("APLFOREVER_ROOT"))
 local function read(path)
   local f=assert(io.open(root.."/"..path,"rb"));local s=assert(f:read("*a"));f:close();return s
 end
-local current=read("roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt")
-local prior=read("roles/Druid/Candidates/APL_Druid_Guardian_v1.6_Draft.txt")
-local feral=read("roles/Druid/Current/APL_Druid_Feral_v1.6_Draft.txt")
+local current=read("roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt")
+local prior=read("roles/Druid/Archive/APL_Druid_Guardian_v1.6_Draft.txt")
+local feral=read("roles/Druid/Archive/APL_Druid_Feral_v1.6_Draft.txt")
 local gate="buff.cat_form.up&buff.prowl.up&!group"
 local safe="!("..gate..")"
 local opener=assert(feral:match("(actions%.stealth=.-)\n\n"))
@@ -34,7 +34,7 @@ for line in prior:gmatch("[^\n]+") do
 end
 assert.are.equal(13,n,"unexpected number of tank entry lines")
 local alternative=table.concat(lines,"\n").."\n"..opener.."\n"
-local stored=read("roles/Druid/Candidates/APL_Druid_Guardian_v1.7_Draft.txt")
+local stored=read("roles/Druid/Archive/APL_Druid_Guardian_v1.7_Draft.txt")
 assert.are.equal(alternative,stored,"stored exact alternative bytes")
 local packs={current=current,prior=prior,alternative=stored}
 local openerKeys={ravage=true,pounce=true,shred=true,claw=true}

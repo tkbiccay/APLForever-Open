@@ -5,7 +5,7 @@ local loop=require("Game.harness.loop")
 local ws=require("Forever.helpers.wowsims")
 local stock=require("Forever.helpers.druid_loop_world").Guardian
 local root=assert(os.getenv("APLFOREVER_ROOT"))
-local f=assert(io.open(root.."/roles/Druid/Candidates/APL_Druid_Guardian_v1.5_Draft.txt","rb"))
+local f=assert(io.open(root.."/roles/Druid/Archive/APL_Druid_Guardian_v1.5_Draft.txt","rb"))
 local old=assert(f:read("*a"));f:close()
 local from="actions+=/call_action_list,name=damage\nactions+=/call_action_list,name=rage_dump,if=buff.bear_form.up"
 local to="actions+=/call_action_list,name=rage_dump,if=buff.bear_form.up\nactions+=/call_action_list,name=damage"

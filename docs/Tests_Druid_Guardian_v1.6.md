@@ -1,6 +1,6 @@
 # Tests — Guardian v1.6, source-native Barkskin readiness
 
-**21 November 2026.** Published Hekili Forever v0.11.0 at zmsl/hekili commit 86b739cbc4e6afbcbc693c3790ee81197fc6234b. New full standalone [v1.6 Draft](../roles/Druid/Candidates/APL_Druid_Guardian_v1.6_Draft.txt), SHA256 **c9eaeca6f10bc89bb28cc6db11394324ce1125c0b9e58430ebf96d6e9118f6f0**. Exact archived v1.5 SHA256 75de4388516e3e70cd77f292901c1205f1176dc3561ac9b54dac8fef6c2abcc2. Reported-working preferred v1.0 SHA256 f386e158a5e262e309dac7d0fd2929fb8e16e02b1378d71b5956c1bf6b99a786. **Neither Draft is selected or Approved.**
+**21 November 2026.** Published Hekili Forever v0.11.0 at zmsl/hekili commit 86b739cbc4e6afbcbc693c3790ee81197fc6234b. New full standalone [v1.6 Draft](../roles/Druid/Archive/APL_Druid_Guardian_v1.6_Draft.txt), SHA256 **c9eaeca6f10bc89bb28cc6db11394324ce1125c0b9e58430ebf96d6e9118f6f0**. Exact archived v1.5 SHA256 75de4388516e3e70cd77f292901c1205f1176dc3561ac9b54dac8fef6c2abcc2. Reported-working preferred v1.0 SHA256 f386e158a5e262e309dac7d0fd2929fb8e16e02b1378d71b5956c1bf6b99a786. **Neither Draft is selected or Approved.**
 
 ## Fidelity boundary
 

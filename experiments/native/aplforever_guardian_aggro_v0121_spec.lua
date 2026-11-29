@@ -9,8 +9,8 @@ local guardian = require("Forever.helpers.druid_loop_world")
 local stock = assert(guardian.Guardian)
 local root = assert(os.getenv("APLFOREVER_ROOT"))
 local files = {
-    working = "roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
-    candidate = "roles/Druid/Candidates/APL_Druid_Guardian_v1.6_Draft.txt",
+    working = "roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
+    candidate = "roles/Druid/Archive/APL_Druid_Guardian_v1.6_Draft.txt",
 }
 local function read(path)
     local f=assert(io.open(root.."/"..path,"rb"))

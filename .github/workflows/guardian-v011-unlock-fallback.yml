@@ -5,8 +5,8 @@ on:
     paths:
       - ".github/workflows/guardian-v011-unlock-fallback.yml"
       - "experiments/native/aplforever_guardian_unlock_v011_spec.lua"
-      - "roles/Druid/Candidates/APL_Druid_Guardian_v1.5_Draft.txt"
-      - "roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt"
+      - "roles/Druid/Archive/APL_Druid_Guardian_v1.5_Draft.txt"
+      - "roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt"
   workflow_dispatch:
 
 permissions:

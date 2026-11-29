@@ -1,6 +1,6 @@
 # Tests — Guardian v1.5 source-native observed-aggro Roar on Forever v0.11.0
 
-**21 November 2026, test-only [PR #58](https://github.com/tkbiccay/APLForever-Open/pull/58).** Exact published [Hekili Forever v0.11.0](https://github.com/zmsl/hekili/releases/tag/v0.11.0) at `zmsl/hekili@86b739cbc4e6afbcbc693c3790ee81197fc6234b` (not the prior v0.10.0 pin). Exact Complete Guardian v1.5 Draft SHA256 `75de4388516e3e70cd77f292901c1205f1176dc3561ac9b54dac8fef6c2abcc2` remains **unselected**; [v1.0 Reported Working / Needs Retest](../roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt) SHA256 `f386e158a5e262e309dac7d0fd2929fb8e16e02b1378d71b5956c1bf6b99a786` remains preferred and last working.
+**21 November 2026, test-only [PR #58](https://github.com/tkbiccay/APLForever-Open/pull/58).** Exact published [Hekili Forever v0.11.0](https://github.com/zmsl/hekili/releases/tag/v0.11.0) at `zmsl/hekili@86b739cbc4e6afbcbc693c3790ee81197fc6234b` (not the prior v0.10.0 pin). Exact Complete Guardian v1.5 Draft SHA256 `75de4388516e3e70cd77f292901c1205f1176dc3561ac9b54dac8fef6c2abcc2` remains **unselected**; [v1.0 Reported Working / Needs Retest](../roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt) SHA256 `f386e158a5e262e309dac7d0fd2929fb8e16e02b1378d71b5956c1bf6b99a786` remains preferred and last working.
 
 ## Why this distinct current-release test matters
 

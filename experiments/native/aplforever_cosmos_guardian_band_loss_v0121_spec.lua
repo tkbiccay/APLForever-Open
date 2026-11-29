@@ -6,8 +6,8 @@ local root=assert(os.getenv("APLFOREVER_ROOT"))
 local function read(path)
  local f=assert(io.open(root.."/"..path,"rb"));local s=assert(f:read("*a"));f:close();return s
 end
-local current=read("roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt")
-local candidate=read("roles/Druid/Candidates/APL_Druid_Guardian_v1.7_Draft.txt")
+local current=read("roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt")
+local candidate=read("roles/Druid/Archive/APL_Druid_Guardian_v1.7_Draft.txt")
 local function run(profile,seed,start,arm,mode)
  local C=setmetatable({WORLD=setmetatable({power=start,attackers=3,distance=4,mobHealth=1e9},{__index=stock.WORLD})},{__index=stock})
  local L=loop.new(C);local H=L.us
