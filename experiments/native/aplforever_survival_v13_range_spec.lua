@@ -110,3 +110,81 @@ describe("Stored Survival v1.3 direct product comparison",function()
   end
  end
 end)
+
+describe("Stored Survival v1.3 learned and unknown range controls",function()
+ local headless=require("Game.harness.headless")
+ assert.are.equal(12,learn[2974])
+ local function client(profile,level,yd,missingSpell)
+  local C=sp.stock
+  if level<60 then
+   C=ws.content(C,{pack=C.PACK,level=level,learn=learn,talents=ws.header("hunter_survival_melee").talents,race=ws.race("hunter_survival_melee")})
+  end
+  local H=headless.new({character=C.character(),pack=C.PACK})
+  assert.are.same({},H.loadErrors)
+  local apl=assert(sp.apl[profile])
+  local lists,warnings=H.Hekili:ImportSimcAPL(sp.id,"APLForever-SV-Proxy-"..profile,apl,C.PACK)
+  assert.is_table(lists.default)
+  assert.is_falsy((warnings or ""):find("Unsupported action",1,true))
+  assert.is_falsy((warnings or ""):find("Unknown key",1,true))
+  H.Hekili.DB.profile.packs[C.PACK].lists=lists
+  H.Hekili:LoadScripts();H.Hekili:ReviewPacks()
+  assert.are.same({},H.errors)
+  local t=H.Hekili.DB.profile.toggles
+  t.cooldowns.value=false;t.cooldowns.override=false;t.cooldowns.infusion=false
+  t.minor_cooldowns.value=false;t.minor_cooldowns.override=false
+  t.defensives.value=false;t.interrupts.value=false;t.movement.value=false
+  H.ctl.distance.target=yd;H.ctl.rangeLib="none"
+  H.ctl.level.target=level;H.ctl.inRange.target=true
+  H.ctl.exists.pet=true;H.ctl.dead.pet=false
+  H.ctl.auras.target.HARMFUL={{name="Aura 1130",icon=0,spellId=1130,applications=1,duration=120,expirationTime=H.ctl.now+120,sourceUnit="player",isFromPlayerOrPlayerPet=true}}
+  H.Fire("PLAYER_TARGET_CHANGED");H.Fire("UNIT_AURA","target");H.Fire("UNIT_PET","player")
+  local state=H.Hekili.State
+  assert.are.equal(level>=12,state:IsKnown("wing_clip"))
+  assert.are.equal(level>=30,state:IsKnown("strider_kick"))
+  if missingSpell then
+   for _,key in ipairs({"strider_kick","wing_clip"}) do
+    for _,id in ipairs(C.IDS[key] or {}) do H.ctl.ranges[id]={0,0} end
+   end
+  end
+  H.ctl.combat=true;H.Fire("PLAYER_REGEN_DISABLED")
+  H.Fire("SPELL_UPDATE_USABLE");H.Fire("SPELL_UPDATE_COOLDOWN")
+  assert.is_true(H.Hekili.Engine.Subscribe("Primary",function() end))
+  local seen={}
+  local now=H.ctl.now
+  for i=1,3 do
+   now=now+0.2
+   local ok,err=headless.cycle(H,now)
+   assert.is_true(ok,tostring(err));assert.are.same({},H.errors)
+   local out=H.Hekili.Engine.Output.Primary
+   local rec=out.count>0 and out.recs[1]
+   local v={name=rec and rec.actionName or "NO_ACTION",delay=rec and rec.delay or -1,
+    within=state.target.within5,outside=state.target.outside5,
+    strider=state.action.strider_kick.in_range,wing=state.action.wing_clip.in_range}
+   assert.is_true(v.within);assert.is_true(v.outside)
+   print("SV_PROXY_F1",profile,level,yd,tostring(missingSpell),i,v.name,v.delay,tostring(v.strider),tostring(v.wing))
+   seen[i]=v
+  end
+  return seen
+ end
+ for _,case in ipairs({{11,5,false},{11,6,false},{12,5,false},{12,6,false},{24,6,false},{25,6,false},{29,5,false},{29,6,false},{60,5,false},{60,6,false},{60,6,true}}) do
+  local level,yd,missingSpell=unpack(case)
+  it("stored v1.3 L"..level.." range "..yd.." nil "..tostring(missingSpell),function()
+   local a,b=client("candidate",level,yd,missingSpell),client("v13",level,yd,missingSpell)
+   for i,v in ipairs(b) do
+    if level<12 or missingSpell then
+     assert.are.equal(a[i].name,v.name,"unlearned or nil observation must preserve baseline")
+     assert.are.equal(a[i].delay,v.delay)
+     if missingSpell then assert.is_true(v.wing,"known permissive nil limitation") end
+    elseif yd==6 then
+     assert.is_false(v.wing)
+     assert.is_true(v.name~="raptor_strike","explicit negative must suppress invalid queue")
+     if level>=25 then assert.are.equal("summon_hawk",v.name,"learned Hawk continuation") end
+    else
+     assert.is_true(v.wing)
+     assert.are.equal(a[i].name,v.name,"valid close recommendation unchanged")
+     assert.are.equal(a[i].delay,v.delay)
+    end
+   end
+  end)
+ end
+end)
