@@ -1957,9 +1957,10 @@
       "last_working_apl": null,
       "last_approved_apl": null,
       "shipped_default_apl": null,
-      "latest_revision": "v1.0",
+      "latest_revision": "v1.1",
       "limitations": [
-        "Health-costing Life Tap/Hellfire deliberately left manual due secret combat health."
+        "Health-costing Life Tap/Hellfire deliberately left manual due secret combat health.",
+        "29 Nov: independent precombat permanent pet / shard-aware fallback candidate; sacrifice alias source-confirmed, native and live tests pending."
       ],
       "revisions": [
         {
@@ -1983,6 +1984,27 @@
           "caveat": "Independent v1 draft, not imported or simulated; actual target health, fight remaining, Soul Shards and category/item gates need live retest.",
           "legacy_filename": true,
           "relocated_from": "roles/APL_Warlock_Destruction_DPS_v1.0_Draft.txt"
+        },
+        {
+          "revision": "v1.1",
+          "apl_file": "roles/Warlock/Candidates/APL_Warlock_Destruction_v1.1_Draft.txt",
+          "status": "Draft",
+          "sha256": "527e86c4f84cf69d10e011cb75ac80f3cb08b234d69f646077bea9e89774a0c3",
+          "min_source_release": "v0.12.1",
+          "evidence": [
+            {
+              "kind": "source",
+              "reference": "Warlock.lua L279–315, L379–389, L535–580, L1091–1095; warlock_world.lua Destruction pack and reagent/cost handling; #175/#182 prior evidence, independent Destruction gates pending."
+            }
+          ],
+          "test_results": [],
+          "rollback_reference": "roles/Warlock/Current/APL_Warlock_Destruction_DPS_v1.0_Draft.txt",
+          "game_build": null,
+          "addon_version": "v0.12.1",
+          "talents": "Released Destruction fixture",
+          "gear": "Released synthetic world",
+          "settings": "No new required settings or combat summons; preserve existing sacrifice alias and combat rotation.",
+          "caveat": "Unselected Draft, two precombat lines only. Native tests not yet run. No live or DPS proof."
         }
       ],
       "apl_name": "Warlock_Destruction",

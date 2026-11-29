@@ -1,0 +1,178 @@
+-- Independent Destruction pet-intent test; released dependencies read-only.
+local loop=require("Game.harness.loop")
+local headless=require("Game.harness.headless")
+local stock=require("Forever.helpers.warlock_world").Destruction
+local root=assert(os.getenv("APLFOREVER_ROOT"))
+local function read(path) local f=assert(io.open(root.."/"..path,"rb"));local s=assert(f:read("*a"));f:close();return s end
+local apl={current=read("roles/Warlock/Current/APL_Warlock_Destruction_DPS_v1.0_Draft.txt"),candidate=read("roles/Warlock/Candidates/APL_Warlock_Destruction_v1.1_Draft.txt")}
+local oldLine="actions.precombat=summon_succubus,if=action.summon_succubus.known&!pet.up&!buff.demonic_sacrifice.up\nactions.precombat+=/summon_imp,if=action.summon_imp.known&!pet.up&!buff.demonic_sacrifice.up"
+local newLine="actions.precombat=summon_succubus,if=action.summon_succubus.known&soul_shards>=1&!pet.alive&!buff.demonic_sacrifice.up&!action.summon_succubus.executing&!action.summon_imp.executing&mana.lo>=action.summon_succubus.cost+action.immolate.cost+action.bane_of_agony.cost+action.corruption.cost+action.shadow_bolt.cost\nactions.precombat+=/summon_imp,if=action.summon_imp.known&!pet.alive&!buff.demonic_sacrifice.up&!action.summon_succubus.executing&!action.summon_imp.executing&mana.lo>=action.summon_imp.cost+action.immolate.cost+action.bane_of_agony.cost+action.corruption.cost+action.shadow_bolt.cost"
+assert.are.equal(oldLine,apl.current:sub(1,#oldLine))
+assert.are.equal(newLine..apl.current:sub(#oldLine+1),apl.candidate)
+local function install(H,profile,C)
+ assert.are.same({},H.loadErrors);assert.are.same({},H.Hekili.Class.loadErrors or {})
+ if profile~="shipped" then
+  local lists,warnings=H.Hekili:ImportSimcAPL("Warlock_Destruction","APLForever-Destro-Pet-"..profile,apl[profile],C.PACK)
+  for _,k in ipairs({"precombat","default","boss_curse","major_cooldowns","minor_cooldowns","aoe","upkeep","instant_burst","final_fallback"}) do assert.is_table(lists[k]) end
+  assert.is_falsy((warnings or ""):find("Unsupported action",1,true))
+  assert.is_falsy((warnings or ""):find("Unknown key",1,true))
+  local pack=H.Hekili.DB.profile.packs[C.PACK];pack.lists=lists;pack.builtIn=false
+  H.Hekili:LoadScripts();H.Hekili:ReviewPacks()
+  for k in pairs(lists) do assert.is_true(H.Hekili:IsListActive(C.PACK,k),k) end
+ end
+ assert.are.same({},H.errors)
+ local t=H.Hekili.DB.profile.toggles
+ t.cooldowns.value=false;t.cooldowns.override=false;t.cooldowns.infusion=false
+ t.minor_cooldowns.value=false;t.minor_cooldowns.override=false
+ t.defensives.value=false;t.interrupts.value=false;t.movement.value=false
+end
+
+local function isSummon(k) return k=="summon_imp" or k=="summon_succubus" end
+local function observe(profile,clock,pet,sacrifice,mana)
+ local ch=stock.character();ch.power.value=mana
+ local H=headless.new({character=ch,pack=stock.PACK,now=clock})
+ install(H,profile,stock)
+ H.ctl.distance.target=25;H.ctl.inRange.target=true
+ H.ctl.exists.pet=pet;H.ctl.dead.pet=false
+ if sacrifice then H.ctl.auras.player.HELPFUL={{name="Aura "..sacrifice,icon=0,spellId=sacrifice,applications=1,duration=7200,expirationTime=clock+7200,sourceUnit="player",isFromPlayerOrPlayerPet=true}} end
+ H.Fire("PLAYER_TARGET_CHANGED");H.Fire("UNIT_AURA","player");H.Fire("UNIT_PET","player")
+ H.Fire("UNIT_POWER_FREQUENT","player","MANA");H.Fire("SPELL_UPDATE_USABLE");H.Fire("SPELL_UPDATE_COOLDOWN")
+ assert.is_true(H.Hekili.Engine.Subscribe("Primary",function() end))
+ local out={};local now=H.ctl.now
+ for i=1,3 do
+  now=now+0.2;local ok,err=headless.cycle(H,now);assert.is_true(ok,tostring(err));assert.are.same({},H.errors)
+  local o=H.Hekili.Engine.Output.Primary;local rec=o.count>0 and o.recs[1];out[i]=rec and rec.actionName or "NO_ACTION"
+  local n=0;for j=1,o.count do if isSummon(o.recs[j].actionName) then n=n+1 end end
+  if profile=="candidate" then assert.is_true(n<=1,"duplicate forecast summon") end
+  print("DEST_PET_F1",profile,clock,tostring(pet),sacrifice or 0,mana,i,out[i],n,tostring(H.Hekili.State.buff.demonic_sacrifice.up))
+ end
+ return out
+end
+describe("Destruction native current-client pet and sacrifice observations",function()
+ for _,clock in ipairs({1000,7200}) do
+  for _,id in ipairs({18789,18790,18791,18792}) do
+   it("preserves sacrifice "..id.." at "..clock,function()
+    for _,profile in ipairs({"shipped","current","candidate"}) do
+     local x=observe(profile,clock,false,id,5323)
+     if profile~="shipped" then for i=1,3 do assert.is_false(isSummon(x[i]),"alias must preserve actual sacrifice") end end
+    end
+   end)
+  end
+  it("healthy pet and no resource at "..clock,function()
+   for _,profile in ipairs({"shipped","current","candidate"}) do
+    local healthy=observe(profile,clock,true,nil,5323)
+    local empty=observe(profile,clock,false,nil,0)
+    if profile=="candidate" then for i=1,3 do assert.is_false(isSummon(healthy[i]));assert.is_false(isSummon(empty[i])) end end
+   end
+  end)
+ end
+end)
+local offense={shadow_bolt=true,searing_pain=true,immolate=true,corruption=true,bane_of_agony=true,bane_of_doom=true,incinerate=true,conflagrate=true,shadowburn=true,rain_of_fire=true,soul_fire=true}
+local function trial(profile,seed,lane,rawLogin)
+ local sacrifice=tonumber(lane)
+ local initial=stock.WORLD.max*(lane=="low" and 0.25 or 1)
+ local shards=lane=="no_shard" and 0 or 32
+ local pet={};for k,v in pairs(stock.WORLD.pet) do pet[k]=v end
+ pet.up=lane=="healthy"
+ local C=setmetatable({WORLD=setmetatable({power=initial,distance=25,mobHealth=1e9,pet=pet,bags={[6265]=shards},buffs=sacrifice and {{sacrifice,7200}} or {},
+ script=function(W,e)
+  e.health,e.healthMax=1e9,1e9;e.demon=lane=="healthy" and "succubus" or nil
+  W.moveTo(e,25)
+ end},{__index=stock.WORLD}),OBSERVE=setmetatable({plainPower={[0]="ooc"},powerMax=true},{__index=stock.OBSERVE})},{__index=stock})
+ local L=loop.new(C);local H=L.us;install(H,profile,C)
+ local first=true;local login={}
+ function C.resolve(key,oracle,e)
+  if first then
+   first=false;local S=oracle.Hekili.State
+   login={mana=S.mana.lo,raw=oracle.ctl.power[0],truth=e.power}
+   print("DEST_PET_LOGIN",profile,seed,lane,tostring(rawLogin==true),key,login.raw,login.mana,login.truth,S.soul_shards,tostring(S.pet.alive),tostring(S.buff.demonic_sacrifice.up))
+   if not rawLogin then
+    assert.is_true(math.abs((login.raw or -1)-login.truth)<1e-6)
+    assert.is_true(math.abs(login.mana-login.truth)<1e-6)
+    assert.are.equal(shards,S.soul_shards)
+   end
+  end
+  return stock.resolve(key,oracle,e)
+ end
+ local v={raw=0,short=0,summon=0,succubus=0,imp=0,afterPull=0,petUp=0,actual=0,tap=0,follow=0}
+ local installed=false
+  local observer=require("Game.harness.observer")
+ local originalNew=observer.new
+ local snapshot
+ if not rawLogin then
+  observer.new=function(W,k)
+   if not snapshot then
+    local e=W.ents[1]
+    assert.are.equal(0,W.t);assert.are.equal(initial,e.power)
+    snapshot=W.emit({kind="gain",src=e,pt=0,rage=0})
+    assert.are.equal(initial,snapshot.power);assert.are.equal(initial,e.power)
+    print("DEST_PET_LOGIN_SNAPSHOT",profile,seed,lane,snapshot.t,snapshot.rage,snapshot.power)
+   end
+   return originalNew(W,k)
+  end
+ end
+
+ local okRun,rr=pcall(loop.run,L,seed,{duration=60,on=function(w)
+  if installed then return end;installed=true
+  local press=w.W.press
+  w.W.press=function(e,key,p)
+   local pre=w.W.res(e,p.pt);local ok,why=press(e,key,p)
+   if e==w.us then
+    if (p.cost or 0)>pre+1e-6 then v.short=v.short+1 end
+    if not ok then print("DEST_PET_REFUSAL",profile,seed,lane,key,why,pre,p.cost) end
+    if isSummon(key) and w.W.t>=loop.PULL then v.afterPull=v.afterPull+1 end
+   end
+   return ok,why
+  end
+ end},{{H=H}})
+ observer.new=originalNew
+ assert.is_true(okRun,tostring(rr))
+ if not rawLogin then assert.is_table(snapshot) end
+ assert.are.equal(0,rr.errors);assert.are.equal(0,rr.raises)
+ assert.is_true(math.abs(rr.us.power0-initial)<1e-6)
+ for _,n in pairs(rr.refused or {}) do v.raw=v.raw+n end
+ local keys={};for k,ids in pairs(C.IDS) do for _,id in ipairs(ids) do keys[id]=k end end
+ local arrived=false
+ for _,ev in ipairs(rr.W.truth) do
+  if ev.src==rr.us then
+   local k=keys[ev.spell]
+   if ev.kind=="cast" and isSummon(k) then
+    v.summon=v.summon+1
+    if k=="summon_succubus" then v.succubus=v.succubus+1 else v.imp=v.imp+1 end
+   end
+   if ev.kind=="pet" and ev.up then v.petUp=v.petUp+1;arrived=true end
+   if ev.kind=="cast" and k=="life_tap" then v.tap=v.tap+1 end
+   if ev.kind=="cast" and offense[k] and ev.t>=loop.PULL then v.actual=v.actual+1;if arrived then v.follow=v.follow+1 end end
+  end
+ end
+ v.mana=rr.us.power;v.counts=rr.pressedBy;v.endPet=rr.us.pet.up;v.demon=rr.us.demon;v.login=login
+ v.sacrifice=sacrifice and rr.us.auras[sacrifice]~=nil or false
+ print("DEST_PET_F3",profile,seed,lane,v.summon,v.succubus,v.imp,v.petUp,v.afterPull,v.actual,v.follow,v.raw,v.short,v.tap,v.mana,tostring(v.endPet),tostring(v.demon),tostring(v.sacrifice))
+ return v
+end
+describe("Destruction matched complete standalone APL comparisons",function()
+ for _,seed in ipairs({94711,94721,94733}) do
+  for _,lane in ipairs({"healthy","absent","no_shard","low","18789","18790","18791","18792"}) do
+   it(seed.." "..lane,function()
+    trial("shipped",seed,lane);local b=trial("current",seed,lane);local c=trial("candidate",seed,lane)
+    assert.are.equal(0,c.tap);assert.are.equal(0,c.afterPull);assert.are.equal(0,c.short)
+    assert.is_true(c.raw<=b.raw,"no added refusals");assert.is_true(c.actual>=3,"post-upkeep legal progression")
+    if lane=="absent" or lane=="no_shard" then
+     assert.are.equal(1,c.summon);assert.is_true(c.endPet);assert.is_true(c.petUp>=1);assert.is_true(c.follow>=3)
+     if lane=="absent" then assert.are.equal(1,c.succubus);assert.are.equal("succubus",c.demon)
+     else assert.are.equal(1,c.imp);assert.are.equal("imp",c.demon) end
+    else
+     assert.are.equal(0,c.summon)
+     if tonumber(lane) then assert.is_true(c.sacrifice);assert.are.same(b.counts,c.counts);assert.are.equal(b.mana,c.mana) end
+     if lane=="healthy" then assert.are.same(b.counts,c.counts);assert.are.equal(b.mana,c.mana) end
+     if lane=="low" then assert.is_true(c.actual>=b.actual) end
+    end
+   end)
+  end
+ end
+ it("raw missing initial observation remains conservative",function()
+  local b=trial("current",94711,"absent",true);local c=trial("candidate",94711,"absent",true)
+  assert.are.equal(0,c.summon);assert.are.equal(0,c.short);assert.is_true(c.raw<=b.raw);assert.is_true(c.actual>=3)
+  assert.is_true(c.login.mana<c.login.truth)
+ end)
+end)
