@@ -80,11 +80,20 @@ local function trial(profile,seed,lane,rawLogin)
   W.moveTo(e,25)
  end},{__index=stock.WORLD}),OBSERVE=setmetatable({plainPower={[0]="ooc"},powerMax=true},{__index=stock.OBSERVE})},{__index=stock})
  local L=loop.new(C);local H=L.us;install(H,profile,C)
- local first=true;local login={}
+ local first=true;local login={};local observed={}
  function C.resolve(key,oracle,e)
+  local S=oracle.Hekili.State
+  local function reserve(I,k)
+   local T=I.Hekili.State
+   return T.action[k].cost+T.action.immolate.cost+T.action.bane_of_agony.cost+T.action.corruption.cost+T.action.shadow_bolt.cost
+  end
+  observed={key=key,raw=oracle.ctl.power[0],mana=S.mana.lo,truth=e.power,
+   reserve=reserve(oracle,"summon_succubus"),impReserve=reserve(oracle,"summon_imp"),
+   driverMana=H.Hekili.State.mana.lo,driverReserve=reserve(H,isSummon(key) and key or "summon_succubus"),
+   shard=S.soul_shards,alive=S.pet.alive,sacrificed=S.buff.demonic_sacrifice.up}
   if first then
-   first=false;local S=oracle.Hekili.State
-   login={mana=S.mana.lo,raw=oracle.ctl.power[0],truth=e.power}
+   first=false
+   login={key=key,mana=S.mana.lo,raw=oracle.ctl.power[0],truth=e.power,reserve=observed.reserve,impReserve=observed.impReserve}
    print("DEST_PET_LOGIN",profile,seed,lane,tostring(rawLogin==true),key,login.raw,login.mana,login.truth,S.soul_shards,tostring(S.pet.alive),tostring(S.buff.demonic_sacrifice.up))
    if not rawLogin then
     assert.is_true(math.abs((login.raw or -1)-login.truth)<1e-6)
@@ -94,7 +103,7 @@ local function trial(profile,seed,lane,rawLogin)
   end
   return stock.resolve(key,oracle,e)
  end
- local v={raw=0,short=0,summon=0,succubus=0,imp=0,afterPull=0,petUp=0,actual=0,tap=0,follow=0}
+ local v={raw=0,short=0,summon=0,succubus=0,imp=0,afterPull=0,petUp=0,actual=0,tap=0,follow=0,summonPresses={},prepull={}}
  local installed=false
   local observer=require("Game.harness.observer")
  local originalNew=observer.new
@@ -118,6 +127,14 @@ local function trial(profile,seed,lane,rawLogin)
   w.W.press=function(e,key,p)
    local pre=w.W.res(e,p.pt);local ok,why=press(e,key,p)
    if e==w.us then
+    if rawLogin and (w.W.t<loop.PULL or isSummon(key)) then
+     local t={t=w.W.t,key=key,ok=ok,why=why,raw=observed.raw,mana=observed.mana,truth=observed.truth,
+       reserve=key=="summon_imp" and observed.impReserve or observed.reserve,driverMana=observed.driverMana,driverReserve=observed.driverReserve,
+       cost=p.cost,pre=pre,alive=observed.alive,sacrificed=observed.sacrificed,shard=observed.shard}
+     v.prepull[#v.prepull+1]=t
+     if isSummon(key) and ok then v.summonPresses[#v.summonPresses+1]=t end
+     print("DEST_RAW_PRESS",profile,seed,lane,t.t,t.key,tostring(t.ok),tostring(t.why),t.raw,t.mana,t.truth,t.reserve,t.driverMana,t.driverReserve,t.cost,t.pre,tostring(t.alive),tostring(t.sacrificed),t.shard)
+    end
     if (p.cost or 0)>pre+1e-6 then v.short=v.short+1 end
     if not ok then print("DEST_PET_REFUSAL",profile,seed,lane,key,why,pre,p.cost) end
     if isSummon(key) and w.W.t>=loop.PULL then v.afterPull=v.afterPull+1 end
@@ -170,9 +187,31 @@ describe("Destruction matched complete standalone APL comparisons",function()
    end)
   end
  end
- it("raw missing initial observation remains conservative",function()
-  local b=trial("current",94711,"absent",true);local c=trial("candidate",94711,"absent",true)
-  assert.are.equal(0,c.summon);assert.are.equal(0,c.short);assert.is_true(c.raw<=b.raw);assert.is_true(c.actual>=3)
-  assert.is_true(c.login.mana<c.login.truth)
- end)
+ -- The initial read omission is a time-varying observation, not a permanently
+ -- empty pool. Preserve failed-first evidence; require exact first-press
+ -- reserve rejection and permit a later summon ONLY after a genuine
+ -- readable observation recovers and covers summon + opener.
+ for _,seed in ipairs({94711,94721,94733}) do
+  it("raw initial read then genuine observation recovery "..seed,function()
+   local b=trial("current",seed,"absent",true);local c=trial("candidate",seed,"absent",true)
+   assert.are.equal(0,c.login.raw);assert.are.equal(5323,c.login.truth)
+   assert.is_true(c.login.mana<c.login.reserve);assert.is_true(c.login.mana<c.login.impReserve)
+   assert.is_false(isSummon(c.login.key),"must not summon on initial inadequate lower bound")
+   assert.are.equal(0,c.short);assert.is_true(c.raw<=b.raw);assert.is_true(c.actual>=3)
+   assert.are.equal(0,c.afterPull);assert.are.equal(0,c.tap)
+   assert.is_true(c.summon<=1);assert.is_true(#c.summonPresses<=1)
+   for _,t in ipairs(c.summonPresses) do
+    assert.is_true(t.t>0 and t.t<loop.PULL)
+    assert.is_true(math.abs(t.raw-t.truth)<1e-6,"must have actual readable pool, not hidden truth")
+    assert.is_true(t.mana>=t.reserve,"reset observation covers full reserve")
+    assert.is_true(t.pre>=t.cost)
+    assert.is_false(t.alive);assert.is_false(t.sacrificed)
+    if t.key=="summon_succubus" then assert.is_true(t.shard>=1) end
+   end
+   if c.summon>0 then
+    assert.are.equal(1,#c.summonPresses);assert.is_true(c.endPet)
+    assert.is_true(c.petUp>=1);assert.is_true(c.follow>=3)
+   end
+  end)
+ end
 end)
