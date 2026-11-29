@@ -7,6 +7,7 @@ on:
       - "roles/Warlock/Current/APL_Warlock_Destruction_DPS_v1.0_Draft.txt"
       - "roles/Warlock/Candidates/APL_Warlock_Destruction_v1.1_Draft.txt"
       - "docs/Tests_Warlock_Destruction_v1.1.md"
+      - "docs/Tests_Warlock_Destruction_v11_Unlock_Cast_Clock.md"
   workflow_dispatch:
 permissions:
   contents: read

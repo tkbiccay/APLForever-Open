@@ -28,15 +28,31 @@ local function install(H,profile,C)
 end
 
 local function isSummon(k) return k=="summon_imp" or k=="summon_succubus" end
-local function observe(profile,clock,pet,sacrifice,mana)
- local ch=stock.character();ch.power.value=mana
- local H=headless.new({character=ch,pack=stock.PACK,now=clock})
- install(H,profile,stock)
+local function observe(profile,clock,pet,sacrifice,mana,level,shards)
+ local C=stock
+ if level then
+  local ws=require("Forever.helpers.wowsims")
+  local learn=ws.learn("WARLOCK")
+  assert.are.equal(1,learn[688]);assert.are.equal(20,learn[712])
+  C=ws.content(stock,{pack=stock.PACK,level=level,learn=learn,talents=ws.header("warlock_destruction").talents,race=ws.race("warlock_destruction")})
+ end
+ local ch=C.character();ch.power.value=mana
+ local H=headless.new({character=ch,pack=C.PACK,now=clock})
+ if shards~=nil then H.ctl.itemCount[6265]=shards end
+ install(H,profile,C)
  H.ctl.distance.target=25;H.ctl.inRange.target=true
  H.ctl.exists.pet=pet;H.ctl.dead.pet=false
  if sacrifice then H.ctl.auras.player.HELPFUL={{name="Aura "..sacrifice,icon=0,spellId=sacrifice,applications=1,duration=7200,expirationTime=clock+7200,sourceUnit="player",isFromPlayerOrPlayerPet=true}} end
  H.Fire("PLAYER_TARGET_CHANGED");H.Fire("UNIT_AURA","player");H.Fire("UNIT_PET","player")
  H.Fire("UNIT_POWER_FREQUENT","player","MANA");H.Fire("SPELL_UPDATE_USABLE");H.Fire("SPELL_UPDATE_COOLDOWN")
+ if level then
+  H.Hekili.State.reset("Primary",true)
+  local S=H.Hekili.State
+  assert.is_true(S.action.summon_imp.known)
+  assert.are.equal(level>=20,not not S.action.summon_succubus.known)
+  assert.are.equal(shards,S.soul_shards)
+  print("DEST_LEVEL_KIT",profile,level,clock,shards,S.mana.lo,tostring(S.action.summon_imp.known),tostring(S.action.summon_succubus.known),S.action.summon_imp.cost,S.action.summon_succubus.cost)
+ end
  assert.is_true(H.Hekili.Engine.Subscribe("Primary",function() end))
  local out={};local now=H.ctl.now
  for i=1,3 do
@@ -65,6 +81,32 @@ describe("Destruction native current-client pet and sacrifice observations",func
     if profile=="candidate" then for i=1,3 do assert.is_false(isSummon(healthy[i]));assert.is_false(isSummon(empty[i])) end end
    end
   end)
+ end
+end)
+-- F1 rank/unlock isolation: retain source fixture's synthetic 5323 Mana pool,
+-- not a claim about real low-level Mana/gear. Repeated icons, not casts.
+describe("Destruction lower-level pet unlock and reagent boundary",function()
+ for _,level in ipairs({1,19,20}) do
+  for _,clock in ipairs({1000,7200}) do
+   it("level "..level.." clock "..clock,function()
+    for _,lane in ipairs({{false,0},{false,1},{true,1}}) do
+     local living,shards=lane[1],lane[2]
+     for _,profile in ipairs({"shipped","current","candidate"}) do
+      local rec=observe(profile,clock,living,nil,5323,level,shards)
+      for i=1,3 do
+       if level<20 then assert.are_not.equal("summon_succubus",rec[i],"unlearned summon") end
+       if profile=="candidate" then
+        if living then assert.is_false(isSummon(rec[i]),"do not replace a living demon")
+        else
+         local want=(level>=20 and shards==1) and "summon_succubus" or "summon_imp"
+         assert.are.equal(want,rec[i],"actual first recommendation with sufficient fixture Mana")
+        end
+       end
+      end
+     end
+    end
+   end)
+  end
  end
 end)
 local offense={shadow_bolt=true,searing_pain=true,immolate=true,corruption=true,bane_of_agony=true,bane_of_doom=true,incinerate=true,conflagrate=true,shadowburn=true,rain_of_fire=true,soul_fire=true}
@@ -103,7 +145,7 @@ local function trial(profile,seed,lane,rawLogin)
   end
   return stock.resolve(key,oracle,e)
  end
- local v={raw=0,short=0,summon=0,succubus=0,imp=0,afterPull=0,petUp=0,actual=0,tap=0,follow=0,summonPresses={},prepull={}}
+ local v={raw=0,ties=0,otherRefusals=0,short=0,summon=0,succubus=0,imp=0,afterPull=0,petUp=0,actual=0,tap=0,follow=0,summonPresses={},prepull={}}
  local installed=false
   local observer=require("Game.harness.observer")
  local originalNew=observer.new
@@ -125,8 +167,17 @@ local function trial(profile,seed,lane,rawLogin)
   if installed then return end;installed=true
   local press=w.W.press
   w.W.press=function(e,key,p)
-   local pre=w.W.res(e,p.pt);local ok,why=press(e,key,p)
+   local pre=w.W.res(e,p.pt)
+   local castLeft=(e.castUntil or 0)-w.W.t
+   local settled=not e.hardSpell and not e.channel
+   local hardSpell,channel=e.hardSpell,e.channel
+   local ok,why=press(e,key,p)
    if e==w.us then
+    if not ok and w.W.t>=loop.PULL then
+     local tied=why=="casting" and settled and castLeft>0 and castLeft<=loop.TIE
+     if tied then v.ties=v.ties+1 else v.otherRefusals=v.otherRefusals+1 end
+     print("DEST_PET_CAST_CLOCK",profile,seed,lane,w.W.t,key,why,string.format("%.17g",castLeft),tostring(hardSpell),tostring(channel~=nil),tostring(settled),tostring(tied))
+    end
     if rawLogin and (w.W.t<loop.PULL or isSummon(key)) then
      local t={t=w.W.t,key=key,ok=ok,why=why,raw=observed.raw,mana=observed.mana,truth=observed.truth,
        reserve=key=="summon_imp" and observed.impReserve or observed.reserve,driverMana=observed.driverMana,driverReserve=observed.driverReserve,
@@ -148,6 +199,7 @@ local function trial(profile,seed,lane,rawLogin)
  assert.are.equal(0,rr.errors);assert.are.equal(0,rr.raises)
  assert.is_true(math.abs(rr.us.power0-initial)<1e-6)
  for _,n in pairs(rr.refused or {}) do v.raw=v.raw+n end
+ assert.are.equal(v.raw,v.ties+v.otherRefusals,"complete refused-cast classification")
  local keys={};for k,ids in pairs(C.IDS) do for _,id in ipairs(ids) do keys[id]=k end end
  local arrived=false
  for _,ev in ipairs(rr.W.truth) do
@@ -174,6 +226,10 @@ describe("Destruction matched complete standalone APL comparisons",function()
     trial("shipped",seed,lane);local b=trial("current",seed,lane);local c=trial("candidate",seed,lane)
     assert.are.equal(0,c.tap);assert.are.equal(0,c.afterPull);assert.are.equal(0,c.short)
     assert.is_true(c.raw<=b.raw,"no added refusals");assert.is_true(c.actual>=3,"post-upkeep legal progression")
+    assert.are.equal(0,b.otherRefusals,"historical custom refusal must be independently proven settled")
+    assert.are.equal(0,c.otherRefusals,"candidate refusal must be independently proven settled")
+    assert.are.equal(b.ties,c.ties,"exact settled-clock parity")
+    if lane=="healthy" or tonumber(lane) then assert.are.equal(1,c.ties,"reproduce original positive clock-tie control") end
     if lane=="absent" or lane=="no_shard" then
      assert.are.equal(1,c.summon);assert.is_true(c.endPet);assert.is_true(c.petUp>=1);assert.is_true(c.follow>=3)
      if lane=="absent" then assert.are.equal(1,c.succubus);assert.are.equal("succubus",c.demon)
