@@ -1757,10 +1757,11 @@
           "revision": "v1.1",
           "apl_file": "roles/Warlock/Candidates/APL_Warlock_Demonology_v1.1_Draft.txt",
           "status": "Draft",
-          "sha256": "c5f138a18feafaae9075c542e2bd903cdbc1db0a9b5efb39c8ac8eeff21d3aaf",
+          "sha256": "f25e106746ead6ac87acaece5278d656ad0e7ce701f52aa966f6abaed309e79b",
           "min_source_release": "v0.12.1",
           "evidence": [
-            "29 Nov 2026 pinned Warlock.lua summon_imp and demonic_sacrifice alias; prior #130 DEMO-006 exact baseline. Full precombat pet restoration candidate, native tests pending."
+            "29 Nov 2026 pinned Warlock.lua summon_imp and demonic_sacrifice alias; prior #130 DEMO-006 exact baseline. Full precombat pet restoration candidate, native tests pending.",
+            "Failed first exact candidate c5f138a18feafaae9075c542e2bd903cdbc1db0a9b5efb39c8ac8eeff21d3aaf at a7ea074ae62598ad5027bd7500b61a8097e0dcac: native 6/12, intentional sacrifice and quarter-Mana unwanted summons; repository rejected inherited settings.assigned_curse. https://github.com/tkbiccay/APLForever-Open/actions/runs/46243437226. Prior exact bytes remain at that commit. Refined explicit constituent aura guards, dynamic opener reserve and no settings; validation pending."
           ],
           "test_results": [],
           "rollback_reference": "roles/Warlock/Current/APL_Warlock_Demonology_DPS_v1.0_ReportedWorking.txt",
@@ -1768,8 +1769,8 @@
           "addon_version": "v0.12.1",
           "talents": null,
           "gear": null,
-          "settings": "Standalone precombat recovery; all existing curse options and toggles preserved, no new setting.",
-          "caveat": "Unselected full Draft. Missing-pet precombat Imp only; intentionally no automatic in-combat summon or sacrifice; no Life Tap. Actual summon completion, Mana cost, observation and gameplay validation pending."
+          "settings": "Standalone boss Elements fallback only; never replace an observed other curse. Existing cooldown off-switches unchanged. No required settings.",
+          "caveat": "Unselected Draft; direct aura guards, conservative opener reserve and autonomous boss Elements policy. Actual sacrifice observability, lower-level cost, curse intent and live verification unresolved. No Life Tap or in-combat summons."
         }
       ],
       "apl_name": "Warlock_Demonology",
