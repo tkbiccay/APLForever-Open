@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reviewed_on": "2026-11-28",
+  "reviewed_on": "2026-11-29",
   "authorisation": "Owner approved archival exception after review of the three named historical branches on 28 November 2026; future entries require explicit documented retirement decision and protected-main review.",
   "retirements": [
     {
@@ -30,6 +30,24 @@
       "evidence": "https://github.com/tkbiccay/APLForever-Open/pull/88",
       "run": "https://github.com/tkbiccay/APLForever-Open/actions/runs/45142895645",
       "superseded_by": 89
+    },
+    {
+      "branch": "sprint/cosmos-balance-mana-reserve-20261129",
+      "sha": "26291bd4f8805931eafab485a3129812d0abf068",
+      "pr": 172,
+      "tag": "archive/retired-pr-172-26291bd4f880",
+      "reason": "Reject dynamic Wrath reserve after 23/24 native: mixed actual casts/DoT ticks/Mana, shared settled floating-boundary refusal; no reliable gain. Keep exact Balance v1.0. Preserve original failed test and evidence.",
+      "evidence": "https://github.com/tkbiccay/APLForever-Open/pull/172",
+      "run": "https://github.com/tkbiccay/APLForever-Open/actions/runs/46212424090"
+    },
+    {
+      "branch": "sprint/cosmos-balance-levelling-boundaries-20261129",
+      "sha": "520e580db6c509054b99859523e3d2df29298975",
+      "pr": 173,
+      "tag": "archive/retired-pr-173-520e580db6c5",
+      "reason": "Retire levelling boundary experiment after 45/48 native: level39 full-Mana casts refused in both shipped and current with active cast ~0.03s remaining. Not a settled floating tie; no APL change or waiver. Keep exact Balance v1.0; client queue timing remains unverified.",
+      "evidence": "https://github.com/tkbiccay/APLForever-Open/pull/173",
+      "run": "https://github.com/tkbiccay/APLForever-Open/actions/runs/46212767606"
     }
   ]
 }
