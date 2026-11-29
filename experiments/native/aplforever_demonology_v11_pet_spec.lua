@@ -6,7 +6,11 @@ local root=assert(os.getenv("APLFOREVER_ROOT"))
 local function read(path) local f=assert(io.open(root.."/"..path,"rb"));local s=assert(f:read("*a"));f:close();return s end
 local old=read("roles/Warlock/Current/APL_Warlock_Demonology_DPS_v1.0_ReportedWorking.txt")
 local new=read("roles/Warlock/Candidates/APL_Warlock_Demonology_v1.1_Draft.txt")
-assert.are.equal("actions.precombat=summon_imp,if=action.summon_imp.known&!pet.up&!buff.demonic_sacrifice.up&!action.summon_imp.executing\n"..old:gsub("^actions%.precombat=immolate","actions.precombat+=/immolate"),new)
+local expected="actions.precombat=summon_imp,if=action.summon_imp.known&!pet.up&!buff.burning_shadow.up&!buff.fel_stamina.up&!buff.touch_of_fire.up&!buff.fel_energy.up&!action.summon_imp.executing&mana.lo>=action.summon_imp.cost+action.shadow_bolt.cost+action.immolate.cost+action.corruption.cost+action.bane_of_agony.cost\n"..old:gsub("^actions%.precombat=immolate","actions.precombat+=/immolate")
+expected=expected:gsub("active_enemies<3&%(target%.is_boss|settings%.assigned_curse='weakness'%)","active_enemies<3&target.is_boss")
+expected=expected:gsub("actions%.curses=curse_of_the_elements[^\n]*\nactions%.curses%+=/curse_of_recklessness[^\n]*\nactions%.curses%+=/curse_of_weakness[^\n]*","actions.curses=curse_of_the_elements,focus=2,if=action.curse_of_the_elements.known&!debuff.curse_of_the_elements.up&!debuff.curse_of_recklessness.up&!debuff.curse_of_weakness.up&!debuff.curse_of_tongues.up&!debuff.curse_of_exhaustion.up")
+assert.are.equal(expected,new)
+assert.is_nil(new:find("settings.",1,true))
 assert.is_nil(new:find("life_tap",1,true))
 local offense={shadow_bolt=true,searing_pain=true,immolate=true,corruption=true,bane_of_agony=true,bane_of_doom=true,soul_fire=true,rain_of_fire=true}
 local function trial(profile,seed,lane)
@@ -51,10 +55,16 @@ local function trial(profile,seed,lane)
   local press=w.W.press
   w.W.press=function(e,key,p)
    local pre=w.W.res(e,p.pt)
+   local left=(e.castUntil or 0)-w.W.t
+   local settled=not e.hardSpell and not e.channel
+   if e==w.us and key=="summon_imp" then
+    local S=H.Hekili.State
+    print("DEMO_PET_SUMMON_OBS",profile,seed,lane,w.W.t,pre,p.cost,S.mana.lo,tostring(S.buff.touch_of_fire.up),tostring(S.buff.demonic_sacrifice.up),tostring(e.auras[18791]~=nil))
+   end
    local ok,why=press(e,key,p)
    if e==w.us then
     if (p.cost or 0)>pre+1e-6 then v.short=v.short+1 end
-    if not ok then v.raw=v.raw+1;print("DEMO_PET_REFUSAL",profile,seed,lane,w.W.t,key,why,pre,p.cost) end
+    if not ok then v.raw=v.raw+1;print("DEMO_PET_REFUSAL",profile,seed,lane,w.W.t,key,why,pre,p.cost,string.format("%.17g",left),tostring(settled)) end
     if key=="summon_imp" and w.W.t>=loop.PULL then v.afterPull=v.afterPull+1 end
    end
    return ok,why
