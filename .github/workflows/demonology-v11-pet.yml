@@ -30,7 +30,7 @@ jobs:
           test "$(git -C upstream/hekili rev-parse HEAD)" = "a4ca044512d7aacfdebca85cef617b1127115962"
           python project/scripts/validate_repository.py
           echo "067ae757344a71f4a0d02f0a18e2f36745ceb8c0015761970948381aba8e7bf7  project/roles/Warlock/Current/APL_Warlock_Demonology_DPS_v1.0_ReportedWorking.txt" | sha256sum -c -
-          echo "f25e106746ead6ac87acaece5278d656ad0e7ce701f52aa966f6abaed309e79b  project/roles/Warlock/Candidates/APL_Warlock_Demonology_v1.1_Draft.txt" | sha256sum -c -
+          echo "836e5c7357d2f1b4029a12b1fe1e524c29e04c3f8b09b6267c60c5d87f61eefd  project/roles/Warlock/Candidates/APL_Warlock_Demonology_v1.1_Draft.txt" | sha256sum -c -
       - name: Bootstrap released source
         working-directory: upstream/hekili
         run: make bootstrap
