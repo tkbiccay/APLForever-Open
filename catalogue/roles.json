@@ -1760,9 +1760,10 @@
       "last_working_apl": null,
       "last_approved_apl": null,
       "shipped_default_apl": null,
-      "latest_revision": "v1.1",
+      "latest_revision": "v1.2",
       "limitations": [
-        "No automatic Life Tap because reliable health-cost safety cannot be checked from current Forever API; manual Life Tap may be required."
+        "No automatic Life Tap because reliable health-cost safety cannot be checked from current Forever API; manual Life Tap may be required.",
+        "29 Nov: v1.0/v1.1 precombat pet.up does not explicitly preserve intentional sacrifice; independent Affliction v1.2 native PASS with valid precombat resource observation; raw missing read remains conservative. No live pet-health proof."
       ],
       "revisions": [
         {
@@ -1811,6 +1812,38 @@
           "gear": "Source Affliction fixture",
           "settings": "No new settings or health-spending action; native toggles unchanged.",
           "caveat": "Unselected Draft. At quarter Mana, tested refined partial Wrack increases modelled shadow periodic events 18→40, cost 3075→2971, end Mana80.25→121 in 115s; short 20s end Mana lower by105.25, one fewer accepted offensive action. Not calibrated DPS or real kill-time proof. Stored refined rerun found identical outcomes at other starting-resource contexts; fresh reconciliation CI pending. No automatic Life Tap; no live or approval claim."
+        },
+        {
+          "revision": "v1.2",
+          "apl_file": "roles/Warlock/Candidates/APL_Warlock_Affliction_v1.2_Draft.txt",
+          "status": "Draft",
+          "sha256": "edd2d7457e8e1319bda68aeab5b13240a1b5b6beb78bddde8c76ae33d13affb6",
+          "min_source_release": "v0.12.1",
+          "evidence": [
+            {
+              "kind": "source",
+              "reference": "Pinned Warlock.lua L535–580 and warlock_world.lua Affliction pack plus #175 pet.alive evidence; independent native test pending."
+            },
+            {
+              "kind": "native",
+              "reference": "Exact head d7b9005c12d433eb6425df9f4f310ff869c75545; https://github.com/tkbiccay/APLForever-Open/actions/runs/46304577013; 33/33 native, 48 corrected F3 +12 raw ablation +2 raw counterfactual worlds (3 matched seeds for corrected). Full absent 3/3 actual summon/arrival and 50 accepted offensive follow-ons in both old and new; sacrifice unwanted summons 3→0, offensive50→56; low Mana summons3→0, offensive27→36; healthy 3 exact counts/end Mana parity; candidate raw0/short0/Tap0. Valid initial readable Mana6311=truth6311; raw missing observation API0/lower bound1373 blocks summon while offensive progression remains. Pet damage/live outcomes not modelled."
+            }
+          ],
+          "test_results": [
+            {
+              "kind": "source_native_v0121_affliction_pet_intent",
+              "source": "Hekili Forever v0.12.1 a4ca044512d7aacfdebca85cef617b1127115962",
+              "reference": "https://github.com/tkbiccay/APLForever-Open/actions/runs/46304577013",
+              "result": "33/33 native, 48 corrected F3 +12 raw ablation +2 raw counterfactual worlds (3 matched seeds for corrected). Full absent 3/3 actual summon/arrival and 50 accepted offensive follow-ons in both old and new; sacrifice unwanted summons 3→0, offensive50→56; low Mana summons3→0, offensive27→36; healthy 3 exact counts/end Mana parity; candidate raw0/short0/Tap0. Valid initial readable Mana6311=truth6311; raw missing observation API0/lower bound1373 blocks summon while offensive progression remains. Pet damage/live outcomes not modelled."
+            }
+          ],
+          "rollback_reference": "roles/Warlock/Current/APL_Warlock_Affliction_DPS_v1.0_Draft.txt",
+          "game_build": null,
+          "addon_version": "v0.12.1",
+          "talents": null,
+          "gear": null,
+          "settings": "No required settings; no in-combat summon or automatic Life Tap.",
+          "caveat": "Unselected Draft; native gates passed with independently corrected precombat observation and raw negative controls retained. v1.0 protected, v1.1 mixed Wrack retained; no automatic Life Tap. Live pet intent, low-Mana behaviour, pet damage and actual client resource observation unverified."
         }
       ],
       "apl_name": "Warlock_Affliction",
