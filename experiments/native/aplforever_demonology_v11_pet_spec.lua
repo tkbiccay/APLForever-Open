@@ -132,7 +132,7 @@ describe("Demonology v1.1 low-kit and intentional sacrifice controls",function()
  local ws=require("Forever.helpers.wowsims")
  local learn=ws.learn("WARLOCK")
  assert.are.equal(1,learn[688]);assert.are.equal(20,learn[440892])
- local function client(level,pet,sacrifice,mana,boss,curse,profile)
+ local function client(level,pet,sacrifice,mana,boss,curse,profile,clock)
   local C=stock
   if level<60 then
    C=ws.content(C,{pack=C.PACK,level=level,learn=learn,talents=ws.header("warlock_demonology").talents,race=ws.race("warlock_demonology")})
@@ -140,7 +140,7 @@ describe("Demonology v1.1 low-kit and intentional sacrifice controls",function()
   local ch=C.character()
   -- Explicit synthetic pool in F1; the cost model, not real levelling gear.
   ch.power.value=mana
-  local H=headless.new({character=ch,pack=C.PACK})
+  local H=headless.new({character=ch,pack=C.PACK,now=clock or 1000})
   assert.are.same({},H.loadErrors)
   local lists,warnings=H.Hekili:ImportSimcAPL("Warlock_Demonology","APLForever-DEMO-Boundary",profile=="working" and old or new,C.PACK)
   assert.is_table(lists.default)
@@ -174,6 +174,8 @@ describe("Demonology v1.1 low-kit and intentional sacrifice controls",function()
   for i=1,3 do
    now=now+0.2
    local ok,err=headless.cycle(H,now);assert.is_true(ok,tostring(err));assert.are.same({},H.errors)
+   local entry=rawget(S.pet,"imp")
+   print("DEMO_PET_CLOCK",level,clock or 1000,i,now,tostring(H.ctl.exists.pet),tostring(entry and rawget(entry,"expires")),tostring(entry and rawget(entry,"spell")),tostring(S.action.summon_imp.lastCast),tostring(S.action.summon_imp.executing),tostring(S.pet.up))
    local o=H.Hekili.Engine.Output.Primary
    local rec=o.count>0 and o.recs[1]
    seen[i]=rec and rec.actionName or "NO_ACTION"
@@ -186,6 +188,12 @@ describe("Demonology v1.1 low-kit and intentional sacrifice controls",function()
    local a=client(level,false,nil,6121,false,nil,"candidate")
    local b=client(level,true,nil,6121,false,nil,"candidate")
    for i=1,3 do assert.are.equal("summon_imp",a[i]);assert.is_true(b[i]~="summon_imp") end
+  end)
+ end
+ for _,level in ipairs({1,4,8,60}) do
+  it("independent late clock absent pet L"..level,function()
+   local a=client(level,false,nil,6121,false,nil,"candidate",7200)
+   for i=1,3 do assert.are.equal("summon_imp",a[i],"clock origin must not change recovery") end
   end)
  end
  for _,id in ipairs({18789,18790,18791,18792}) do
