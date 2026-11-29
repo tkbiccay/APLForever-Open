@@ -511,7 +511,7 @@
       "last_working_apl": "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt",
       "last_approved_apl": null,
       "shipped_default_apl": null,
-      "latest_revision": "v1.5",
+      "latest_revision": "v1.6",
       "limitations": [
         "Archived Hunter BM ranged/melee actions may represent a valid DPS weave; verify talent, pet, range, swing timing, safety and benefit before promotion.",
         "Archived v1.2 is not selected, preferred, reported-working or Approved; source world can test accepted Hawk casts but cannot prove real pet damage or live cooldown-manager observation.",
@@ -692,6 +692,24 @@
           "settings": "No new settings or toggles; native Major off switch unchanged.",
           "caveat": "Experimental Draft, not approved or selected. Conditional Arcane Shot reserve for a learned Hawk on non-boss targets; modelled cost and mana.lo uncertain, possible longer short fights, more idle GCDs or lower output. Native test pending. Current v1.4 remains reported working.",
           "purity_review": "Exact v1.4 with one additional source-documented Arcane Shot condition. No changes to any other action or list."
+        },
+        {
+          "revision": "v1.6",
+          "apl_file": "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.6_Draft.txt",
+          "status": "Draft",
+          "sha256": "d4947a366840f8ab9b4157438e0cf1e0606879606eed40af0fd12885c88de003",
+          "min_source_release": "v0.12.1",
+          "evidence": [
+            "#174 scoped Survival guard verified; #168 stock BM turret lacks learned melee kit; #44938679671 augmented source BM Raptor strike proof. Independent BM receiving-kit validation pending. Existing pet_out correctly excludes predicted guardians; no pet change."
+          ],
+          "test_results": [],
+          "rollback_reference": "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt",
+          "game_build": null,
+          "addon_version": "v0.12.1",
+          "talents": "Source BM turret plus learned baseline Raptor/Wing Clip test kit",
+          "gear": "Source world synthetic gear",
+          "settings": "Standalone; existing toggles unchanged",
+          "caveat": "Unselected Draft; native exact full comparison pending. Fully missing range remains permissive; actual pet recovery and net DPS unverified. Based on v1.4, not mixed v1.5."
         }
       ],
       "apl_name": "Hunter_BeastMastery",
