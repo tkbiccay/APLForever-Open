@@ -124,3 +124,87 @@ describe("Demonology v1.1 stored full APL pet restoration",function()
   end
  end
 end)
+
+-- F1 source-native client observations, not completed casts. Use actual
+-- known-rank fixture at low levels; no synthetic level-60 damage claim.
+describe("Demonology v1.1 low-kit and intentional sacrifice controls",function()
+ local headless=require("Game.harness.headless")
+ local ws=require("Forever.helpers.wowsims")
+ local learn=ws.learn("WARLOCK")
+ assert.are.equal(1,learn[688]);assert.are.equal(20,learn[440892])
+ local function client(level,pet,sacrifice,mana,boss,curse,profile)
+  local C=stock
+  if level<60 then
+   C=ws.content(C,{pack=C.PACK,level=level,learn=learn,talents=ws.header("warlock_demonology").talents,race=ws.race("warlock_demonology")})
+  end
+  local ch=C.character()
+  -- Explicit synthetic pool in F1; the cost model, not real levelling gear.
+  ch.power.value=mana
+  local H=headless.new({character=ch,pack=C.PACK})
+  assert.are.same({},H.loadErrors)
+  local lists,warnings=H.Hekili:ImportSimcAPL("Warlock_Demonology","APLForever-DEMO-Boundary",profile=="working" and old or new,C.PACK)
+  assert.is_table(lists.default)
+  assert.is_falsy((warnings or ""):find("Unsupported action",1,true))
+  assert.is_falsy((warnings or ""):find("Unknown key",1,true))
+  H.Hekili.DB.profile.packs[C.PACK].lists=lists;H.Hekili:LoadScripts();H.Hekili:ReviewPacks()
+  local t=H.Hekili.DB.profile.toggles
+  t.cooldowns.value=false;t.cooldowns.override=false;t.cooldowns.infusion=false
+  t.minor_cooldowns.value=false;t.minor_cooldowns.override=false
+  t.defensives.value=false;t.interrupts.value=false;t.movement.value=false
+  H.ctl.distance.target=25;H.ctl.inRange.target=true
+  H.ctl.level.target=boss and -1 or level
+  H.ctl.exists.pet=pet;H.ctl.dead.pet=false
+  local function aura(id)
+   return {name="Aura "..id,icon=0,spellId=id,applications=1,duration=120,expirationTime=H.ctl.now+120,sourceUnit="player",isFromPlayerOrPlayerPet=true}
+  end
+  if sacrifice then H.ctl.auras.player.HELPFUL={aura(sacrifice)} end
+  if boss then
+   -- Existing Brand and Bane remove earlier-priority maintenance from
+   -- this decision. They are explicit input auras, not fabricated outcomes.
+   H.ctl.auras.target.HARMFUL={aura(1293696),aura(980)}
+   if curse then table.insert(H.ctl.auras.target.HARMFUL,aura(curse)) end
+  end
+  H.Fire("PLAYER_TARGET_CHANGED");H.Fire("UNIT_AURA","player");H.Fire("UNIT_AURA","target");H.Fire("UNIT_PET","player")
+  if boss then H.ctl.combat=true;H.Fire("PLAYER_REGEN_DISABLED") end
+  H.Fire("UNIT_POWER_FREQUENT","player","MANA");H.Fire("SPELL_UPDATE_USABLE");H.Fire("SPELL_UPDATE_COOLDOWN")
+  assert.is_true(H.Hekili.Engine.Subscribe("Primary",function() end))
+  local S=H.Hekili.State
+  local seen={}
+  local now=H.ctl.now
+  for i=1,3 do
+   now=now+0.2
+   local ok,err=headless.cycle(H,now);assert.is_true(ok,tostring(err));assert.are.same({},H.errors)
+   local o=H.Hekili.Engine.Output.Primary
+   local rec=o.count>0 and o.recs[1]
+   seen[i]=rec and rec.actionName or "NO_ACTION"
+   print("DEMO_V11_F1",level,tostring(pet),sacrifice or 0,mana,tostring(boss),curse or 0,profile,i,seen[i],S.mana.lo,tostring(S:IsKnown("curse_of_the_elements")))
+  end
+  return seen
+ end
+ for _,level in ipairs({1,4,8}) do
+  it("L"..level.." low kit absent/healthy",function()
+   local a=client(level,false,nil,6121,false,nil,"candidate")
+   local b=client(level,true,nil,6121,false,nil,"candidate")
+   for i=1,3 do assert.are.equal("summon_imp",a[i]);assert.is_true(b[i]~="summon_imp") end
+  end)
+ end
+ for _,id in ipairs({18789,18790,18791,18792}) do
+  it("explicit sacrifice "..id,function()
+   local a=client(60,false,id,6121,false,nil,"candidate")
+   for i=1,3 do assert.is_true(a[i]~="summon_imp") end
+  end)
+ end
+ it("zero Mana does not recommend a summon",function()
+  local a=client(60,false,nil,0,false,nil,"candidate")
+  for i=1,3 do assert.is_true(a[i]~="summon_imp") end
+ end)
+ for _,id in ipairs({0,440892,704,702,1714,18223}) do
+  it("boss curse policy existing "..id,function()
+   local a=client(60,true,nil,6121,true,id~=0 and id or nil,"candidate")
+   for i=1,3 do
+    if id==0 then assert.are.equal("curse_of_the_elements",a[i])
+    else assert.is_true(a[i]~="curse_of_the_elements","must preserve observed curse") end
+   end
+  end)
+ end
+end)
