@@ -50,13 +50,14 @@
       "last_working_apl": null,
       "last_approved_apl": null,
       "shipped_default_apl": null,
-      "latest_revision": "v1.6",
+      "latest_revision": "v1.8",
       "limitations": [
         "Archived Cat/Bear/caster branches require evidence-based review: distinguish legitimate pre-unlock and defensive shifts from sustained off-role rotation. Preserve original APL unchanged.",
         "Unpromoted Feral DPS v1.1 Candidate must prove Shred/Claw castability by position and resolve combo-point and Shifting Power observability. Current v1.0 remains a Draft, not proven working.",
         "v0.10.0 Current/older v1.1 health.pct defensive guards were unobservable; v0.11.0 released-native independent import confirms Current v1.0 emits exactly 3 H.errors, removed by 3 in-memory-only health.pct guard substitutions. No in-game impact established. Keep exact selected Draft and investigate before promotion.",
         "Unselected Feral v1.3 Barkskin source-native candidate: gated by client aggro and group/visible AoE; controlled-threat world cast safe after explicit gcd.remains<=0, but real instance threat observability and mitigation value remain unverified. In-game proof and fair default comparison still required.",
-        "Feral v1.4 Draft: accepts source-native Cat transition from stationary engaged Travel Form; player-moving travel escape should stay untouched. Native movement is readable in v0.11 source but real-client intent/latency and actual 1–60 form coverage remain unverified. Never promote from source-only equality."
+        "Feral v1.4 Draft: accepts source-native Cat transition from stationary engaged Travel Form; player-moving travel escape should stay untouched. Native movement is readable in v0.11 source but real-client intent/latency and actual 1–60 form coverage remain unverified. Never promote from source-only equality.",
+        "29 Nov owner-reported two Feral custom priority health.known warnings; v1.5/v1.6 nested OR fails whole-condition validator despite previous behaviour proof. Preserve exact rollback but do not describe as warning-free; v1.8 split guard native warning regression passed; live verification pending."
       ],
       "revisions": [
         {
@@ -244,6 +245,34 @@
           "caveat": "Unselected Draft; v1.5 plus stealth list. Stored native tests pass; both advanced openers require rear position, targeting proxy not geometry. Modelled hit/miss only. Actual client positioning, unlocks, Poised/Clearcasting, damage and live test pending.",
           "relocation_history": [],
           "relocated_from": "roles/Druid/Candidates/APL_Druid_Feral_v1.6_Draft.txt"
+        },
+        {
+          "revision": "v1.8",
+          "apl_file": "roles/Druid/Candidates/APL_Druid_Feral_v1.8_Draft.txt",
+          "status": "Draft",
+          "sha256": "1b2bbc4ac66458d3ff6b5667dab02d25c2177c49e89c285862521f44876429db",
+          "min_source_release": "v0.12.1",
+          "evidence": [
+            {
+              "kind": "reported",
+              "reference": "Owner screenshots 29 Nov 2026: Feral_Levelling and Arvs_Feral list defensives line1 health.known warning; source Scripts.lua L2441–2454 confirmed."
+            }
+          ],
+          "test_results": [
+            {
+              "kind": "source_native_v0121_custom_priority_health_warning",
+              "source": "Hekili Forever v0.12.1 @ a4ca044512d7aacfdebca85cef617b1127115962",
+              "reference": "https://github.com/tkbiccay/APLForever-Open/actions/runs/46302156229",
+              "result": "10/10, 30 F3 worlds, exact head a0d157ba3d1d194ae727a503c5f1cf824aa34222; each v1.6 import warning 1 to v1.8 zero, accepted 163 to 163, Barkskin casts/auras 4 to 4, zero raw refusals, separate display parity; live warning and mitigation unverified."
+            }
+          ],
+          "rollback_reference": "roles/Druid/Current/APL_Druid_Feral_v1.6_Draft.txt",
+          "game_build": null,
+          "addon_version": "v0.12.1",
+          "talents": null,
+          "gear": null,
+          "settings": "Existing Defensives toggle only",
+          "caveat": "Unselected health-warning-only Draft based on protected v1.6. Split equivalent group/AoE and known-health single solo Barkskin. Native warning disappearance and measured behaviour parity passed; live warning disappearance pending. v1.7 range-order alternative rejected independently, not included."
         }
       ],
       "apl_name": "Druid_Feral",

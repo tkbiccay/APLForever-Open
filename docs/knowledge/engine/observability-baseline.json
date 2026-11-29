@@ -35,6 +35,22 @@
         "fixed_fight_time:combat": 11
       },
       "reference_url": "https://github.com/zmsl/hekili/blob/v0.10.0/docs/wiki/APL-Conditions-On-Forever.md"
+    },
+    {
+      "path": "roles/Druid/Archive/APL_Druid_Feral_v1.5_Draft.txt",
+      "sha256": "79385bc5f160890b546559f062c5d76c60275112c592ed20d0ab02d429b8a7d7",
+      "signatures": {
+        "player_health:combat": 1
+      },
+      "reference_url": "https://github.com/tkbiccay/APLForever-Open/pull/122"
+    },
+    {
+      "path": "roles/Druid/Current/APL_Druid_Feral_v1.6_Draft.txt",
+      "sha256": "701838368217898cdc0e2035a2c17ee8bbc3f4d692a992171b382194234bcc62",
+      "signatures": {
+        "player_health:combat": 1
+      },
+      "reference_url": "https://github.com/tkbiccay/APLForever-Open/pull/122"
     }
   ]
 }

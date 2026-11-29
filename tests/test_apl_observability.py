@@ -22,8 +22,8 @@ class ObservabilityTests(unittest.TestCase):
         self.assertGreaterEqual(expected, 41, "historical 41-revision floor regressed")
         all_rows, flagged = audit.analyse(ROOT)
         self.assertEqual(expected, len(all_rows))
-        self.assertEqual(4, len(flagged))
-        self.assertEqual(18, sum(len(x["findings"]) for x in flagged))
+        self.assertEqual(6, len(flagged))
+        self.assertEqual(20, sum(len(x["findings"]) for x in flagged))
         self.assertEqual(
             {"Druid_Feral", "Warrior_Arms", "Warlock_Demonology"},
             {x["role"] for x in flagged}
@@ -66,8 +66,10 @@ class ObservabilityTests(unittest.TestCase):
     def test_exact_feral_health_branch_no_broad_waiver(self):
         line = "actions=" + audit.FERAL_BARKSKIN_HEALTH + "\n"
         self.assertEqual([], audit.scan_apl(line, "v0.12.1"))
+        self.assertEqual([], audit.scan_apl("actions=wrath\nactions+=/" + audit.FERAL_BARKSKIN_HEALTH + "\n", "v0.12.1"))
         self.assertEqual(1, len(audit.scan_apl(line, "v0.11.0")))
         for unsafe in (
+            "actions=barkskin,if=toggle.defensives&action.barkskin.known&action.barkskin.ready&combat>0&aggro&target.within5&((group|active_enemies>=2)|(health.known&health.pct<=65))&!buff.barkskin.up&gcd.remains<=0\n",
             line.replace("health.known&", ""),
             line.replace("health.known&", "!health.known&"),
             line.replace("health.known&", "health.known|"),

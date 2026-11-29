@@ -105,14 +105,14 @@ def guarded_precombat_health(rhs: str, phase: str, min_source_release: str) -> b
             and fields[0].count("health.known") == 1)
 
 
-# Exact tested combat Barkskin RHS only; not a general OR waiver.
-FERAL_BARKSKIN_HEALTH = "barkskin,if=toggle.defensives&action.barkskin.known&action.barkskin.ready&combat>0&aggro&target.within5&((group|active_enemies>=2)|(health.known&health.pct<=65))&!buff.barkskin.up&gcd.remains<=0"
+# Exact first-conjunct combat Barkskin RHS only; nested v1.5/v1.6 is historical warning debt.
+FERAL_BARKSKIN_HEALTH = "barkskin,if=health.known&health.pct<=65&toggle.defensives&action.barkskin.known&action.barkskin.ready&combat>0&aggro&target.within5&!group&active_enemies<2&!buff.barkskin.up&gcd.remains<=0"
 
 
 def guarded_feral_barkskin(rhs: str, phase: str, min_source_release: str) -> bool:
     version = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", min_source_release)
     return bool(version and tuple(map(int, version.groups())) >= (0, 12, 1)
-                and phase == "combat" and rhs == FERAL_BARKSKIN_HEALTH)
+                and phase == "combat" and rhs.removeprefix("/") == FERAL_BARKSKIN_HEALTH)
 
 
 # Exact tested solo emergency shield only; not a general combat-health exception.
