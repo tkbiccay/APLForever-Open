@@ -1,4 +1,4 @@
-actions.precombat=summon_imp,if=action.summon_imp.known&!pet.up&!buff.burning_shadow.up&!buff.fel_stamina.up&!buff.touch_of_fire.up&!buff.fel_energy.up&!action.summon_imp.executing&mana.lo>=action.summon_imp.cost+action.shadow_bolt.cost+action.immolate.cost+action.corruption.cost+action.bane_of_agony.cost
+actions.precombat=summon_imp,if=action.summon_imp.known&!pet.alive&!buff.burning_shadow.up&!buff.fel_stamina.up&!buff.touch_of_fire.up&!buff.fel_energy.up&!action.summon_imp.executing&mana.lo>=action.summon_imp.cost+action.shadow_bolt.cost+action.immolate.cost+action.corruption.cost+action.bane_of_agony.cost
 actions.precombat+=/immolate,if=buff.touch_of_fire.up&!debuff.immolate.up
 actions.precombat+=/shadow_bolt
 
