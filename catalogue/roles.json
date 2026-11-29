@@ -777,10 +777,11 @@
       "last_working_apl": null,
       "last_approved_apl": null,
       "shipped_default_apl": null,
-      "latest_revision": "v1.2",
+      "latest_revision": "v1.3",
       "limitations": [
         "Archived Survival ranged branch may be part of a legitimate melee-weave build; evaluate full-melee versus weaving by talents, swing timing and user intent.",
-        "New unselected v1.1 pet upkeep candidate: actual successful Call/Revive and arrival still require in-game proof, source-world first-three icons are not accepted casts."
+        "New unselected v1.1 pet upkeep candidate: actual successful Call/Revive and arrival still require in-game proof, source-world first-three icons are not accepted casts.",
+        "v1.3 suppresses contradictory melee bracket only with learned Wing Clip explicit negative. Fully unavailable bracket and individual spell-range answers remain permissive; require live /hek snap."
       ],
       "revisions": [
         {
@@ -862,6 +863,32 @@
           "gear": "Source world only; synthetic pool inherited at lower levels",
           "settings": "Standalone; no new settings. Major OFF tested in 144 worlds.",
           "caveat": "Unselected full Draft. Exact stored full native 36/36, 144 worlds and 10/10 CI passed. Actual client unknown/contradictory range, actual pet recovery, actual Hawk damage and live proof remain unverified. Retain v1.1 temporarily as active comparator for range observation follow-up; no promotion."
+        },
+        {
+          "revision": "v1.3",
+          "apl_file": "roles/Hunter/Candidates/APL_Hunter_Survival_v1.3_Draft.txt",
+          "status": "Draft",
+          "sha256": "95eaf06e943045d8f6e2f2eefd63331618214c0a7fbeff57e45a500690dec255",
+          "min_source_release": "v0.12.1",
+          "evidence": [
+            "#168 216 F3 + F1: Strider proxy conditional gain; Wing Clip known L29 range answer preserves close and suppresses distant; nil remains permissive. https://github.com/tkbiccay/APLForever-Open/actions/runs/46200718194. New full Wing Clip guard with unlearned bypass NOT YET VALIDATED.",
+            "Exact stored v1.3 SHA and full native 26/26, 60 F3 worlds + 22 F1 instances/66 samples, 10/10 CI: https://github.com/tkbiccay/APLForever-Open/actions/runs/46213342633"
+          ],
+          "test_results": [
+            {
+              "kind": "native_stored_full_apl",
+              "source": "Hekili Forever v0.12.1 a4ca044512d7aacfdebca85cef617b1127115962",
+              "reference": "https://github.com/tkbiccay/APLForever-Open/actions/runs/46213342633",
+              "result": "PASS 26/26; all15 v1.3 F3 worlds raw0/short0/illegal0. v1.2 1956 invalid requests→0 and 0→72 actual offensive casts across six distant partial-range worlds, nine known/close parity including54/54 Raptor strikes. F1 L11/12 Wing Clip and L24/25 Hawk boundaries; both nil observations remain permissive; no live proof."
+            }
+          ],
+          "rollback_reference": "roles/Hunter/Current/APL_Hunter_Survival_DPS_v1.0_Draft.txt",
+          "game_build": null,
+          "addon_version": "v0.12.1",
+          "talents": "Source Survival Melee; levelling boundary pending",
+          "gear": null,
+          "settings": "Standalone; no new toggle or setting.",
+          "caveat": "Unselected Draft. Stored native 26/26, 60 combat worlds, 22 F1 instances and 10/10 CI passed. Scoped partial-range improvement only; both missing observations remain permissive. No actual pet recovery, Hawk damage, full 1–60 or in-game proof. Final publication gate separate."
         }
       ],
       "apl_name": "Hunter_Survival",
