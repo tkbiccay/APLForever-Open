@@ -6,7 +6,7 @@ local root=assert(os.getenv("APLFOREVER_ROOT"))
 local function read(path) local f=assert(io.open(root.."/"..path,"rb"));local s=assert(f:read("*a"));f:close();return s end
 local old=read("roles/Warlock/Current/APL_Warlock_Demonology_DPS_v1.0_ReportedWorking.txt")
 local new=read("roles/Warlock/Candidates/APL_Warlock_Demonology_v1.1_Draft.txt")
-local expected="actions.precombat=summon_imp,if=action.summon_imp.known&!pet.up&!buff.burning_shadow.up&!buff.fel_stamina.up&!buff.touch_of_fire.up&!buff.fel_energy.up&!action.summon_imp.executing&mana.lo>=action.summon_imp.cost+action.shadow_bolt.cost+action.immolate.cost+action.corruption.cost+action.bane_of_agony.cost\n"..old:gsub("^actions%.precombat=immolate","actions.precombat+=/immolate")
+local expected="actions.precombat=summon_imp,if=action.summon_imp.known&!pet.alive&!buff.burning_shadow.up&!buff.fel_stamina.up&!buff.touch_of_fire.up&!buff.fel_energy.up&!action.summon_imp.executing&mana.lo>=action.summon_imp.cost+action.shadow_bolt.cost+action.immolate.cost+action.corruption.cost+action.bane_of_agony.cost\n"..old:gsub("^actions%.precombat=immolate","actions.precombat+=/immolate")
 expected=expected:gsub("active_enemies<3&%(target%.is_boss|settings%.assigned_curse='weakness'%)","active_enemies<3&target.is_boss")
 expected=expected:gsub("actions%.curses=curse_of_the_elements[^\n]*\nactions%.curses%+=/curse_of_recklessness[^\n]*\nactions%.curses%+=/curse_of_weakness[^\n]*","actions.curses=curse_of_the_elements,focus=2,if=action.curse_of_the_elements.known&!debuff.curse_of_the_elements.up&!debuff.curse_of_recklessness.up&!debuff.curse_of_weakness.up&!debuff.curse_of_tongues.up&!debuff.curse_of_exhaustion.up")
 assert.are.equal(expected,new)
@@ -179,6 +179,8 @@ describe("Demonology v1.1 low-kit and intentional sacrifice controls",function()
    local o=H.Hekili.Engine.Output.Primary
    local rec=o.count>0 and o.recs[1]
    seen[i]=rec and rec.actionName or "NO_ACTION"
+   local n=0;for j=1,o.count do if o.recs[j].actionName=="summon_imp" then n=n+1 end end
+   assert.is_true(n<=1,"no duplicate predicted summon")
    print("DEMO_V11_F1",level,tostring(pet),sacrifice or 0,mana,tostring(boss),curse or 0,profile,i,seen[i],S.mana.lo,tostring(S:IsKnown("curse_of_the_elements")))
   end
   return seen
