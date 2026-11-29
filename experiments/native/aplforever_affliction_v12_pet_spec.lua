@@ -86,7 +86,7 @@ describe("Affliction pet intent, actual released custom priority",function()
 end)
 -- Native closed-loop comparisons: actual pet arrival/aura events, not first icons.
 local offense={shadow_bolt=true,searing_pain=true,immolate=true,corruption=true,bane_of_agony=true,bane_of_doom=true,siphon_life=true,wrack=true,rain_of_fire=true}
-local function trial(profile,seed,lane)
+local function trial(profile,seed,lane,rawLogin)
  local initial=stock.WORLD.max*(lane=="low" and 0.25 or 1)
  local pet={};for k,v in pairs(stock.WORLD.pet) do pet[k]=v end
  pet.up=lane=="healthy"
@@ -100,6 +100,7 @@ local function trial(profile,seed,lane)
  -- Source loop resets oracle state before resolve; driver may still hold a
  -- forecast, so record both distinctly and never use either to drive truth.
  local first=true
+ local loginTrace={}
  function C.resolve(key,oracle,e)
   if first then
    first=false
@@ -108,12 +109,39 @@ local function trial(profile,seed,lane)
     print("AFF_PET_FIRST",profile,seed,lane,label,key,tostring(I.ctl.exists.pet),tostring(S.pet.up),tostring(S.pet.alive),tostring(S.buff.burning_shadow.up),tostring(S.buff.fel_stamina.up),tostring(S.buff.touch_of_fire.up),tostring(S.buff.fel_energy.up),tostring(S.action.summon_imp.executing),S.mana.lo,S.action.summon_imp.cost,S.action.shadow_bolt.cost,S.action.corruption.cost,S.action.bane_of_agony.cost,tostring(e.auras[18789]~=nil),e.power)
    end
    show("oracle-reset",oracle);show("driver-forecast",H)
+   loginTrace={mana=oracle.Hekili.State.mana.lo,raw=oracle.ctl.power[0],truth=e.power}
+   print("AFF_PET_LOGIN",profile,seed,lane,tostring(rawLogin==true),loginTrace.raw,loginTrace.mana,loginTrace.truth,oracle.ctl.powerMax[0])
+   if not rawLogin then
+    assert.is_true(math.abs((loginTrace.raw or -1)-loginTrace.truth)<1e-6,"plain precombat API must match truth before first press")
+    assert.is_true(math.abs(loginTrace.mana-loginTrace.truth)<1e-6,"precombat lower bound must reflect actual readable Mana")
+   end
   end
   return stock.resolve(key,oracle,e)
  end
  local v={raw=0,short=0,summon=0,afterPull=0,petUp=0,actual=0,tap=0,follow=0}
  local installed=false
- local rr=loop.run(L,seed,{duration=60,on=function(w)
+ -- The released observer initialises cur from res0 (secondary resources),
+ -- not power0 (primary), so a full primary pool with no regen event can
+ -- emit a zero login read. Give the independent scenario a real zero-delta
+ -- login snapshot through the public world event/observer path, for EVERY
+ -- comparator. Not a resource gain or direct Belief override. Raw control
+ -- deliberately omits this snapshot. No upstream source files changed.
+ local observer=require("Game.harness.observer")
+ local originalNew=observer.new
+ local snapshot
+ if not rawLogin then
+  observer.new=function(W,k)
+   if not snapshot then
+    local e=W.ents[1]
+    assert.are.equal(0,W.t);assert.are.equal(initial,e.power)
+    snapshot=W.emit({kind="gain",src=e,pt=0,rage=0})
+    assert.are.equal(initial,snapshot.power);assert.are.equal(initial,e.power)
+    print("AFF_PET_LOGIN_SNAPSHOT",profile,seed,lane,snapshot.t,snapshot.rage,snapshot.power)
+   end
+   return originalNew(W,k)
+  end
+ end
+ local okRun,rr=pcall(loop.run,L,seed,{duration=60,on=function(w)
   if installed then return end;installed=true
   local press=w.W.press
   w.W.press=function(e,key,p)
@@ -126,6 +154,9 @@ local function trial(profile,seed,lane)
    return ok,why
   end
  end},{{H=H}})
+ observer.new=originalNew
+ assert.is_true(okRun,tostring(rr))
+ if not rawLogin then assert.is_table(snapshot) end
  assert.are.equal(0,rr.errors);assert.are.equal(0,rr.raises)
  assert.is_true(math.abs(rr.us.power0-initial)<1e-6)
  for _,n in pairs(rr.refused or {}) do v.raw=v.raw+n end
@@ -140,7 +171,7 @@ local function trial(profile,seed,lane)
    if ev.kind=="cast" and offense[k] and ev.t>=loop.PULL then v.actual=v.actual+1;if arrived then v.follow=v.follow+1 end end
   end
  end
- v.mana=rr.us.power;v.counts=rr.pressedBy;v.endPet=rr.us.pet.up
+ v.mana=rr.us.power;v.counts=rr.pressedBy;v.endPet=rr.us.pet.up;v.login=loginTrace
  v.sacrifice=rr.us.auras[18789]~=nil
  print("AFF_PET_F3",profile,seed,lane,v.summon,v.petUp,v.afterPull,v.actual,v.follow,v.raw,v.short,v.tap,v.mana,tostring(v.endPet),tostring(v.sacrifice))
  return v
@@ -171,9 +202,22 @@ describe("Affliction failed-first causal ablation",function()
  for _,lane in ipairs({"absent","sacrificed","healthy","low"}) do
   it("compare guard variants "..lane,function()
    for _,profile in ipairs({"no_reserve","old_presence","sacrifice_only"}) do
-    local v=trial(profile,94711,lane)
+    local v=trial(profile,94711,lane,true)
     print("AFF_PET_ABLATION",profile,lane,v.summon,v.petUp,v.actual,v.follow,v.raw,v.short,v.mana,tostring(v.sacrifice))
    end
   end)
  end
+end)
+
+-- Independent counterfactual: same candidate and world without the valid
+-- login snapshot must still reproduce the conservative reserve miss.
+describe("Affliction raw released observer limitation",function()
+ it("full Mana with missing initial plain read",function()
+  local a=trial("current",94711,"absent",true)
+  local b=trial("candidate",94711,"absent",true)
+  assert.are.equal(1,a.summon);assert.are.equal(0,b.summon)
+  assert.are.equal(6311,b.login.truth);assert.are.equal(1373,b.login.mana)
+  assert.are.equal(0,b.raw);assert.are.equal(0,b.short)
+  assert.is_true(b.actual>=3)
+ end)
 end)
