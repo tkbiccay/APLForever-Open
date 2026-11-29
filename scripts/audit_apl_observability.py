@@ -105,8 +105,8 @@ def guarded_precombat_health(rhs: str, phase: str, min_source_release: str) -> b
             and fields[0].count("health.known") == 1)
 
 
-# Exact tested combat Barkskin RHS only; not a general OR waiver.
-FERAL_BARKSKIN_HEALTH = "barkskin,if=toggle.defensives&action.barkskin.known&action.barkskin.ready&combat>0&aggro&target.within5&((group|active_enemies>=2)|(health.known&health.pct<=65))&!buff.barkskin.up&gcd.remains<=0"
+# Exact first-conjunct combat Barkskin RHS only; nested v1.5/v1.6 is historical warning debt.
+FERAL_BARKSKIN_HEALTH = "barkskin,if=health.known&health.pct<=65&toggle.defensives&action.barkskin.known&action.barkskin.ready&combat>0&aggro&target.within5&!group&active_enemies<2&!buff.barkskin.up&gcd.remains<=0"
 
 
 def guarded_feral_barkskin(rhs: str, phase: str, min_source_release: str) -> bool:

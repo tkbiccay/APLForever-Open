@@ -48,6 +48,15 @@
       "reason": "Retire levelling boundary experiment after 45/48 native: level39 full-Mana casts refused in both shipped and current with active cast ~0.03s remaining. Not a settled floating tie; no APL change or waiver. Keep exact Balance v1.0; client queue timing remains unverified.",
       "evidence": "https://github.com/tkbiccay/APLForever-Open/pull/173",
       "run": "https://github.com/tkbiccay/APLForever-Open/actions/runs/46212767606"
+    },
+    {
+      "branch": "sprint/feral-v1.7-range-order-20261129",
+      "sha": "7fe9894a9b90b1cf05ae1fda81d473b36e355f51",
+      "pr": 180,
+      "tag": "archive/retired-pr-180-7fe9894a9b90",
+      "reason": "Reject range-order alternative: 13/21, distant missing bracket illegal requests persist, low-energy/core losses, no consistent early coverage gain. Not related to live health warning; preserve exact rejected head and v1.6. v1.8 health-only candidate independent.",
+      "evidence": "https://github.com/tkbiccay/APLForever-Open/pull/180",
+      "run": "https://github.com/tkbiccay/APLForever-Open/actions/runs/46301350906"
     }
   ]
 }
