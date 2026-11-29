@@ -2,6 +2,9 @@
 
 **Updated 23 Nov 2026.** Public repo `tkbiccay/APLForever-Open`; published addon pin `zmsl/hekili@86b739cbc4e6afbcbc693c3790ee81197fc6234b`. One class/spec row is **a development queue, not an approval**. Protect **52 SHA-verified full APL revisions** on merged PR #104 protected main; PR #105 adds only new full, unselected Enhancement v1.1 as a prospective 53rd protected revision and DOES NOT promote/replace any role; 28 intended roles, **23 Supported and 5 Blocked healer roles**; zero Approved.
 
+
+**29 November owner designation:** Feral DPS v1.8 and Guardian Tank v1.8 now owner-selected Current / Reported Working / Needs Retest; all prior Druid comparisons below are historical. Preserve BM v1.4 and other protected roles. No formal approval. [Evidence #183](https://github.com/tkbiccay/APLForever-Open/issues/183).
+
 ## What coverage means
 
 **Current baseline note (28 November):** Feral DPS v1.6 is protected Current (engineering Draft); Hunter BM v1.4 is Reported Working / Needs Retest, protected Current. The historical source experiments below retain their original comparator revisions and scope; old mentions of Current describe the then-tested file, not today's selection. Use the [Current index](../../Catalogue_All_Roles.md).

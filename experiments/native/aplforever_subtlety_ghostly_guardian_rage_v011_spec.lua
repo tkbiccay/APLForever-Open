@@ -12,8 +12,8 @@ local function read(path)
   local s=assert(f:read("*a"));f:close();return s
 end
 local rcur=read("roles/Rogue/Current/APL_Rogue_Subtlety_v1.0_Draft.txt")
-local gcur=read("roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt")
-local gcan=read("roles/Druid/Candidates/APL_Druid_Guardian_v1.6_Draft.txt")
+local gcur=read("roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt")
+local gcan=read("roles/Druid/Archive/APL_Druid_Guardian_v1.6_Draft.txt")
 local old="actions.opener=garrote,focus=1,if=action.garrote.known&!debuff.garrote.up&(buff.stealth.up|buff.vanish.up|buff.ghostly_strike_next.up)"
 local new="actions.opener=garrote,focus=1,if=action.garrote.known&!debuff.garrote.up&((!combat&buff.stealth.up)|buff.vanish.up|buff.ghostly_strike_next.up)"
 local n=0

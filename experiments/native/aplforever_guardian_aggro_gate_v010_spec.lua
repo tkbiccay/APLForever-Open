@@ -10,7 +10,7 @@ local fake = require("Game.State.helpers.fake_api")
 local druid = require("Forever.helpers.druid_loop_world")
 local stock = assert(druid.Guardian)
 local root = assert(os.getenv("APLFOREVER_ROOT"))
-local file = assert(io.open(root .. "/roles/Druid/Candidates/APL_Druid_Guardian_v1.4_Draft.txt", "rb"))
+local file = assert(io.open(root .. "/roles/Druid/Archive/APL_Druid_Guardian_v1.4_Draft.txt", "rb"))
 local source = assert(file:read("*a"))
 file:close()
 
@@ -20,7 +20,7 @@ local guarded = "aggro&((group&time>=5)|(target.is_boss&time>=4)|(solo&time>=12)
 local function variant(name)
     if name == "v1.4" then return source end
     if name == "v1.5" then
-        local f = assert(io.open(root .. "/roles/Druid/Candidates/APL_Druid_Guardian_v1.5_Draft.txt", "rb"))
+        local f = assert(io.open(root .. "/roles/Druid/Archive/APL_Druid_Guardian_v1.5_Draft.txt", "rb"))
         local full = assert(f:read("*a"))
         f:close()
         assert.are.equal(variant("aggro-guard"), full,

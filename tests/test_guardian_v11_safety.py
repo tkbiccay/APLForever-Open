@@ -6,11 +6,11 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-WORKING = ROOT / "roles" / "Druid" / "Current" / "APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt"
+WORKING = ROOT / "roles" / "Druid" / "Archive" / "APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt"
 CANDIDATE = ROOT / "roles" / "Druid" / "Archive" / "APL_Druid_Guardian_v1.1_Draft.txt"
 WORKING_HASH = "f386e158a5e262e309dac7d0fd2929fb8e16e02b1378d71b5956c1bf6b99a786"
 CANDIDATE_HASH = "9be531a5ce56893b1afc508b9181d966637a2713134c340eb391d127d7fff94f"
-BARKSKIN_CANDIDATE = ROOT / "roles" / "Druid" / "Candidates" / "APL_Druid_Guardian_v1.2_Draft.txt"
+BARKSKIN_CANDIDATE = ROOT / "roles" / "Druid" / "Archive" / "APL_Druid_Guardian_v1.2_Draft.txt"
 BARKSKIN_HASH = "da358b7c04b47732966c47a91b7f6f5d32410f9077aabe2aac39252139a47b76"
 DRUID_ACTIONS = {
     "mark_of_the_wild", "thorns", "bear_form", "faerie_fire", "wrath", "moonfire",

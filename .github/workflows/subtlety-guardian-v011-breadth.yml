@@ -13,8 +13,8 @@ on:
       - "roles/Rogue/Candidates/APL_Rogue_Subtlety_v1.1_Draft.txt"
       - "catalogue/roles.json"
       - "Catalogue_All_Roles.md"
-      - "roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt"
-      - "roles/Druid/Candidates/APL_Druid_Guardian_v1.6_Draft.txt"
+      - "roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt"
+      - "roles/Druid/Archive/APL_Druid_Guardian_v1.6_Draft.txt"
   workflow_dispatch:
 permissions:
   contents: read

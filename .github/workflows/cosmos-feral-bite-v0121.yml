@@ -4,7 +4,7 @@ on:
     paths:
       - ".github/workflows/cosmos-feral-bite-v0121.yml"
       - "experiments/native/aplforever_cosmos_feral_bite_v0121_spec.lua"
-      - "roles/Druid/Current/APL_Druid_Feral_v1.6_Draft.txt"
+      - "roles/Druid/Archive/APL_Druid_Feral_v1.6_Draft.txt"
       - "roles/Druid/Archive/APL_Druid_Feral_v1.5_Draft.txt"
       - "docs/Tests_Cosmos_Feral_Bite_v0121.md"
   workflow_dispatch:
@@ -29,7 +29,7 @@ jobs:
         run: |
           test "$(git -C upstream/hekili rev-parse HEAD)" = "a4ca044512d7aacfdebca85cef617b1127115962"
           python project/scripts/validate_repository.py
-          echo '701838368217898cdc0e2035a2c17ee8bbc3f4d692a992171b382194234bcc62  project/roles/Druid/Current/APL_Druid_Feral_v1.6_Draft.txt' | sha256sum -c -
+          echo '701838368217898cdc0e2035a2c17ee8bbc3f4d692a992171b382194234bcc62  project/roles/Druid/Archive/APL_Druid_Feral_v1.6_Draft.txt' | sha256sum -c -
           echo '79385bc5f160890b546559f062c5d76c60275112c592ed20d0ab02d429b8a7d7  project/roles/Druid/Archive/APL_Druid_Feral_v1.5_Draft.txt' | sha256sum -c -
       - name: Bootstrap pinned native world
         working-directory: upstream/hekili

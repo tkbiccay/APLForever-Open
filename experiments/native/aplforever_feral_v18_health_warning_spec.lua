@@ -9,7 +9,7 @@ local function read(path)
   local f=assert(io.open(root.."/"..path,"rb"))
   local s=assert(f:read("*a"));f:close();return s
 end
-local apl={candidate=read("roles/Druid/Current/APL_Druid_Feral_v1.6_Draft.txt"),health=read("roles/Druid/Candidates/APL_Druid_Feral_v1.8_Draft.txt")}
+local apl={candidate=read("roles/Druid/Archive/APL_Druid_Feral_v1.6_Draft.txt"),health=read("roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorking.txt")}
 local old="barkskin,if=toggle.defensives&action.barkskin.known&action.barkskin.ready&combat>0&aggro&target.within5&((group|active_enemies>=2)|(health.known&health.pct<=65))&!buff.barkskin.up&gcd.remains<=0"
 local split="barkskin,if=toggle.defensives&action.barkskin.known&action.barkskin.ready&combat>0&aggro&target.within5&(group|active_enemies>=2)&!buff.barkskin.up&gcd.remains<=0".."\nactions.defensives+=/barkskin,if=health.known&health.pct<=65&toggle.defensives&action.barkskin.known&action.barkskin.ready&combat>0&aggro&target.within5&!group&active_enemies<2&!buff.barkskin.up&gcd.remains<=0"
 local i,j=assert(apl.candidate:find(old,1,true))

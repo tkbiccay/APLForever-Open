@@ -22,3 +22,7 @@ The prior six-world missing-CP / Shifting Power observation is now **resolved as
 ## v0.10.0: hidden-health Feral defensive branches
 
 The archived/selected Feral v1.0 and experimental v1.1 both read `health.pct` three times for emergency defensives. This is **unobservable in combat** and does not mean the client supports HP triage. New Feral v1.2 Draft uses a conservative threat-driven Barkskin condition, not a health threshold; no modelled Frenzied Regeneration Rage→health or Nature's Grasp survival trigger. **Do not infer healing effectiveness or automatically select v1.2 from a green native test.** See `docs/Research_Druid_Feral_v1.2.md` and issue #14.
+
+
+## Owner Current designation — 29 November 2026
+Feral v1.8 reported working and explicitly selected as Current / protected / preferred / last-working, Needs Retest, not Approved. Exact APL bytes preserved; older revisions archived. [Owner report #183](https://github.com/tkbiccay/APLForever-Open/issues/183). Actual client revision, game build, level, talent, gear and encounter details not supplied. Prior notes below/above describe historical revisions; no quantified live performance or full validation inferred.

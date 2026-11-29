@@ -5,9 +5,9 @@
 ## Pins and protected comparison
 
 - Exact published Hekili Forever **v0.8.6**, `zmsl/hekili@2e9cb6a78d9088007e9acd9cce3eeb0e91463cc5`; [Druid.lua](https://github.com/zmsl/hekili/blob/v0.8.6/src/Hekili_Druid/Druid.lua), [official environment/belief reference](https://github.com/zmsl/hekili/blob/v0.8.6/docs/wiki/Pack-Environment-Names.md), [source learn table](https://github.com/zmsl/hekili/blob/v0.8.6/tests/Forever/wowsims/learn_druid.lua), [source world](https://github.com/zmsl/hekili/blob/v0.8.6/tests/Forever/helpers/druid_loop_world.lua).
-- **Protected last-reported-working Current v1.0**, `roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt`, SHA-256 `f386e158a5e262e309dac7d0fd2929fb8e16e02b1378d71b5956c1bf6b99a786` — keep preferred and rollback, Needs Retest.
+- **Protected last-reported-working Current v1.0**, `roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt`, SHA-256 `f386e158a5e262e309dac7d0fd2929fb8e16e02b1378d71b5956c1bf6b99a786` — keep preferred and rollback, Needs Retest.
 - **v1.1 old Draft**, exact SHA-256 `9be531a5ce56893b1afc508b9181d966637a2713134c340eb391d127d7fff94f`, now preserved as a byte-identical Git-blob migration at `roles/Druid/Archive/APL_Druid_Guardian_v1.1_Draft.txt`; historic evidence in [Guardian P0 ledger](GUARDIAN_P0_REGRESSION.md).
-- **New v1.2 Draft Candidate**, `roles/Druid/Candidates/APL_Druid_Guardian_v1.2_Draft.txt`, SHA-256 `da358b7c04b47732966c47a91b7f6f5d32410f9077aabe2aac39252139a47b76`. Catalogue preferred/working selection unchanged. [PR #89]([private historical reference; not publicly accessible]).
+- **New v1.2 Draft Candidate**, `roles/Druid/Archive/APL_Druid_Guardian_v1.2_Draft.txt`, SHA-256 `da358b7c04b47732966c47a91b7f6f5d32410f9077aabe2aac39252139a47b76`. Catalogue preferred/working selection unchanged. [PR #89]([private historical reference; not publicly accessible]).
 
 ## Mechanic and decision
 

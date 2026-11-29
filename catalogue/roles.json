@@ -45,9 +45,9 @@
       "spec": "Feral",
       "role": "DPS",
       "support_status": "Supported",
-      "validation_status": "Draft",
-      "preferred_apl": "roles/Druid/Archive/APL_Druid_Feral_DPS_v1.0_Draft.txt",
-      "last_working_apl": null,
+      "validation_status": "NeedsRetest",
+      "preferred_apl": "roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorking.txt",
+      "last_working_apl": "roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorking.txt",
       "last_approved_apl": null,
       "shipped_default_apl": null,
       "latest_revision": "v1.8",
@@ -57,7 +57,8 @@
         "v0.10.0 Current/older v1.1 health.pct defensive guards were unobservable; v0.11.0 released-native independent import confirms Current v1.0 emits exactly 3 H.errors, removed by 3 in-memory-only health.pct guard substitutions. No in-game impact established. Keep exact selected Draft and investigate before promotion.",
         "Unselected Feral v1.3 Barkskin source-native candidate: gated by client aggro and group/visible AoE; controlled-threat world cast safe after explicit gcd.remains<=0, but real instance threat observability and mitigation value remain unverified. In-game proof and fair default comparison still required.",
         "Feral v1.4 Draft: accepts source-native Cat transition from stationary engaged Travel Form; player-moving travel escape should stay untouched. Native movement is readable in v0.11 source but real-client intent/latency and actual 1–60 form coverage remain unverified. Never promote from source-only equality.",
-        "29 Nov owner-reported two Feral custom priority health.known warnings; v1.5/v1.6 nested OR fails whole-condition validator despite previous behaviour proof. Preserve exact rollback but do not describe as warning-free; v1.8 split guard native warning regression passed; live verification pending."
+        "29 Nov owner-reported two Feral custom priority health.known warnings; v1.5/v1.6 nested OR fails whole-condition validator despite previous behaviour proof. Preserve exact rollback but do not describe as warning-free; v1.8 split guard native warning regression passed; live verification pending.",
+        "29 Nov 2026 owner-reported v1.8 works well and explicitly selected as Current; specific gameplay scope and actual client hash not supplied. Needs Retest, not Approved."
       ],
       "revisions": [
         {
@@ -218,7 +219,7 @@
         },
         {
           "revision": "v1.6",
-          "apl_file": "roles/Druid/Current/APL_Druid_Feral_v1.6_Draft.txt",
+          "apl_file": "roles/Druid/Archive/APL_Druid_Feral_v1.6_Draft.txt",
           "status": "Draft",
           "sha256": "701838368217898cdc0e2035a2c17ee8bbc3f4d692a992171b382194234bcc62",
           "evidence": [
@@ -243,19 +244,25 @@
           "gear": "Source Feral fixture",
           "settings": "Manual Prowl; no new settings",
           "caveat": "Unselected Draft; v1.5 plus stealth list. Stored native tests pass; both advanced openers require rear position, targeting proxy not geometry. Modelled hit/miss only. Actual client positioning, unlocks, Poised/Clearcasting, damage and live test pending.",
-          "relocation_history": [],
-          "relocated_from": "roles/Druid/Candidates/APL_Druid_Feral_v1.6_Draft.txt"
+          "relocation_history": [
+            "roles/Druid/Candidates/APL_Druid_Feral_v1.6_Draft.txt"
+          ],
+          "relocated_from": "roles/Druid/Current/APL_Druid_Feral_v1.6_Draft.txt"
         },
         {
           "revision": "v1.8",
-          "apl_file": "roles/Druid/Candidates/APL_Druid_Feral_v1.8_Draft.txt",
-          "status": "Draft",
+          "apl_file": "roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorking.txt",
+          "status": "ReportedWorking",
           "sha256": "1b2bbc4ac66458d3ff6b5667dab02d25c2177c49e89c285862521f44876429db",
           "min_source_release": "v0.12.1",
           "evidence": [
             {
               "kind": "reported",
               "reference": "Owner screenshots 29 Nov 2026: Feral_Levelling and Arvs_Feral list defensives line1 health.known warning; source Scripts.lua L2441–2454 confirmed."
+            },
+            {
+              "kind": "reported",
+              "reference": "29 November 2026 owner report: latest feral and latest guardian works well; explicitly promote both to Current. https://github.com/tkbiccay/APLForever-Open/issues/183. Actual client import hash, game/addon version, level, talents, gear, scenarios and comparator not supplied."
             }
           ],
           "test_results": [
@@ -266,17 +273,25 @@
               "result": "10/10, 30 F3 worlds, exact head a0d157ba3d1d194ae727a503c5f1cf824aa34222; each v1.6 import warning 1 to v1.8 zero, accepted 163 to 163, Barkskin casts/auras 4 to 4, zero raw refusals, separate display parity; live warning and mitigation unverified."
             }
           ],
-          "rollback_reference": "roles/Druid/Current/APL_Druid_Feral_v1.6_Draft.txt",
+          "rollback_reference": "roles/Druid/Archive/APL_Druid_Feral_v1.6_Draft.txt",
           "game_build": null,
           "addon_version": "v0.12.1",
           "talents": null,
           "gear": null,
           "settings": "Existing Defensives toggle only",
-          "caveat": "Unselected health-warning-only Draft based on protected v1.6. Split equivalent group/AoE and known-health single solo Barkskin. Native warning disappearance and measured behaviour parity passed; live warning disappearance pending. v1.7 range-order alternative rejected independently, not included."
+          "caveat": "Reported Working / Needs Retest; owner-selected Current and protected rollback. Prior native proof remains scoped; exact client import and targeted live warning/mitigation/throughput evidence not independently verified. Not Approved. Unselected health-warning-only Draft based on protected v1.6. Split equivalent group/AoE and known-health single solo Barkskin. Native warning disappearance and measured behaviour parity passed; live warning disappearance pending. v1.7 range-order alternative rejected independently, not included.",
+          "relocation_history": [],
+          "relocated_from": "roles/Druid/Candidates/APL_Druid_Feral_v1.8_Draft.txt",
+          "status_transition": {
+            "from": "Draft",
+            "to": "ReportedWorking",
+            "date": "2026-11-29",
+            "basis": "Owner reports latest Feral and Guardian work well and explicitly requests both promoted to Current; exact bytes unchanged. https://github.com/tkbiccay/APLForever-Open/issues/183"
+          }
         }
       ],
       "apl_name": "Druid_Feral",
-      "protected_rollback_apl": "roles/Druid/Current/APL_Druid_Feral_v1.6_Draft.txt",
+      "protected_rollback_apl": "roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorking.txt",
       "native_test_apl": "roles/Druid/Archive/APL_Druid_Feral_DPS_v1.0_Draft.txt"
     },
     {
@@ -289,8 +304,8 @@
       },
       "support_status": "Supported",
       "validation_status": "NeedsRetest",
-      "preferred_apl": "roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
-      "last_working_apl": "roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
+      "preferred_apl": "roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt",
+      "last_working_apl": "roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt",
       "last_approved_apl": null,
       "shipped_default_apl": null,
       "latest_revision": "v1.8",
@@ -298,12 +313,13 @@
         "Guardian v1.5 aggro-driven Roar can under-maintain debuff when threat is hidden. Source-native tests control the client aggro response; no real threat, output, in-game or high-Rage Maul proof.",
         "21 Nov 2026 v0.11 source-native long-fight verified Guardian v1.5 landed Roar 30s expiry and safe resist retry, but source kit omits Barkskin so Defensives ON behaviour and real mitigation remain untested. Roar accepted presses may resist and are not equal to debuff auras; prior false-positive red checks preserved. No promotion.",
         "v1.5 newly source-tested with class-backed TEST-ONLY Guardian Barkskin: Defensives ON at 4yd caused 3 repeated ready-but-GCD-refused Barkskin first icons (source 44943855823). v1.6 unselected Draft adds strictly verified gcd.remains=0 to complete Barkskin line; bounded 5/5 in-memory AND STORED full-file source proof 44945344925 zero refusals. Real tank damage prevention and client threat still unmeasured; preserve reported-working v1.0.",
-        "v1.8 earlier group Roar scoped to observed/selected >=3 enemies and sufficient Rage; native manual threshold3, true observed count1, default threshold2. No claim of all-mob debuff application or damage reduction."
+        "v1.8 earlier group Roar scoped to observed/selected >=3 enemies and sufficient Rage; native manual threshold3, true observed count1, default threshold2. No claim of all-mob debuff application or damage reduction.",
+        "29 Nov 2026 owner-reported v1.8 works well and explicitly selected as Current; specific gameplay scope and actual client hash not supplied. Needs Retest, not Approved."
       ],
       "revisions": [
         {
           "revision": "v1.0",
-          "apl_file": "roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
+          "apl_file": "roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
           "status": "ReportedWorking",
           "sha256": "f386e158a5e262e309dac7d0fd2929fb8e16e02b1378d71b5956c1bf6b99a786",
           "evidence": [
@@ -324,7 +340,10 @@
           "settings": null,
           "caveat": "Migration baseline only, not a newly optimised or approved APL",
           "legacy_filename": true,
-          "relocated_from": "roles/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt"
+          "relocated_from": "roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
+          "relocation_history": [
+            "roles/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt"
+          ]
         },
         {
           "revision": "v1.1",
@@ -338,7 +357,7 @@
             }
           ],
           "test_results": [],
-          "rollback_reference": "roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
+          "rollback_reference": "roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
           "game_build": null,
           "addon_version": null,
           "talents": null,
@@ -353,7 +372,7 @@
         },
         {
           "revision": "v1.2",
-          "apl_file": "roles/Druid/Candidates/APL_Druid_Guardian_v1.2_Draft.txt",
+          "apl_file": "roles/Druid/Archive/APL_Druid_Guardian_v1.2_Draft.txt",
           "status": "Draft",
           "sha256": "da358b7c04b47732966c47a91b7f6f5d32410f9077aabe2aac39252139a47b76",
           "evidence": [
@@ -363,18 +382,20 @@
             }
           ],
           "test_results": [],
-          "rollback_reference": "roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
+          "rollback_reference": "roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
           "game_build": null,
           "addon_version": "v0.8.6",
           "talents": null,
           "gear": null,
           "settings": "Hekili Forever Defensives toggle must be ON; all other user toggles respected",
           "caveat": "Full standalone v1.1-derived experimental proactive Barkskin before upkeep, after Demoralising Roar, known/ready/Form/within5 and Defensives ON guard. Health is secret, so this is an unconditional cooldown-on-combat mitigation policy when toggled ON, NOT verified incoming-damage timing, threat, survivability, or real player HP. Requires isolated import/source progression and actual gameplay before selection; protect v1.0 Reported Working and archived v1.1.",
-          "source_candidate": "roles/Druid/Archive/APL_Druid_Guardian_v1.1_Draft.txt"
+          "source_candidate": "roles/Druid/Archive/APL_Druid_Guardian_v1.1_Draft.txt",
+          "relocation_history": [],
+          "relocated_from": "roles/Druid/Candidates/APL_Druid_Guardian_v1.2_Draft.txt"
         },
         {
           "revision": "v1.3",
-          "apl_file": "roles/Druid/Candidates/APL_Druid_Guardian_v1.3_Draft.txt",
+          "apl_file": "roles/Druid/Archive/APL_Druid_Guardian_v1.3_Draft.txt",
           "status": "Draft",
           "sha256": "200d7109ffcc345c41b05312a49b658b9a456a6f17fb56ea952f84d1d57079e0",
           "evidence": [
@@ -384,17 +405,19 @@
             }
           ],
           "test_results": [],
-          "rollback_reference": "roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
+          "rollback_reference": "roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
           "game_build": null,
           "addon_version": "v0.10.0",
           "talents": null,
           "gear": null,
           "settings": "Routine Roar: explicit maintain_demoralizing_roar setting or group&tanking after 5 seconds with 10 Rage reserve; Defensives continues to control Barkskin. Solo default setting OFF; sim fixture defaults differ.",
-          "caveat": "Entire standalone v1.2-derived experimental Roar upkeep Draft. Not source-native/in-game validated or selected. Group+tanking threat signal and range estimator still need practical validation; no survival, TPS, DPS, high-Rage Maul positive or hidden-health proof. Protect v1.0 Reported Working and v1.2 Draft."
+          "caveat": "Entire standalone v1.2-derived experimental Roar upkeep Draft. Not source-native/in-game validated or selected. Group+tanking threat signal and range estimator still need practical validation; no survival, TPS, DPS, high-Rage Maul positive or hidden-health proof. Protect v1.0 Reported Working and v1.2 Draft.",
+          "relocation_history": [],
+          "relocated_from": "roles/Druid/Candidates/APL_Druid_Guardian_v1.3_Draft.txt"
         },
         {
           "revision": "v1.4",
-          "apl_file": "roles/Druid/Candidates/APL_Druid_Guardian_v1.4_Draft.txt",
+          "apl_file": "roles/Druid/Archive/APL_Druid_Guardian_v1.4_Draft.txt",
           "status": "Draft",
           "sha256": "03cc2ef5df2ed18228e8437adf9218ea59f9e2e816243978bee9c68aa501c464",
           "evidence": [
@@ -404,17 +427,19 @@
             }
           ],
           "test_results": [],
-          "rollback_reference": "roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
+          "rollback_reference": "roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
           "game_build": null,
           "addon_version": "v0.10.0",
           "talents": null,
           "gear": null,
           "settings": "No dedicated Maintain Demoralizing Roar addon setting required; APL independently evaluates observed group+tanking, target.is_boss, or sustained solo+tanking, conservative Rage. Major Cooldowns and Defensives toggles retained solely as explicit user off-switches for discretionary CDs, not for routine Roar.",
-          "caveat": "Separate v1.3-derived full Draft: Roar is self-contained; late solo and boss timing are hypotheses, group+tanking positive still needs live proof, target.within5 estimated/unknown. No hidden HP or time-to-die. Preserve v1.0 Reported Working and v1.1–v1.3 source/rollback; not selected or Approved."
+          "caveat": "Separate v1.3-derived full Draft: Roar is self-contained; late solo and boss timing are hypotheses, group+tanking positive still needs live proof, target.within5 estimated/unknown. No hidden HP or time-to-die. Preserve v1.0 Reported Working and v1.1–v1.3 source/rollback; not selected or Approved.",
+          "relocation_history": [],
+          "relocated_from": "roles/Druid/Candidates/APL_Druid_Guardian_v1.4_Draft.txt"
         },
         {
           "revision": "v1.5",
-          "apl_file": "roles/Druid/Candidates/APL_Druid_Guardian_v1.5_Draft.txt",
+          "apl_file": "roles/Druid/Archive/APL_Druid_Guardian_v1.5_Draft.txt",
           "status": "Draft",
           "sha256": "75de4388516e3e70cd77f292901c1205f1176dc3561ac9b54dac8fef6c2abcc2",
           "evidence": [
@@ -443,18 +468,20 @@
               "result": "RED diagnostic on v0.11 full guardian source with source-class-based TEST-ONLY Barkskin adapter: native Defensives ON, 4yd threat at level60 seed30417, v1.5 recommended Barkskin at 61.8/62.0/62.2s with source world GCD 0.5/0.3/0.1s remaining and forecast wait=0, 3 source-refused GCD attempts before accepted at 62.4s; seed30418 had 0 refusals. Actual Barkskin applied 15s buff and 60s cooldown. In-memory strict verified gcd.remains=0 condition removed all 3 refusals while retaining casts in 5 source scenarios. v1.5 remains full preserved Draft and is NOT promoted; no player proof."
             }
           ],
-          "rollback_reference": "roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
+          "rollback_reference": "roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
           "min_source_release": "v0.10.0",
           "game_build": null,
           "addon_version": "v0.10.0",
           "talents": null,
           "gear": null,
           "settings": "No required per-spec Roar setting. Source-readable aggro plus group/boss/solo timing; Bear Form, known, 5yd range, debuff and 10 Rage reserve. Defensives remains native Barkskin off-switch.",
-          "caveat": "Unselected v1.5 Draft; source-native aggro/Roar and expiry/resist PASS, but NEW 21 Nov v0.11 source Barkskin test with class-backed adapter detected THREE repeated GCD-refused Barkskin icons at seed30417. No true mitigation/HP or real client proof. Preserve SHA and rollback; later v1.6 full draft has bounded source fix. Not selected or Approved."
+          "caveat": "Unselected v1.5 Draft; source-native aggro/Roar and expiry/resist PASS, but NEW 21 Nov v0.11 source Barkskin test with class-backed adapter detected THREE repeated GCD-refused Barkskin icons at seed30417. No true mitigation/HP or real client proof. Preserve SHA and rollback; later v1.6 full draft has bounded source fix. Not selected or Approved.",
+          "relocation_history": [],
+          "relocated_from": "roles/Druid/Candidates/APL_Druid_Guardian_v1.5_Draft.txt"
         },
         {
           "revision": "v1.6",
-          "apl_file": "roles/Druid/Candidates/APL_Druid_Guardian_v1.6_Draft.txt",
+          "apl_file": "roles/Druid/Archive/APL_Druid_Guardian_v1.6_Draft.txt",
           "status": "Draft",
           "sha256": "c9eaeca6f10bc89bb28cc6db11394324ce1125c0b9e58430ebf96d6e9118f6f0",
           "evidence": [
@@ -477,18 +504,20 @@
               "result": "STORED full Guardian v1.6 independent file 5/5 PASS, 0 test errors, 20 full-source worlds x 4 original shipped/working v1.0/v1.5/v1.6 across 2 seeds true-threat 4yd Def ON, OFF 4yd, 6yd ON, synthetic no-threat 4yd ON. v1.5 source-refused 3 GCD at 61.8/62.0/62.2 seed30417; v1.6 0 refusals, same 34 accepted and two actual 15s Barkskin buffs at 1.8/62.4, 60s CD; seed30418 v1.5/v1.6 both 42 accepted 0 refused 2 Barkskin at1.8/61.8. 0 Barkskin with Def OFF or 6yd, 3 accepted subsequent actions; native class-backed source-only test adapter, NO true mitigation/damage or gameplay proof. v1.6 unselected Draft; working v1.0 exact rollback preserved."
             }
           ],
-          "rollback_reference": "roles/Druid/Candidates/APL_Druid_Guardian_v1.5_Draft.txt",
+          "rollback_reference": "roles/Druid/Archive/APL_Druid_Guardian_v1.5_Draft.txt",
           "game_build": null,
           "addon_version": "v0.11.0",
           "talents": null,
           "gear": null,
           "settings": "No per-spec settings required. Source-tested self-contained upkeep; respects Major and Defensive optional native OFF; GCD guard on Barkskin, no custom addon checkboxes.",
           "caveat": "Full independently stored, unselected Guardian v1.6 Draft. Strict gcd.remains=0 guard avoids v1.5's 3 source-refused GCD presses in matched class-backed test fixture, without changing accepted Barkskin behaviour. Source helper must be extended with test-only native Barkskin MAP+kit; no damage reduction, client threat validity, actual raid/player safety, 1–60, high-Rage Maul or in-game proof. Barkskin also used under synthetic no-threat client reading; whether practical resource waste unresolved. Working v1.0 ReportedWorking preferred/last working remains untouched; v1.5 source rollback retained. Not Approved.",
-          "min_source_release": "v0.11.0"
+          "min_source_release": "v0.11.0",
+          "relocation_history": [],
+          "relocated_from": "roles/Druid/Candidates/APL_Druid_Guardian_v1.6_Draft.txt"
         },
         {
           "revision": "v1.7",
-          "apl_file": "roles/Druid/Candidates/APL_Druid_Guardian_v1.7_Draft.txt",
+          "apl_file": "roles/Druid/Archive/APL_Druid_Guardian_v1.7_Draft.txt",
           "status": "Draft",
           "sha256": "47fd6bd92230619eee15ffb1ef0f823ce7ccd768ea5678deb70f0ca93df8aa40",
           "evidence": [
@@ -498,24 +527,30 @@
             }
           ],
           "test_results": [],
-          "rollback_reference": "roles/Druid/Candidates/APL_Druid_Guardian_v1.6_Draft.txt",
+          "rollback_reference": "roles/Druid/Archive/APL_Druid_Guardian_v1.6_Draft.txt",
           "min_source_release": "v0.12.1",
           "addon_version": "v0.12.1",
           "game_build": null,
           "talents": "Controlled source Guardian kit plus registered opener ranks",
           "gear": "Source Guardian fixture",
           "settings": "Manual solo Prowl only; native toggles retained",
-          "caveat": "Unselected Draft. Modelled hit/miss, paid Bear transition and ordinary tank parity in test-only adapter; actual live facing, damage mitigation, unlocks, Barkskin ON and Maul regression remain pending. Reported-working v1.0 protected."
+          "caveat": "Unselected Draft. Modelled hit/miss, paid Bear transition and ordinary tank parity in test-only adapter; actual live facing, damage mitigation, unlocks, Barkskin ON and Maul regression remain pending. Reported-working v1.0 protected.",
+          "relocation_history": [],
+          "relocated_from": "roles/Druid/Candidates/APL_Druid_Guardian_v1.7_Draft.txt"
         },
         {
           "revision": "v1.8",
-          "apl_file": "roles/Druid/Candidates/APL_Druid_Guardian_v1.8_Draft.txt",
-          "status": "Draft",
+          "apl_file": "roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt",
+          "status": "ReportedWorking",
           "sha256": "c318d2cdc2e63efd505735ed6cdc22b6fbdc88e6637c55a29c7f87248ee407ad",
           "min_source_release": "v0.12.1",
           "evidence": [
             "29 Nov source-reviewed grouped pack early Roar opportunity; #58/#64 landed Roar/aggro prior proof; #158 rejected early Maul unchanged. Full matched validation pending.",
-            "Exact full stored v1.8 16/16 native,60 F3,11/11 workflows at 7e7df5ea190a60b5b9084e4c1e2169b46e6ae36e; https://github.com/tkbiccay/APLForever-Open/actions/runs/46288498390"
+            "Exact full stored v1.8 16/16 native,60 F3,11/11 workflows at 7e7df5ea190a60b5b9084e4c1e2169b46e6ae36e; https://github.com/tkbiccay/APLForever-Open/actions/runs/46288498390",
+            {
+              "kind": "reported",
+              "reference": "29 November 2026 owner report: latest feral and latest guardian works well; explicitly promote both to Current. https://github.com/tkbiccay/APLForever-Open/issues/183. Actual client import hash, game/addon version, level, talents, gear, scenarios and comparator not supplied."
+            }
           ],
           "test_results": [
             {
@@ -525,13 +560,21 @@
               "result": "PASS 16/16. Manual AoE threshold3, observed true count1, game default originally2. Three high-Rage grouped worlds first landed Roar6.6/7/9.8→0.4s; first15s target aura coverage21.6→43.8s total, core17/20/20→17/19/21, Maul3→3 cancels0→0. Twelve unaffected v1.7/v1.8 exact counts/Rage/coverage parity. All15 candidate raw/short0, core297 vs297 v1.7,313 working,334 shipped; shipped/working zero Roar under game defaults. Real threat, per-target coverage and mitigation unmodelled."
             }
           ],
-          "rollback_reference": "roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
+          "rollback_reference": "roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
           "game_build": null,
           "addon_version": "v0.12.1",
           "talents": "Source Guardian Bear build",
           "gear": "Source synthetic world",
           "settings": "No new settings; existing toggles and actual aggro preserved",
-          "caveat": "Native-validated unselected Draft; benefit scoped to three observed/selected enemies and adequate Rage, tested with explicit manual AoE threshold3, not automatic enemy count. Default profile threshold2 will not by itself satisfy >=3; no required setting change. Damage prevention, threat, live group/solo and remaining levelling/defensive ON tests unverified. Final publication CI separate."
+          "caveat": "Reported Working / Needs Retest; owner-selected Current and protected rollback. Prior native proof remains scoped; exact client import and targeted live warning/mitigation/throughput evidence not independently verified. Not Approved. Native-validated unselected Draft; benefit scoped to three observed/selected enemies and adequate Rage, tested with explicit manual AoE threshold3, not automatic enemy count. Default profile threshold2 will not by itself satisfy >=3; no required setting change. Damage prevention, threat, live group/solo and remaining levelling/defensive ON tests unverified. Final publication CI separate.",
+          "relocation_history": [],
+          "relocated_from": "roles/Druid/Candidates/APL_Druid_Guardian_v1.8_Draft.txt",
+          "status_transition": {
+            "from": "Draft",
+            "to": "ReportedWorking",
+            "date": "2026-11-29",
+            "basis": "Owner reports latest Feral and Guardian work well and explicitly requests both promoted to Current; exact bytes unchanged. https://github.com/tkbiccay/APLForever-Open/issues/183"
+          }
         }
       ],
       "notes": [
@@ -540,7 +583,8 @@
         "Guardian v1.4 Draft: Roar no longer requires addon maintenance option; conservative automatic policy pending source-native and live checks, including final fallback."
       ],
       "apl_name": "Druid_Guardian",
-      "protected_rollback_apl": "roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt"
+      "protected_rollback_apl": "roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt",
+      "native_test_apl": "roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt"
     },
     {
       "class": "Druid",

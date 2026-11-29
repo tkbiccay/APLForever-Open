@@ -2,6 +2,9 @@
 
 **Started:** 7 November 2026 (first documented custom-APL project work). **Public GitHub home:** 18 November 2026. **Proudly AI-developed, human-maintained.** This is a fun GPLv3 hobby project, not a company product, a high-commit scoreboard or a promise of theoretical maximum DPS.
 
+
+**29 November owner designation:** Feral DPS v1.8 and Guardian Tank v1.8 now owner-selected Current / Reported Working / Needs Retest; all prior Druid comparisons below are historical. Preserve BM v1.4 and other protected roles. No formal approval. [Evidence #183](https://github.com/tkbiccay/APLForever-Open/issues/183).
+
 ## Product-first independent review — 29 November 2026
 
 Owner-authorised adoption of useful Grok/Claude independent review findings, subordinate to the AAAA mission and existing safeguards. Omniverse is the ecosystem; Cosmos is the knowledge; Multiverse is the laboratory; AI Sprint is the development process; AAAA APLs are the product.

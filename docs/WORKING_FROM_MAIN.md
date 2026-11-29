@@ -17,7 +17,9 @@
 | Research/Tests/Changelog/Limitations per role | [docs/](./) and [handover](knowledge/CONTINUATION_HANDOVER.md) |
 | Original goals, safety and priorities | [AGENTS.md](../AGENTS.md), [PROJECT_PRIORITIES.md](PROJECT_PRIORITIES.md) |
 
-**Lifecycle examples:** BM v1.4 is protected Current (Reported Working / Needs Retest); BM v1.0–v1.3 are Archive and v1.5 is the next Draft only when implemented. Feral DPS v1.6 is protected Current; v1.0–v1.5 are Archive. Guardian v1.0 remains Reported Working / Needs Retest. Other supported roles use v1.0 unless explicitly changed by the owner. See the [Current index](../Catalogue_All_Roles.md). Exact historical native test selections remain separate.
+**Lifecycle examples:** BM v1.4 is protected Current (Reported Working / Needs Retest); BM v1.0–v1.3 are Archive and v1.5 is the next Draft only when implemented. Feral DPS v1.8 and Guardian Tank v1.8 are protected Current / Reported Working; superseded Feral v1.0–v1.6 and Guardian v1.0–v1.7 are Archive. Guardian v1.0 remains archived historical Reported Working. Other supported roles use v1.0 unless explicitly changed by the owner. See the [Current index](../Catalogue_All_Roles.md). Exact historical native test selections remain separate.
+
+**Owner designation — 29 November 2026:** Feral DPS v1.8 and Guardian Tank v1.8 reported working and explicitly selected as Current / protected rollback / preferred / last-working (Needs Retest, not Approved). [Owner report #183](https://github.com/tkbiccay/APLForever-Open/issues/183). Feral v1.6 and Guardian v1.0–v1.7 are archived exact historical comparators. New work compares v1.8 and shipped, with previous exact evidence retained. No independently verified client hash, specific live warning disappearance, mitigation or DPS claim.
 
 ## One lean change per branch; parallel work allowed
 

@@ -8,8 +8,8 @@ local fake=require("Game.State.helpers.fake_api")
 local stock=assert(require("Forever.helpers.druid_loop_world").Guardian)
 local root=assert(os.getenv("APLFOREVER_ROOT"))
 local paths={
-    working="roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
-    candidate="roles/Druid/Candidates/APL_Druid_Guardian_v1.5_Draft.txt",
+    working="roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt",
+    candidate="roles/Druid/Archive/APL_Druid_Guardian_v1.5_Draft.txt",
 }
 local function read(path)
     local f=assert(io.open(root.."/"..path,"rb"))

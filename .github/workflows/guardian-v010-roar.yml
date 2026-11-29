@@ -7,9 +7,9 @@ on:
   pull_request:
     paths:
       - ".github/workflows/guardian-v010-roar.yml"
-      - "roles/Druid/Candidates/APL_Druid_Guardian_v1.3_Draft.txt"
-      - "roles/Druid/Candidates/APL_Druid_Guardian_v1.4_Draft.txt"
-      - "roles/Druid/Candidates/APL_Druid_Guardian_v1.5_Draft.txt"
+      - "roles/Druid/Archive/APL_Druid_Guardian_v1.3_Draft.txt"
+      - "roles/Druid/Archive/APL_Druid_Guardian_v1.4_Draft.txt"
+      - "roles/Druid/Archive/APL_Druid_Guardian_v1.5_Draft.txt"
       - "tests/native/aplforever_guardian_barkskin_v086_spec.lua"
 
 permissions:
@@ -52,7 +52,7 @@ jobs:
           r = next(row for row in data["roles"] if row["apl_name"] == "Druid_Guardian")
           # Historical exact revisions and rollback are checked below; new candidates may coexist.
           assert {"v1.0", "v1.3", "v1.4", "v1.5"}.issubset({v["revision"] for v in r["revisions"]})
-          assert r["preferred_apl"] == r["last_working_apl"] == "roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt"
+          assert r["preferred_apl"] == r["last_working_apl"] == "roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt"
           assert select_revision(r, "v0.10.0")["revision"] == "v1.0"
           assert next(v for v in r["revisions"] if v["revision"] == "v1.3")["sha256"] == "200d7109ffcc345c41b05312a49b658b9a456a6f17fb56ea952f84d1d57079e0"
           assert next(v for v in r["revisions"] if v["revision"] == "v1.4")["sha256"] == "03cc2ef5df2ed18228e8437adf9218ea59f9e2e816243978bee9c68aa501c464"

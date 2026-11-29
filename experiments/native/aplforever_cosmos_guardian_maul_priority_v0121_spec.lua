@@ -6,8 +6,8 @@ local root=assert(os.getenv("APLFOREVER_ROOT"))
 local function read(path)
  local f=assert(io.open(root.."/"..path,"rb"));local s=assert(f:read("*a"));f:close();return s
 end
-local current=read("roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt")
-local candidate=read("roles/Druid/Candidates/APL_Druid_Guardian_v1.7_Draft.txt")
+local current=read("roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt")
+local candidate=read("roles/Druid/Archive/APL_Druid_Guardian_v1.7_Draft.txt")
 local damage="actions+=/call_action_list,name=damage,if=!(buff.cat_form.up&buff.prowl.up&!group)"
 local dump="actions+=/call_action_list,name=rage_dump,if=!(buff.cat_form.up&buff.prowl.up&!group)&(buff.bear_form.up)"
 local from=damage.."\n"..dump

@@ -1,6 +1,6 @@
 # Guardian/Feral Tank — independent Roar upkeep (v1.4 Draft)
 
-**20 November 2026.** Hekili Forever official **v0.10.0** `3c2cf3e32472cc807b1ba29d992fc13a273da8ee`; standalone full APL `roles/Druid/Candidates/APL_Druid_Guardian_v1.4_Draft.txt` SHA-256 `03cc2ef5df2ed18228e8437adf9218ea59f9e2e816243978bee9c68aa501c464`. Draft PR #22 and discussion #21. **Not selected or approved.**
+**20 November 2026.** Hekili Forever official **v0.10.0** `3c2cf3e32472cc807b1ba29d992fc13a273da8ee`; standalone full APL `roles/Druid/Archive/APL_Druid_Guardian_v1.4_Draft.txt` SHA-256 `03cc2ef5df2ed18228e8437adf9218ea59f9e2e816243978bee9c68aa501c464`. Draft PR #22 and discussion #21. **Not selected or approved.**
 
 ## Why and supporting sources
 The maintainer explicitly prefers rotation decisions in APL rather than manual addon toggle/micromanagement. Demoralising Roar is a Bear Form 10-Rage, GCD, 30-second Attack Power debuff with optional raid-maintenance setting in [v0.10.0 Druid source](https://github.com/zmsl/hekili/blob/v0.10.0/src/Hekili_Druid/Druid.lua). [Forever Wowhead tank rotation](https://www.wowhead.com/forever/guide/classes/druid/feral/rotation-cooldowns-pve-tank) and [Method Forever tank guide](https://www.method.gg/wow-forever/class-guides/feral-tank-druid/rotation-and-playstyle) both recommend maintaining an Attack Power reduction when worthwhile. [Wowhead levelling guide](https://www.wowhead.com/forever/guide/classes/druid/feral/tank-leveling-tips) emphasises multi-target tanking use. These sources do **not** validate the chosen 4/5/12-second thresholds.

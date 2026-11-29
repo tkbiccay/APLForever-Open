@@ -8,7 +8,7 @@ local loop = require("Game.harness.loop")
 local druid = require("Forever.helpers.druid_loop_world")
 local stock = assert(druid.Guardian)
 local root = assert(os.getenv("APLFOREVER_ROOT"))
-local path = "roles/Druid/Candidates/APL_Druid_Guardian_v1.4_Draft.txt"
+local path = "roles/Druid/Archive/APL_Druid_Guardian_v1.4_Draft.txt"
 
 local function read()
     local f = assert(io.open(root .. "/" .. path, "rb"))
@@ -18,7 +18,7 @@ local function read()
 end
 local source = read()
 local function readReportedWorking()
-    local filePath = "roles/Druid/Current/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt"
+    local filePath = "roles/Druid/Archive/APL_Druid_Guardian_Tank_v1.0_ReportedWorking.txt"
     local f = assert(io.open(root .. "/" .. filePath, "rb"))
     local s = assert(f:read("*a"))
     f:close()
