@@ -1957,9 +1957,10 @@
       "last_working_apl": null,
       "last_approved_apl": null,
       "shipped_default_apl": null,
-      "latest_revision": "v1.0",
+      "latest_revision": "v1.1",
       "limitations": [
-        "Health-costing Life Tap/Hellfire deliberately left manual due secret combat health."
+        "Health-costing Life Tap/Hellfire deliberately left manual due secret combat health.",
+        "29 Nov: independent precombat permanent pet / shard-aware fallback candidate; sacrifice alias source-confirmed, scoped native PASS, live tests and lower-level unlocks outstanding."
       ],
       "revisions": [
         {
@@ -1983,6 +1984,42 @@
           "caveat": "Independent v1 draft, not imported or simulated; actual target health, fight remaining, Soul Shards and category/item gates need live retest.",
           "legacy_filename": true,
           "relocated_from": "roles/APL_Warlock_Destruction_DPS_v1.0_Draft.txt"
+        },
+        {
+          "revision": "v1.1",
+          "apl_file": "roles/Warlock/Candidates/APL_Warlock_Destruction_v1.1_Draft.txt",
+          "status": "Draft",
+          "sha256": "2bd65ac4fe330a33f452d6bc2fbe107f26b1e63cf75957c7b75f34d6469d4f3a",
+          "min_source_release": "v0.12.1",
+          "evidence": [
+            {
+              "kind": "source",
+              "reference": "Warlock.lua L279–315, L379–389, L535–580, L1091–1095; warlock_world.lua Destruction pack and reagent/cost handling; #175/#182 prior evidence, independent Destruction gates pending."
+            },
+            {
+              "kind": "native",
+              "reference": "Failed first exact head cc700640799684dbc2fbcfb80bbce0c7f1308c13 SHA256 527e86c4f84cf69d10e011cb75ac80f3cb08b234d69f646077bea9e89774a0c3: https://github.com/tkbiccay/APLForever-Open/actions/runs/46311556115 compiled soul_shards.current against scalar (3 errors); original bytes retained in PR commit. Remove redundant explicit shard expression, retain released sharded() usability and independent actual zero-shard fallback gate. Retest pending."
+            },
+            {
+              "kind": "native",
+              "reference": "Exact head d931ff56a7a289cfafab33bff37a5a928236fedc, https://github.com/tkbiccay/APLForever-Open/actions/runs/46316593092; 28/28 workflows; 37/37 native, 10 F1 and 78 F3 (72 corrected matched worlds +6 raw, three seeds). Full absent Succubus3/3, zero-shard Imp3/3, follow-ons54/57 both current and candidate. Low Mana summon3→0, offence27→30, end Mana74.6→112.35 each seed; 15 healthy/sacrifice pairs exact action-count/Mana parity. Shared Conflagrate casting refusals15→15, true short0, Tap0. Raw 3/3 initial Mana API0/lo1373 below reserve2612, first Immolate, at1.8s actual plain pool and lo4982.2=truth; Succubus actual recovery3/3, 17 vs18 follow-ons per seed, raw0/short0. No live or DPS proof."
+            }
+          ],
+          "test_results": [
+            {
+              "kind": "source_native_v0121_destruction_pet_intent",
+              "source": "Hekili Forever v0.12.1 a4ca044512d7aacfdebca85cef617b1127115962",
+              "reference": "https://github.com/tkbiccay/APLForever-Open/actions/runs/46316593092",
+              "result": "37/37 native, 10 F1 and 78 F3 (72 corrected matched worlds +6 raw, three seeds). Full absent Succubus3/3, zero-shard Imp3/3, follow-ons54/57 both current and candidate. Low Mana summon3→0, offence27→30, end Mana74.6→112.35 each seed; 15 healthy/sacrifice pairs exact action-count/Mana parity. Shared Conflagrate casting refusals15→15, true short0, Tap0. Raw 3/3 initial Mana API0/lo1373 below reserve2612, first Immolate, at1.8s actual plain pool and lo4982.2=truth; Succubus actual recovery3/3, 17 vs18 follow-ons per seed, raw0/short0. No live or DPS proof."
+            }
+          ],
+          "rollback_reference": "roles/Warlock/Current/APL_Warlock_Destruction_DPS_v1.0_Draft.txt",
+          "game_build": null,
+          "addon_version": "v0.12.1",
+          "talents": "Released Destruction fixture",
+          "gear": "Released synthetic world",
+          "settings": "No new required settings or combat summons; preserve existing sacrifice alias and combat rotation.",
+          "caveat": "Unselected Draft; scoped native PASS, preserve exact protected v1.0. Existing generic sacrifice alias and native shard eligibility verified. Raw initial observation recovers after first Immolate; safe delayed summon and one fewer follow-on in that lane. Shared 15 casting refusals remain, pet damage/mitigation and level1/20 unlocks/live proof unverified; no performance or approval claim."
         }
       ],
       "apl_name": "Warlock_Destruction",
