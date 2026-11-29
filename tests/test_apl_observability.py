@@ -66,6 +66,7 @@ class ObservabilityTests(unittest.TestCase):
     def test_exact_feral_health_branch_no_broad_waiver(self):
         line = "actions=" + audit.FERAL_BARKSKIN_HEALTH + "\n"
         self.assertEqual([], audit.scan_apl(line, "v0.12.1"))
+        self.assertEqual([], audit.scan_apl("actions=wrath\nactions+=/" + audit.FERAL_BARKSKIN_HEALTH + "\n", "v0.12.1"))
         self.assertEqual(1, len(audit.scan_apl(line, "v0.11.0")))
         for unsafe in (
             "actions=barkskin,if=toggle.defensives&action.barkskin.known&action.barkskin.ready&combat>0&aggro&target.within5&((group|active_enemies>=2)|(health.known&health.pct<=65))&!buff.barkskin.up&gcd.remains<=0\n",

@@ -112,7 +112,7 @@ FERAL_BARKSKIN_HEALTH = "barkskin,if=health.known&health.pct<=65&toggle.defensiv
 def guarded_feral_barkskin(rhs: str, phase: str, min_source_release: str) -> bool:
     version = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", min_source_release)
     return bool(version and tuple(map(int, version.groups())) >= (0, 12, 1)
-                and phase == "combat" and rhs == FERAL_BARKSKIN_HEALTH)
+                and phase == "combat" and rhs.removeprefix("/") == FERAL_BARKSKIN_HEALTH)
 
 
 # Exact tested solo emergency shield only; not a general combat-health exception.
