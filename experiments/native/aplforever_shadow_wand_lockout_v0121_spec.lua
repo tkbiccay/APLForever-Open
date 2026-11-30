@@ -7,7 +7,7 @@ local root=assert(os.getenv("APLFOREVER_ROOT"))
 local f=assert(io.open(root.."/roles/Priest/Current/APL_Priest_Shadow_v1.0_Draft.txt","rb"))
 local current=assert(f:read("*a"));f:close()
 local old="actions.final_fallback+=/shoot,if=action.shoot.known&mana.pct_lo<12&!action.shoot.channeling&!action.mind_flay.channeling"
-local new="actions.final_fallback+=/shoot,if=action.shoot.known&ranged.wand&!action.shoot.channeling&!action.mind_flay.channeling"
+local new="actions.final_fallback+=/shoot,if=action.shoot.known&ranged.wand&(mana.pct_lo<12|locked_out_shadow)&!action.shoot.channeling&!action.mind_flay.channeling"
 local at=assert(current:find(old,1,true))
 assert.is_nil(current:find(old,at+#old,1,true))
 local alt=current:sub(1,at-1)..new..current:sub(at+#old)
@@ -122,10 +122,10 @@ local shadow={shadow_word_pain=true,devouring_plague=true,mind_blast=true,mind_f
 local offensive={shadow_word_pain=true,devouring_plague=true,mind_blast=true,mind_flay=true,shadow_word_death=true,smite=true}
 local function combat(profile,seed,lane)
  local wand=lane~="no_wand"
- local locked=lane~="normal"
- local initial=stock.WORLD.max*(lane=="low" and 0.05 or 1)
- local lockEnd=loop.PULL+12
- local v={shot=0,shotLocked=0,shootPress=0,normal=0,raw=0,short=0,blocked=0,tap=0,clips=0,after=0}
+ local locked=lane~="normal" and lane~="low_normal"
+ local initial=stock.WORLD.max*((lane=="low" or lane=="low_normal") and 0.05 or 1)
+ local lockEnd=loop.PULL+(lane=="short_lock" and 4 or 12)
+ local v={shot=0,shotLocked=0,shootPress=0,normal=0,raw=0,ties=0,otherRefused=0,short=0,blocked=0,tap=0,clips=0,after=0}
  local C=setmetatable({WORLD=setmetatable({power=initial,ranged=wand and smite.WORLD.ranged or nil,
  distance=20,mobHealth=1e9,script=function(W,e) stock.WORLD.script(W,e);W.moveTo(e,20) end},{__index=stock.WORLD}),
  OBSERVE=setmetatable({plainPower={[0]="ooc"},powerMax=true},{__index=stock.OBSERVE})},{__index=stock})
@@ -207,9 +207,13 @@ local function combat(profile,seed,lane)
     if (p.cost or 0)>pre+1e-6 then v.short=v.short+1 end
     if locked and w.W.t<lockEnd and shadow[key] then v.blocked=v.blocked+1 end
     if accepted and key=="shoot" then v.shootPress=v.shootPress+1 end
+    if lane=="low" or lane=="low_normal" or lane=="short_lock" then
+     if accepted then print("SHADOW_WAND_ACCEPT",profile,seed,lane,w.W.t,key,pre,e.power,tostring(w.W.t<lockEnd and locked),p.cost or 0,tostring(oldChannel~=nil)) end
+    end
     if accepted and oldChannel and oldChannel.spell==5019 and oldChannel.ends>w.W.t+1e-9 and e.channel~=oldChannel then v.clips=v.clips+1 end
     if not accepted then
      v.raw=v.raw+1
+     if why=="casting" and settled and left>0 and left<=loop.TIE then v.ties=v.ties+1 else v.otherRefused=v.otherRefused+1 end
      print("SHADOW_WAND_REFUSAL",profile,seed,lane,key,why,w.W.t,string.format("%.17g",left),tostring(settled))
     end
    end
@@ -227,19 +231,22 @@ local function combat(profile,seed,lane)
   end
  end
  v.mana=rr.us.power;v.counts=rr.pressedBy
- print("SHADOW_WAND_F3",profile,seed,lane,v.shot,v.shotLocked,v.shootPress,v.normal,v.after,v.raw,v.short,v.blocked,v.clips,v.tap,v.mana)
+ print("SHADOW_WAND_F3",profile,seed,lane,v.shot,v.shotLocked,v.shootPress,v.normal,v.after,v.raw,v.short,v.blocked,v.clips,v.tap,v.mana,v.ties,v.otherRefused)
  return v
 end
 describe("Shadow actual wand shots and post-lockout progression",function()
  for _,seed in ipairs({94711,94721,94733}) do
-  for _,lane in ipairs({"locked","normal","low","no_wand"}) do
+  for _,lane in ipairs({"locked","normal","low","low_normal","short_lock","no_wand"}) do
    it(seed.." "..lane,function()
     combat("shipped",seed,lane)
     local b=combat("current",seed,lane);local c=combat("alternative",seed,lane)
     assert.are.equal(0,c.short);assert.are.equal(0,c.blocked);assert.are.equal(0,c.tap)
     assert.is_true(c.raw<=b.raw,"no added refused presses");assert.is_true(c.after>=3,"actual spell recovery")
-    if lane=="locked" then
-     assert.are.equal(0,b.shotLocked);assert.is_true(c.shotLocked>=3,"actual released one-shot completions")
+    assert.are.equal(0,c.otherRefused,"no non-clock refusal")
+    assert.are.equal(0,b.otherRefused,"independent baseline classification")
+    if lane=="locked" or lane=="short_lock" then
+     assert.are.equal(0,b.shotLocked);assert.is_true(c.shotLocked>=(lane=="short_lock" and 2 or 3),"actual released one-shot completions")
+     assert.is_true(c.after>=b.after,"post-lockout offensive completion not reduced")
      assert.is_true(c.clips<=1,"at most one interrupted wand at school recovery")
     else
      assert.are.same(b.counts,c.counts,"unaffected accepted action parity")
