@@ -7,7 +7,7 @@ local root=assert(os.getenv("APLFOREVER_ROOT"))
 local f=assert(io.open(root.."/roles/Priest/Current/APL_Priest_Shadow_v1.0_Draft.txt","rb"))
 local current=assert(f:read("*a"));f:close()
 local old="actions.final_fallback+=/shoot,if=action.shoot.known&mana.pct_lo<12&!action.shoot.channeling&!action.mind_flay.channeling"
-local new="actions.final_fallback+=/shoot,if=action.shoot.known&!action.shoot.channeling&!action.mind_flay.channeling"
+local new="actions.final_fallback+=/shoot,if=action.shoot.known&ranged.wand&!action.shoot.channeling&!action.mind_flay.channeling"
 local at=assert(current:find(old,1,true))
 assert.is_nil(current:find(old,at+#old,1,true))
 local alt=current:sub(1,at-1)..new..current:sub(at+#old)
@@ -28,9 +28,10 @@ local function install(H,profile)
  t.minor_cooldowns.value=false;t.minor_cooldowns.override=false
  t.defensives.value=false;t.interrupts.value=false;t.movement.value=false
 end
-local function trial(profile,clock,pct,wand,lock)
+local function trial(profile,clock,pct,wand,lock,knownWithoutWand)
  local ch=stock.character()
  ch.power.value=ch.power.max*pct
+ if knownWithoutWand then ch.known[#ch.known+1]=5019 end
  if wand then
   ch.known[#ch.known+1]=5019
   ch.items={[18]={249385,"Brilliant Wand","INVTYPE_RANGEDRIGHT",2,19}}
@@ -65,10 +66,11 @@ local function trial(profile,clock,pct,wand,lock)
   out[i]=rec and rec.actionName or "NO_ACTION"
   local S=H.Hekili.State;S.reset("Primary",true)
   assert.are.equal(lock,not not S.locked_out_shadow,"actual plain lockout observation")
-  assert.are.equal(wand,not not S.action.shoot.known,"actual wand known")
+  assert.are.equal(wand or knownWithoutWand==true,not not S.action.shoot.known,"actual wand known")
+  assert.are.equal(wand,not not S.ranged.wand,"actual equipped wand")
   assert.is_true(S.buff.shadowform.up,"actual form observation")
   print("SHADOW_WAND",profile,clock,pct,tostring(wand),tostring(lock),i,out[i],S.mana.pct_lo,tostring(S.locked_out_shadow),tostring(S.action.shoot.known))
-  if not wand then assert.are_not.equal("shoot",out[i]) end
+  if not wand and (not knownWithoutWand or profile=="alternative") then assert.are_not.equal("shoot",out[i]) end
   if lock and pct==1 then assert.is_true(S.mana.pct_lo>=12,"isolate non-Mana block, not original gate") end
  end
  if lock then
@@ -95,6 +97,153 @@ describe("Shadow final wand fallback, source-backed plain lockout",function()
     else
      for i=1,3 do assert.are.equal(b[i],c[i],"unaffected first recommendation") end
      if lock then assert.are.equal(b.recovered,c.recovered) end
+    end
+   end)
+  end
+ end
+end)
+
+describe("Shadow trained Shoot without a wand",function()
+ for _,clock in ipairs({1000,7200}) do
+  for _,pct in ipairs({1,0.05}) do
+   it("missing equipment "..clock.." "..pct,function()
+    trial("shipped",clock,pct,false,true,true)
+    trial("current",clock,pct,false,true,true)
+    local c=trial("alternative",clock,pct,false,true,true)
+    for i=1,3 do assert.are_not.equal("shoot",c[i]) end
+   end)
+  end
+ end
+end)
+
+local loop=require("Game.harness.loop")
+local smite=require("Forever.helpers.priest_world").Smite
+local shadow={shadow_word_pain=true,devouring_plague=true,mind_blast=true,mind_flay=true,shadow_word_death=true,vampiric_embrace=true}
+local offensive={shadow_word_pain=true,devouring_plague=true,mind_blast=true,mind_flay=true,shadow_word_death=true,smite=true}
+local function combat(profile,seed,lane)
+ local wand=lane~="no_wand"
+ local locked=lane~="normal"
+ local initial=stock.WORLD.max*(lane=="low" and 0.05 or 1)
+ local lockEnd=loop.PULL+12
+ local v={shot=0,shotLocked=0,shootPress=0,normal=0,raw=0,short=0,blocked=0,tap=0,clips=0,after=0}
+ local C=setmetatable({WORLD=setmetatable({power=initial,ranged=wand and smite.WORLD.ranged or nil,
+ distance=20,mobHealth=1e9,script=function(W,e) stock.WORLD.script(W,e);W.moveTo(e,20) end},{__index=stock.WORLD}),
+ OBSERVE=setmetatable({plainPower={[0]="ooc"},powerMax=true},{__index=stock.OBSERVE})},{__index=stock})
+ C.character=function()
+  local c=stock.character()
+  if wand then c.known[#c.known+1]=5019;c.items={[18]={249385,"Brilliant Wand","INVTYPE_RANGEDRIGHT",2,19}} end
+  return c
+ end
+ -- Smite resolver owns the released wand effect and channel length; no
+ -- reimplementation, no live damage claim. Initialise the released kit map.
+ smite.character()
+ C.resolve=function(key,H,e)
+  local p=key=="shoot" and smite.resolve(key,H) or stock.resolve(key,H)
+  if key=="shoot" then
+   local requireOld=p.requires
+   p.requires=function(W,e)
+    if not wand then return false,"no wand" end
+    if requireOld then return requireOld(W,e) end
+    return true
+   end
+   local effect=p.channel.effect
+   p.channel.effect=function(W,e,...)
+    if e.kind=="player" then
+     v.shot=v.shot+1
+     if W.t>=loop.PULL and W.t<lockEnd then v.shotLocked=v.shotLocked+1 end
+    end
+    return effect(W,e,...)
+   end
+  elseif shadow[key] then
+   local old=p.requires
+   p.requires=function(W,e)
+    if locked and W.t<lockEnd then return false,"shadow school locked" end
+    if old then return old(W,e) end
+    return true
+   end
+  end
+  return p
+ end
+ C.usable=function(H)
+  local a=stock.usable(H)
+  -- Source world legality checked independently in resolve.requires; the
+  -- plain LoC read, rather than extra privileged cooldown/usable writes,
+  -- is how the actual priority learns of the lockout.
+  if wand then a[#a+1]={5019,function() return true,false end} end
+  return a
+ end
+ local orig=fake.new;local clients={}
+ fake.new=function()
+  local api,ctl=orig();local entry={ctl=ctl};clients[#clients+1]=entry
+  api.C_LossOfControl.GetActiveLossOfControlDataCount=function()
+   return locked and entry.start and ctl.now>=entry.start and ctl.now<entry.start+lockEnd and 1 or 0
+  end
+  api.C_LossOfControl.GetActiveLossOfControlData=function(i)
+   if i==1 and entry.start then return {lockoutSchool=32,startTime=entry.start,duration=lockEnd,locType="SCHOOL_INTERRUPT"} end
+  end
+  return api,ctl
+ end
+ local ok,L=pcall(loop.new,C);fake.new=orig;assert.is_true(ok,tostring(L))
+ for _,x in ipairs(clients) do x.start=x.ctl.now+loop.GAP end
+ local H=L.us;install(H,profile)
+ if wand then H.ctl.ranged={1.2,52,82,0,0,1} end
+ local obs=require("Game.harness.observer");local oldNew=obs.new;local snapshot
+ obs.new=function(W,k)
+  if not snapshot then
+   local e=W.ents[1];assert.are.equal(initial,e.power)
+   snapshot=W.emit({kind="gain",src=e,pt=0,rage=0});assert.are.equal(initial,snapshot.power)
+  end
+  return oldNew(W,k)
+ end
+ local installed=false
+ local good,rr=pcall(loop.run,L,seed,{duration=45,on=function(w)
+  if installed then return end;installed=true
+  local press=w.W.press
+  w.W.press=function(e,key,p)
+   local pre=w.W.res(e,p.pt);local left=(e.castUntil or 0)-w.W.t;local settled=not e.hardSpell and not e.channel
+   local oldChannel=e.channel
+   local accepted,why=press(e,key,p)
+   if e==w.us and w.W.t>=loop.PULL then
+    if (p.cost or 0)>pre+1e-6 then v.short=v.short+1 end
+    if locked and w.W.t<lockEnd and shadow[key] then v.blocked=v.blocked+1 end
+    if accepted and key=="shoot" then v.shootPress=v.shootPress+1 end
+    if accepted and oldChannel and oldChannel.spell==5019 and oldChannel.ends>w.W.t+1e-9 and e.channel~=oldChannel then v.clips=v.clips+1 end
+    if not accepted then
+     v.raw=v.raw+1
+     print("SHADOW_WAND_REFUSAL",profile,seed,lane,key,why,w.W.t,string.format("%.17g",left),tostring(settled))
+    end
+   end
+   return accepted,why
+  end
+ end},{{H=H}})
+ obs.new=oldNew;assert.is_true(good,tostring(rr));assert.is_table(snapshot)
+ assert.are.equal(0,rr.errors);assert.are.equal(0,rr.raises)
+ local keys={};for k,ids in pairs(stock.IDS) do for _,id in ipairs(ids) do keys[id]=k end end
+ for _,ev in ipairs(rr.W.truth) do
+  if ev.kind=="cast" and ev.src==rr.us and ev.t>=loop.PULL then
+   local key=keys[ev.spell]
+   if offensive[key] then v.normal=v.normal+1;if ev.t>=lockEnd then v.after=v.after+1 end end
+   if key=="dark_sacrifice" or key=="shadow_word_death" then v.tap=v.tap+1 end
+  end
+ end
+ v.mana=rr.us.power;v.counts=rr.pressedBy
+ print("SHADOW_WAND_F3",profile,seed,lane,v.shot,v.shotLocked,v.shootPress,v.normal,v.after,v.raw,v.short,v.blocked,v.clips,v.tap,v.mana)
+ return v
+end
+describe("Shadow actual wand shots and post-lockout progression",function()
+ for _,seed in ipairs({94711,94721,94733}) do
+  for _,lane in ipairs({"locked","normal","low","no_wand"}) do
+   it(seed.." "..lane,function()
+    combat("shipped",seed,lane)
+    local b=combat("current",seed,lane);local c=combat("alternative",seed,lane)
+    assert.are.equal(0,c.short);assert.are.equal(0,c.blocked);assert.are.equal(0,c.tap)
+    assert.is_true(c.raw<=b.raw,"no added refused presses");assert.is_true(c.after>=3,"actual spell recovery")
+    if lane=="locked" then
+     assert.are.equal(0,b.shotLocked);assert.is_true(c.shotLocked>=3,"actual released one-shot completions")
+     assert.is_true(c.clips<=1,"at most one interrupted wand at school recovery")
+    else
+     assert.are.same(b.counts,c.counts,"unaffected accepted action parity")
+     assert.are.equal(b.shot,c.shot);assert.are.equal(b.mana,c.mana)
     end
    end)
   end
