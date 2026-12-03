@@ -7,7 +7,7 @@ local root=assert(os.getenv("APLFOREVER_ROOT"))
 local f=assert(io.open(root.."/roles/Priest/Current/APL_Priest_Shadow_v1.0_Draft.txt","rb"))
 local current=assert(f:read("*a"));f:close()
 local old="actions.final_fallback+=/shoot,if=action.shoot.known&mana.pct_lo<12&!action.shoot.channeling&!action.mind_flay.channeling"
-local new="actions.final_fallback+=/shoot,if=action.shoot.known&ranged.wand&(mana.pct_lo<12|locked_out_shadow)&!action.shoot.channeling&!action.mind_flay.channeling"
+local new="actions.final_fallback+=/shoot,if=action.shoot.known&ranged.wand&mana.pct_lo<12&!action.shoot.channeling&!action.mind_flay.channeling"
 local at=assert(current:find(old,1,true))
 assert.is_nil(current:find(old,at+#old,1,true))
 local alt=current:sub(1,at-1)..new..current:sub(at+#old)
@@ -90,14 +90,8 @@ describe("Shadow final wand fallback, source-backed plain lockout",function()
     local shipped=trial("shipped",clock,pct,wand,lock)
     local b=trial("current",clock,pct,wand,lock)
     local c=trial("alternative",clock,pct,wand,lock)
-    if pct==1 and wand and lock then
-     for i=1,3 do assert.are_not.equal("shoot",b[i]);assert.are.equal("shoot",c[i]) end
-     assert.are.equal(b.recovered,c.recovered)
-     assert.are_not.equal("shoot",c.recovered)
-    else
-     for i=1,3 do assert.are.equal(b[i],c[i],"unaffected first recommendation") end
-     if lock then assert.are.equal(b.recovered,c.recovered) end
-    end
+    for i=1,3 do assert.are.equal(b[i],c[i],"equipment-only change leaves valid equipment paths unchanged") end
+    if lock then assert.are.equal(b.recovered,c.recovered) end
    end)
   end
  end
@@ -108,9 +102,12 @@ describe("Shadow trained Shoot without a wand",function()
   for _,pct in ipairs({1,0.05}) do
    it("missing equipment "..clock.." "..pct,function()
     trial("shipped",clock,pct,false,true,true)
-    trial("current",clock,pct,false,true,true)
+    local b=trial("current",clock,pct,false,true,true)
     local c=trial("alternative",clock,pct,false,true,true)
-    for i=1,3 do assert.are_not.equal("shoot",c[i]) end
+    for i=1,3 do
+     assert.are_not.equal("shoot",c[i])
+     if pct==0.05 then assert.are.equal("shoot",b[i],"positive trained-but-unequipped defect") end
+    end
    end)
   end
  end
@@ -121,16 +118,18 @@ local smite=require("Forever.helpers.priest_world").Smite
 local shadow={shadow_word_pain=true,devouring_plague=true,mind_blast=true,mind_flay=true,shadow_word_death=true,vampiric_embrace=true}
 local offensive={shadow_word_pain=true,devouring_plague=true,mind_blast=true,mind_flay=true,shadow_word_death=true,smite=true}
 local function combat(profile,seed,lane)
- local wand=lane~="no_wand"
+ local unequipped=lane=="trained_no_wand"
+ local wand=lane~="no_wand" and not unequipped
  local locked=lane~="normal" and lane~="low_normal"
- local initial=stock.WORLD.max*((lane=="low" or lane=="low_normal") and 0.05 or 1)
+ local initial=stock.WORLD.max*((lane=="low" or lane=="low_normal" or unequipped) and 0.05 or 1)
  local lockEnd=loop.PULL+(lane=="short_lock" and 4 or 12)
- local v={shot=0,shotLocked=0,shootPress=0,normal=0,raw=0,ties=0,otherRefused=0,short=0,blocked=0,tap=0,clips=0,after=0}
+ local v={badWand=0,shot=0,shotLocked=0,shootPress=0,normal=0,raw=0,ties=0,otherRefused=0,short=0,blocked=0,tap=0,clips=0,after=0}
  local C=setmetatable({WORLD=setmetatable({power=initial,ranged=wand and smite.WORLD.ranged or nil,
  distance=20,mobHealth=1e9,script=function(W,e) stock.WORLD.script(W,e);W.moveTo(e,20) end},{__index=stock.WORLD}),
  OBSERVE=setmetatable({plainPower={[0]="ooc"},powerMax=true},{__index=stock.OBSERVE})},{__index=stock})
  C.character=function()
   local c=stock.character()
+  if unequipped then c.known[#c.known+1]=5019 end
   if wand then c.known[#c.known+1]=5019;c.items={[18]={249385,"Brilliant Wand","INVTYPE_RANGEDRIGHT",2,19}} end
   return c
  end
@@ -204,6 +203,9 @@ local function combat(profile,seed,lane)
    local oldChannel=e.channel
    local accepted,why=press(e,key,p)
    if e==w.us and w.W.t>=loop.PULL then
+    if not wand and key=="shoot" then
+     v.badWand=v.badWand+1;assert.is_false(accepted,"cannot shoot without a wand");assert.are.equal("requires:no wand",why)
+    end
     if (p.cost or 0)>pre+1e-6 then v.short=v.short+1 end
     if locked and w.W.t<lockEnd and shadow[key] then v.blocked=v.blocked+1 end
     if accepted and key=="shoot" then v.shootPress=v.shootPress+1 end
@@ -231,26 +233,28 @@ local function combat(profile,seed,lane)
   end
  end
  v.mana=rr.us.power;v.counts=rr.pressedBy
- print("SHADOW_WAND_F3",profile,seed,lane,v.shot,v.shotLocked,v.shootPress,v.normal,v.after,v.raw,v.short,v.blocked,v.clips,v.tap,v.mana,v.ties,v.otherRefused)
+ print("SHADOW_WAND_F3",profile,seed,lane,v.shot,v.shotLocked,v.shootPress,v.normal,v.after,v.raw,v.short,v.blocked,v.clips,v.tap,v.mana,v.ties,v.otherRefused,v.badWand)
  return v
 end
 describe("Shadow actual wand shots and post-lockout progression",function()
  for _,seed in ipairs({94711,94721,94733}) do
-  for _,lane in ipairs({"locked","normal","low","low_normal","short_lock","no_wand"}) do
+  for _,lane in ipairs({"locked","normal","low","low_normal","short_lock","no_wand","trained_no_wand"}) do
    it(seed.." "..lane,function()
     combat("shipped",seed,lane)
     local b=combat("current",seed,lane);local c=combat("alternative",seed,lane)
     assert.are.equal(0,c.short);assert.are.equal(0,c.blocked);assert.are.equal(0,c.tap)
+    assert.are.equal(0,c.badWand);assert.are.equal(0,c.otherRefused)
     assert.is_true(c.raw<=b.raw,"no added refused presses");assert.is_true(c.after>=3,"actual spell recovery")
-    assert.are.equal(0,c.otherRefused,"no non-clock refusal")
-    assert.are.equal(0,b.otherRefused,"independent baseline classification")
-    if lane=="locked" or lane=="short_lock" then
-     assert.are.equal(0,b.shotLocked);assert.is_true(c.shotLocked>=(lane=="short_lock" and 2 or 3),"actual released one-shot completions")
+    if lane=="trained_no_wand" then
+     assert.is_true(b.badWand>0,"positive independent equipment refusal")
+     assert.are.equal(0,c.shot);assert.are.equal(0,b.shot)
+     assert.is_true(c.normal>=3)
      assert.is_true(c.after>=b.after,"post-lockout offensive completion not reduced")
-     assert.is_true(c.clips<=1,"at most one interrupted wand at school recovery")
     else
+     assert.are.equal(0,b.otherRefused)
      assert.are.same(b.counts,c.counts,"unaffected accepted action parity")
      assert.are.equal(b.shot,c.shot);assert.are.equal(b.mana,c.mana)
+     assert.are.equal(b.raw,c.raw)
     end
    end)
   end
