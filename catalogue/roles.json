@@ -1270,7 +1270,9 @@
       "last_approved_apl": null,
       "shipped_default_apl": null,
       "latest_revision": "v1.3",
-      "limitations": [],
+      "limitations": [
+        "Protected Current v1.0 is BLOCKED at Hekili Forever v0.12.1: unsupported blessing_of_might, two compiler errors; exact SHA dcbfa7e6c9ba4d34d40c3d464652917c47b240c4743ace3f2ba89595f693a3aa. PR #190 run 47510475916; combat progression NOT RUN. Legacy native_test_apl v1.2 Candidate is not Current. Owner redesignation required."
+      ],
       "revisions": [
         {
           "revision": "v1.0",

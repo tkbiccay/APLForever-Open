@@ -6,8 +6,6 @@ on:
       - "docs/knowledge/engine/current-release.json"
       - "catalogue/roles.json"
       - "roles/*/Current/**"
-      - "roles/*/Archive/**"
-      - "roles/*/Candidates/**"
       - "scripts/build_native_manifest.py"
       - "scripts/validate_repository.py"
       - "tests/test_native_manifest.py"
@@ -22,6 +20,7 @@ on:
     branches: [main]
     paths:
       - "docs/knowledge/engine/current-release.json"
+      - "catalogue/roles.json"
       - "roles/*/Current/**"
   workflow_dispatch:
   schedule:
@@ -104,10 +103,18 @@ jobs:
             *) exit 1 ;;
           esac
           # These exact revision fixtures must be remapped if Current changes.
+          failed=()
           for spec in "${specs[@]}"; do
-            cp "$APLFOREVER_ROOT/experiments/native/$spec" "tests/Forever/$spec"
-            .lua/bin/busted --verbose "tests/Forever/$spec"
+            if ! cp "$APLFOREVER_ROOT/experiments/native/$spec" "tests/Forever/$spec"; then
+              failed+=("$spec (copy failed)")
+            elif ! .lua/bin/busted --verbose "tests/Forever/$spec"; then
+              failed+=("$spec (test failed)")
+            fi
           done
+          if ((${#failed[@]})); then
+            printf "Failed specs: %s\n" "${failed[@]}"
+            exit 1
+          fi
       - name: Report portfolio status and raw smoke counts
         if: always() && matrix.lane == 'portfolio'
         run: |
