@@ -1,5 +1,5 @@
 -- Shadow wand final-tail hypothesis, independently controlled client observation.
--- No stored candidate, no upstream modifications; complete in-memory alternative.
+-- Exact stored Draft candidate; no upstream modifications.
 local headless=require("Game.harness.headless")
 local fake=require("Game.State.helpers.fake_api")
 local stock=require("Forever.helpers.priest_world").Shadow
@@ -10,7 +10,10 @@ local old="actions.final_fallback+=/shoot,if=action.shoot.known&mana.pct_lo<12&!
 local new="actions.final_fallback+=/shoot,if=action.shoot.known&ranged.wand&mana.pct_lo<12&!action.shoot.channeling&!action.mind_flay.channeling"
 local at=assert(current:find(old,1,true))
 assert.is_nil(current:find(old,at+#old,1,true))
-local alt=current:sub(1,at-1)..new..current:sub(at+#old)
+local expected=current:sub(1,at-1)..new..current:sub(at+#old)
+local af=assert(io.open(root.."/roles/Priest/Candidates/APL_Priest_Shadow_v1.1_Draft.txt","rb"))
+local alt=assert(af:read("*a"));af:close()
+assert.are.equal(expected,alt,"stored complete candidate differs from one equipment guard")
 local function install(H,profile)
  assert.are.same({},H.loadErrors);assert.are.same({},H.Hekili.Class.loadErrors or {})
  if profile~="shipped" then
@@ -72,6 +75,7 @@ local function trial(profile,clock,pct,wand,lock,knownWithoutWand)
   print("SHADOW_WAND",profile,clock,pct,tostring(wand),tostring(lock),i,out[i],S.mana.pct_lo,tostring(S.locked_out_shadow),tostring(S.action.shoot.known))
   if not wand and (not knownWithoutWand or profile=="alternative") then assert.are_not.equal("shoot",out[i]) end
   if lock and pct==1 then assert.is_true(S.mana.pct_lo>=12,"isolate non-Mana block, not original gate") end
+  if pct==0 then assert.are.equal(0,S.mana.pct_lo,"actual zero-Mana observation") end
  end
  if lock then
   events[1]=nil
@@ -113,14 +117,32 @@ describe("Shadow trained Shoot without a wand",function()
  end
 end)
 
+-- Unlocked OOM is the primary new regression: no LossOfControl event.
+describe("Shadow unlocked zero-Mana equipment boundary",function()
+ for _,clock in ipairs({1000,7200}) do
+  for _,wand in ipairs({false,true}) do
+   it("unlocked OOM "..clock.." wand="..tostring(wand),function()
+    trial("shipped",clock,0,wand,false,not wand)
+    local b=trial("current",clock,0,wand,false,not wand)
+    local c=trial("alternative",clock,0,wand,false,not wand)
+    for i=1,3 do
+     assert.are.equal("shoot",b[i],"positive zero-Mana fallback control")
+     if wand then assert.are.equal(b[i],c[i],"equipped-wand parity")
+     else assert.are_not.equal("shoot",c[i],"cannot recommend a missing weapon") end
+    end
+   end)
+  end
+ end
+end)
+
 local loop=require("Game.harness.loop")
 local smite=require("Forever.helpers.priest_world").Smite
 local shadow={shadow_word_pain=true,devouring_plague=true,mind_blast=true,mind_flay=true,shadow_word_death=true,vampiric_embrace=true}
 local offensive={shadow_word_pain=true,devouring_plague=true,mind_blast=true,mind_flay=true,shadow_word_death=true,smite=true}
 local function combat(profile,seed,lane)
- local unequipped=lane=="trained_no_wand"
+ local unequipped=lane=="trained_no_wand" or lane=="trained_no_wand_normal"
  local wand=lane~="no_wand" and not unequipped
- local locked=lane~="normal" and lane~="low_normal"
+ local locked=lane~="normal" and lane~="low_normal" and lane~="trained_no_wand_normal"
  local initial=stock.WORLD.max*((lane=="low" or lane=="low_normal" or unequipped) and 0.05 or 1)
  local lockEnd=loop.PULL+(lane=="short_lock" and 4 or 12)
  local v={badWand=0,shot=0,shotLocked=0,shootPress=0,normal=0,raw=0,ties=0,otherRefused=0,short=0,blocked=0,tap=0,clips=0,after=0}
@@ -149,7 +171,7 @@ local function combat(profile,seed,lane)
    p.channel.effect=function(W,e,...)
     if e.kind=="player" then
      v.shot=v.shot+1
-     if W.t>=loop.PULL and W.t<lockEnd then v.shotLocked=v.shotLocked+1 end
+     if locked and W.t>=loop.PULL and W.t<lockEnd then v.shotLocked=v.shotLocked+1 end
     end
     return effect(W,e,...)
    end
@@ -238,14 +260,14 @@ local function combat(profile,seed,lane)
 end
 describe("Shadow actual wand shots and post-lockout progression",function()
  for _,seed in ipairs({94711,94721,94733}) do
-  for _,lane in ipairs({"locked","normal","low","low_normal","short_lock","no_wand","trained_no_wand"}) do
+  for _,lane in ipairs({"locked","normal","low","low_normal","short_lock","no_wand","trained_no_wand","trained_no_wand_normal"}) do
    it(seed.." "..lane,function()
     combat("shipped",seed,lane)
     local b=combat("current",seed,lane);local c=combat("alternative",seed,lane)
     assert.are.equal(0,c.short);assert.are.equal(0,c.blocked);assert.are.equal(0,c.tap)
     assert.are.equal(0,c.badWand);assert.are.equal(0,c.otherRefused)
     assert.is_true(c.raw<=b.raw,"no added refused presses");assert.is_true(c.after>=3,"actual spell recovery")
-    if lane=="trained_no_wand" then
+    if lane=="trained_no_wand" or lane=="trained_no_wand_normal" then
      assert.is_true(b.badWand>0,"positive independent equipment refusal")
      assert.are.equal(0,c.shot);assert.are.equal(0,b.shot)
      assert.is_true(c.normal>=3)

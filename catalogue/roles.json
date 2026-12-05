@@ -1420,8 +1420,10 @@
       "last_working_apl": null,
       "last_approved_apl": null,
       "shipped_default_apl": null,
-      "latest_revision": "v1.0",
-      "limitations": [],
+      "latest_revision": "v1.1",
+      "limitations": [
+        "Shoot requires actual ranged wand equipment; v1.1 unselected Draft, original v1.0 retained. Exact unlocked OOM/gear validation pending; live auto-repeat and low-level budget unverified."
+      ],
       "revisions": [
         {
           "revision": "v1.0",
@@ -1443,6 +1445,38 @@
           "settings": null,
           "caveat": "Custom source-only v1.0: omits health-costing Shadow Word: Death/Dark Sacrifice; Wand fallback and buffs need in-game validation. Not preferred or Approved.",
           "relocated_from": "roles/APL_Priest_Shadow_v1.0_Draft.txt"
+        },
+        {
+          "revision": "v1.1",
+          "apl_file": "roles/Priest/Candidates/APL_Priest_Shadow_v1.1_Draft.txt",
+          "status": "Draft",
+          "sha256": "c99bc877be45f6413f90da9c71c85a6af838450b35166f35db1e42113c759250",
+          "min_source_release": "v0.12.1",
+          "evidence": [
+            {
+              "kind": "source",
+              "reference": "Priest.lua L857–871; State.lua L5734–5773: known Shoot is distinct from equipped ranged.wand."
+            },
+            {
+              "kind": "native",
+              "reference": "Exact in-memory equipment-only experiment a4a4a9bc175fbc8001881bfe448951cc42aca0f6: https://github.com/tkbiccay/APLForever-Open/actions/runs/47176927939. 37/37 native (16 first-recommendation cases, 21 matched three-arm combat cases / 63 worlds); 2/2 CI. Trained Shoot/no wand at 5% Mana with lockout: 114 independently refused equipment-invalid requests to zero, 38 to 38 accepted subsequent normal spell completions, identical end Mana each seed. Raw115→1, remaining settled clock tie, no true shortage, blocked school cast or health-cost action. All 18 unaffected matched pairs exact action/shot/Mana/raw parity. Stored candidate equivalence and unlocked OOM gates pending."
+            }
+          ],
+          "test_results": [
+            {
+              "kind": "source_native_v0121_shadow_wand_equipment",
+              "source": "Hekili Forever v0.12.1 a4ca044512d7aacfdebca85cef617b1127115962",
+              "reference": "https://github.com/tkbiccay/APLForever-Open/actions/runs/47176927939",
+              "result": "37/37 native (16 first-recommendation cases, 21 matched three-arm combat cases / 63 worlds); 2/2 CI. Trained Shoot/no wand at 5% Mana with lockout: 114 independently refused equipment-invalid requests to zero, 38 to 38 accepted subsequent normal spell completions, identical end Mana each seed. Raw115→1, remaining settled clock tie, no true shortage, blocked school cast or health-cost action. All 18 unaffected matched pairs exact action/shot/Mana/raw parity."
+            }
+          ],
+          "rollback_reference": "roles/Priest/Current/APL_Priest_Shadow_v1.0_Draft.txt",
+          "game_build": null,
+          "addon_version": "v0.12.1",
+          "talents": "Released Shadow fixture",
+          "gear": "Released synthetic Shadow world plus source Brilliant Wand equipment/absence controls",
+          "settings": "No new required settings; original 12% Mana and channel guards unchanged.",
+          "caveat": "Unselected Draft, prior in-memory equipment-only PASS, exact stored Candidate and unlocked OOM tests pending. Broader lockout optimisation rejected. Actual client auto-repeat, lower-level resource budgets, live gameplay and DPS unverified."
         }
       ],
       "apl_name": "Priest_Shadow",

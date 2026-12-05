@@ -1,4 +1,4 @@
-name: "Shadow wand final fallback — lockout observation"
+name: "Shadow wand final fallback — equipment safety"
 on:
   pull_request:
     paths:
@@ -6,6 +6,7 @@ on:
       - "experiments/native/aplforever_shadow_wand_lockout_v0121_spec.lua"
       - "docs/Tests_Shadow_Wand_Lockout_v0121.md"
       - "roles/Priest/Current/APL_Priest_Shadow_v1.0_Draft.txt"
+      - "roles/Priest/Candidates/APL_Priest_Shadow_v1.1_Draft.txt"
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,6 +30,7 @@ jobs:
           test "$(git -C upstream/hekili rev-parse HEAD)" = "a4ca044512d7aacfdebca85cef617b1127115962"
           python project/scripts/validate_repository.py
           echo "66ee308453ae07c1e2c77b5f82e414e61abbd5f2099d21a252448174be7eec79  project/roles/Priest/Current/APL_Priest_Shadow_v1.0_Draft.txt" | sha256sum -c -
+          echo "c99bc877be45f6413f90da9c71c85a6af838450b35166f35db1e42113c759250  project/roles/Priest/Candidates/APL_Priest_Shadow_v1.1_Draft.txt" | sha256sum -c -
       - name: Bootstrap released source
         working-directory: upstream/hekili
         run: make bootstrap
