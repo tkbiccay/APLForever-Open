@@ -124,11 +124,11 @@ class NativeManifestTests(unittest.TestCase):
         self.assertEqual(hunter["last_working_apl"], hunter["protected_rollback_apl"])
         self.assertIsNone(hunter["last_approved_apl"])
         candidate = copy.deepcopy(hunter["revisions"][-1])
-        candidate["revision"] = "v1.5"
-        candidate["apl_file"] = "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.5_Draft.txt"
+        candidate["revision"] = "v1.7"
+        candidate["apl_file"] = "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.7_Draft.txt"
         candidate["status"] = "Draft"
         hunter["revisions"].append(candidate)
-        hunter["latest_revision"] = "v1.5"
+        hunter["latest_revision"] = "v1.7"
         for version in ("v0.11.0", "v0.12.1"):
             chosen = manifest.select_revision(hunter, version)
             self.assertEqual("v1.4", chosen["revision"])

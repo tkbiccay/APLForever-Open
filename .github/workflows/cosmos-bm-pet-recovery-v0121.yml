@@ -6,7 +6,7 @@ on:
       - "experiments/native/aplforever_cosmos_bm_pet_recovery_v0121_spec.lua"
       - "docs/Tests_Cosmos_BM_Pet_Recovery_v0121.md"
       - "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt"
-      - "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.5_Draft.txt"
+      - "roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.5_Draft.txt"
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,7 +30,7 @@ jobs:
           test "$(git -C upstream/hekili rev-parse HEAD)" = "a4ca044512d7aacfdebca85cef617b1127115962"
           python project/scripts/validate_repository.py
           echo "718182dca05bbb926652a8b824127a212651bcbdf930d820c5afd726b613aae5  project/roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt" | sha256sum -c -
-          echo "159677553ab25e86c2aaab0e8ae75bb88c32254cc44ff472d741e6771e0118b6  project/roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.5_Draft.txt" | sha256sum -c -
+          echo "159677553ab25e86c2aaab0e8ae75bb88c32254cc44ff472d741e6771e0118b6  project/roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.5_Draft.txt" | sha256sum -c -
       - name: Bootstrap
         working-directory: upstream/hekili
         run: make bootstrap

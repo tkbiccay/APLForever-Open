@@ -8,7 +8,7 @@ local function read(path)
  local f=assert(io.open(root.."/"..path,"rb"));local s=assert(f:read("*a"));f:close();return s
 end
 local sp={id="Hunter_BeastMastery",name="BM",stock=hunter.BeastMasteryTurret,hawkKnown=true,
- apl={current=read("roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt"),candidate=read("roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.5_Draft.txt"),v16=read("roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.6_Draft.txt")}}
+ apl={current=read("roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt"),candidate=read("roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.5_Draft.txt"),v16=read("roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.6_Draft.txt")}}
 local expected,n=sp.apl.current:gsub("actions%+=/call_action_list,name=melee,if=target%.within5","actions+=/call_action_list,name=melee,if=target.within5&(!target.outside5|!action.wing_clip.known|action.wing_clip.in_range)")
 assert.are.equal(1,n);assert.are.equal(expected,sp.apl.v16,"exact full stored change")
 local function trial(sp,profile,seed,yd,pct,missing)
