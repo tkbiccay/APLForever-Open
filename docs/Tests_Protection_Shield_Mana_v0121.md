@@ -12,3 +12,36 @@ Exact head `008409bbfd8286a66432ccb20f5a32574c44b0eb`; [native 47530928258](http
 ## Root-cause hypothesis and discriminating correction (pre-run)
 
 The released rank2 + shield + Shieldsworn engine has a real landed Holy Strike Mana gain handler (Paladin.lua L617–642). The deliberately missing-return world with those same observed talents and gear omits the gain in truth, unlike the original #132 rank-zero build. This is an intentionally inconsistent world, not a valid production comparator. Initial strict zero-refusal assertion incorrectly treated this arm as an ordinary product validation and aborted all 12 cases. Likely cause of repeated cost refusals is resource expectation mismatch; verify matched-return arm, not assume. Preserve exact failed run and all fault-arm raw/refusal/short counts. Separate fault-injection interpretation explicitly; assert missing-return Current reproduces actual shortages, then require zero raw/short for ALL THREE mechanically matched profiles, plus progression/positive return, after all six worlds have emitted results. No threshold, profile, mechanic or production APL changes. Retain charge/outcome/major gates and log truth Mana/cost/observed band on shortages. Not a waiver: missing-return control remains a failed/inconsistent build diagnostic, excluded from product pass. The matched comparison was NOT RUN for Current/Candidate before this correction. If matched-return arms still fail, isolate observation rather than weaken strict gates. No more broad retries without discriminating evidence.
+
+## Corrected executed outcome — PASS, retain existing v1.1 (5 December 2026)
+
+Exact head `c3d860d8d0804ee997ec7f5a761356237a800691`; [native run 47533382587](https://github.com/tkbiccay/APLForever-Open/actions/runs/47533382587), job145715348873, historical 13/13 and new 12/12, all72 result rows; [validator 47533382589](https://github.com/tkbiccay/APLForever-Open/actions/runs/47533382589) PASS. Original failed head retained in commit history. Missing-return diagnostic raw=true-short shipped165/current301/candidate140; all three matched-return arms zero raw/true-short in all36 worlds. Actual observed lower/upper Mana band example missing-return shipped t44.6 Judgement: truth50.2, cost91, band109.99; refused. Source gain expectation versus missing truth supported by restoration; no upstream defect or live gain claim.
+
+| Matched return profile (12 worlds each) | Accepted postpull | Holy Shield | Non-shield accepted | Holy Strike casts | Holy Shock casts | Consecration casts | Block return count / actual Mana | Landed Strike return count / actual Mana | Final Mana sum |
+|---|---:|---:|---:|---:|---:|---:|---|---|---:|
+| Shipped | 404 | 38 | 366 | 115 | 52 | 46 | 57 / 13680 | 95 / 22800 | 1808.1 |
+| Current v1.0 | 335 | 0 | 335 | 127 | 56 | 39 | 0 / 0 | 104 / 24960 | 1930.9 |
+| Candidate v1.1 | 423 | 66 | 357 | 126 | 55 | 41 | 92 / 22080 | 106 / 25440 | 2177.9 |
+
+Candidate accepted more total actions in12/12 matched pairs vs Current; total includes routine Shield and is not damage/threat/survival. Non-Shield accepted357 vs335 vs366. End Mana better7/12 versus Current, worse5/12 (mixed, aggregate descriptive). Candidate66 applications,171 spends,31 early depletions,32 expiries; three applications not removed at horizon, not forced removal. Actual truth-up/Belief-down sampled counts383 candidate,236 shipped,0 current; no opposite mismatch; phase diagnostic only. No new claim of accurate live aura state. Source-derived actual returns improved the original resource trade-off in this synthetic build; v1.0 still protected, v1.1 still sole unselected Draft.
+
+| Seed | Attackers | Initial Mana fraction | Current / Candidate / Shipped accepted | Current / Candidate / Shipped final Mana |
+|---|---:|---:|---|---|
+| 30417 | 1 | 1 | 35 / 40 / 41 | 130.5 / 153.8 / 234 |
+| 30417 | 1 | .25 | 26 / 30 / 27 | 65.2 / 2.3 / 152.4 |
+| 30417 | 3 | 1 | 29 / 44 / 42 | 375 / 99 / 69 |
+| 30417 | 3 | .25 | 22 / 28 / 24 | 7.8 / 126.3 / 4.7 |
+| 30437 | 1 | 1 | 35 / 38 / 41 | 130.5 / 307.1 / 320.5 |
+| 30437 | 1 | .25 | 22 / 26 / 29 | 3.4 / 17.7 / 27.8 |
+| 30437 | 3 | 1 | 32 / 43 / 43 | 70 / 184 / 149 |
+| 30437 | 3 | .25 | 21 / 33 / 19 | 325.6 / 160.6 / 494.5 |
+| 30461 | 1 | 1 | 34 / 40 / 39 | 179 / 452.2 / 44.8 |
+| 30461 | 1 | .25 | 26 / 29 / 28 | 136.8 / 445.5 / 135.9 |
+| 30461 | 3 | 1 | 32 / 43 / 42 | 405 / 184 / 69 |
+| 30461 | 3 | .25 | 21 / 29 / 29 | 102.1 / 45.4 / 106.5 |
+
+Correction to comparison: total accepted candidate versus shipped is higher in7/12, equal in2/12, lower in3/12 (use per-seed table; do not infer consistent shipped win). No preferred selection.
+
+## Bounded baseline-block sensitivity (pre-run)
+
+The initial matched model still biases block returns toward Holy Shield. Released entities.lua L35 defaults block=0, scenarios.lua L138–152 does not pass a player avoid table, behaviours.lua L444–452 uses victim avoid.block plus the stock taking hook, paladin_world.lua L369–373 adds0.3 only when Holy Shield is present. Thus Current's zero block and zero block Mana are a known synthetic default, NOT evidence that actual shield-equipped tanks without Holy Shield cannot block. Equipment metadata enables the engine's shield condition, not baseline world avoidance. The pinned WoWSims character.go L187–190 permits blocking with a shield. No calibrated player block chance available. One deliberately synthetic 0.05 baseline-block perturbation (not a claim of live exact 5%, not a fitted threshold), identical for all arms, plus stock aura increment. 3 independent seeds40111/40123/40127 × one/three attackers × full/quarter Mana × 3 matched return profiles =36 additional worlds. Keep original 72 worlds, all original matched/fault-control gates. Four holdout cases each require actual Current unshielded gain across seeds, strict raw/short zero in all arms, postpull progression, classify every block as shielded or unshielded, retain all trade-offs. Report non-shield accepted actions and Holy Strike rather than only total action count. If advantage does not persist, retain on mixed evidence; even positive results cannot establish tank advantage or justify automatic promotion. No new APL or thresholds. Stop this model sensitivity after holdout; next meaningful evidence is live/comparative play or a separately demonstrated castability defect. No tests yet executed for holdout.

@@ -10,13 +10,14 @@ local function read(p)
 end
 local current=read("roles/Paladin/Current/APL_Paladin_Protection_Tank_v1.0_Draft.txt")
 local candidate=read("roles/Paladin/Candidates/APL_Paladin_Protection_v1.1_Draft.txt")
-local function trial(profile,seed,attackers,pct,returns)
+local function trial(profile,seed,attackers,pct,returns,baseBlock)
+ baseBlock=baseBlock or 0
  local initial=stock.WORLD.max*pct
  local v={blocks=0,spends=0,depleted=0,expired=0,applied=0,raw=0,post=0,follow=0,
   samples=0,truthUp=0,beliefUp=0,falseUp=0,falseDown=0,hitSamples=0}
  local auraId
  local depletionAt={}
- v.blockGains=0;v.strikeGains=0;v.blockMana=0;v.strikeMana=0;v.landedStrikes=0;v.avoidedStrikes=0;v.lastBlock=-math.huge;v.short=0;v.trace={};v.minMana=math.huge
+ v.blockGains=0;v.strikeGains=0;v.blockMana=0;v.strikeMana=0;v.landedStrikes=0;v.avoidedStrikes=0;v.lastBlock=-math.huge;v.unshieldedBlocks=0;v.unshieldedGains=0;v.short=0;v.trace={};v.minMana=math.huge
  local function restore(W,e,kind)
   local before=e.power
   local amount=0.04*e.powerMax
@@ -30,6 +31,10 @@ local function trial(profile,seed,attackers,pct,returns)
   mobHealth=1e9,power=initial,targetLevel=60,
   script=function(W,e)
    stock.WORLD.script(W,e)
+   -- Explicit sensitivity input, not a calibrated character block chance.
+   -- All profiles receive identical base avoidance; stock Holy Shield still adds 0.30.
+   assert.are.equal(0,e.avoid.block,"unexpected released base block")
+   e.avoid.block=baseBlock
    local previous=assert(e.took)
    e.took=function(world,src,act,...)
     local a=e.auras[auraId]
@@ -41,8 +46,10 @@ local function trial(profile,seed,attackers,pct,returns)
     v.hitSamples=v.hitSamples+1
     if act=="BLOCK" then
      v.blocks=v.blocks+1
+     if before==0 then v.unshieldedBlocks=v.unshieldedBlocks+1 end
      if returns and world.t-v.lastBlock>=3 then
       restore(world,e,"block");v.lastBlock=world.t
+      if before==0 then v.unshieldedGains=v.unshieldedGains+1 end
      end
     end
     if before>0 and act=="BLOCK" then
@@ -195,6 +202,9 @@ local function trial(profile,seed,attackers,pct,returns)
  -- The intentionally missing-return arm is an inconsistent-truth fault injection,
  -- not a faithful build or a passing APL validation.
  if profile=="current" then assert.are.equal(0,v.shield,"Defensives OFF gate") end
+ assert.are.equal(v.blocks,v.spends+v.unshieldedBlocks,"all actual blocks attributed to shield or no shield")
+ assert.is_true(v.unshieldedGains<=v.unshieldedBlocks)
+ print("PAL_BASE_BLOCK",profile,seed,attackers,pct,baseBlock,tostring(returns),v.unshieldedBlocks,v.unshieldedGains,v.blockGains,v.shield,v.follow,v.actual.holy_strike or 0,v.actual.holy_shock or 0,v.actual.consecration or 0,v.endMana,v.raw,v.short)
  return v
 end
 describe("#28 rank-two Shield Specialization Mana sensitivity",function()
@@ -221,6 +231,34 @@ describe("#28 rank-two Shield Specialization Mana sensitivity",function()
      assert.is_true(n.blockGains+n.strikeGains>0,"no actual source-triggered return; case blocked")
     end)
    end
+  end
+ end
+end)
+
+-- One bounded nonzero base-block sensitivity, not a fitted threshold or real gear estimate.
+-- Use independent seeds to avoid repeatedly selecting the same favourable outcomes.
+describe("#28 nonzero base-block holdout (synthetic 5 percent)",function()
+ for _,attackers in ipairs({1,3}) do
+  for _,pct in ipairs({1,0.25}) do
+   it("base-block 0.05 attackers "..attackers.." mana "..pct,function()
+    local observed=0
+    for _,seed in ipairs({40111,40123,40127}) do
+     local results={}
+     for _,profile in ipairs({"shipped","current","candidate"}) do
+      results[profile]=trial(profile,seed,attackers,pct,true,0.05)
+     end
+     for _,profile in ipairs({"shipped","current","candidate"}) do
+      local v=results[profile]
+      assert.are.equal(0,v.raw,profile.." holdout raw refusal")
+      assert.are.equal(0,v.short,profile.." holdout true Mana short")
+      assert.is_true(v.follow>=4,profile.." holdout progression")
+     end
+     local c,n,b=results.current,results.candidate,results.shipped
+     observed=observed+c.unshieldedGains
+     print("PAL_BASE_MATCH",seed,attackers,pct,c.follow,n.follow,b.follow,c.follow-c.shield,n.follow-n.shield,b.follow-b.shield,c.endMana,n.endMana,b.endMana,c.blockGains,n.blockGains,b.blockGains,c.unshieldedGains,n.unshieldedGains,b.unshieldedGains,c.actual.holy_strike or 0,n.actual.holy_strike or 0,b.actual.holy_strike or 0)
+    end
+    assert.is_true(observed>0,"no Current unshielded return across independent seeds; sensitivity blocked")
+   end)
   end
  end
 end)
