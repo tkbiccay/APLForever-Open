@@ -6,7 +6,7 @@ on:
       - "experiments/native/aplforever_survival_v13_range_spec.lua"
       - "docs/Tests_Hunter_Survival_v1.3.md"
       - "roles/Hunter/Current/APL_Hunter_Survival_DPS_v1.0_Draft.txt"
-      - "roles/Hunter/Candidates/APL_Hunter_Survival_v1.2_Draft.txt"
+      - "roles/Hunter/Archive/APL_Hunter_Survival_v1.2_Draft.txt"
       - "roles/Hunter/Candidates/APL_Hunter_Survival_v1.3_Draft.txt"
   workflow_dispatch:
 permissions:
@@ -31,7 +31,7 @@ jobs:
           test "$(git -C upstream/hekili rev-parse HEAD)" = "a4ca044512d7aacfdebca85cef617b1127115962"
           python project/scripts/validate_repository.py
           echo "e58fe21c311c90d49c7cac8424f369ff08199d5c6cb35adbab2a03374ae7b12c  project/roles/Hunter/Current/APL_Hunter_Survival_DPS_v1.0_Draft.txt" | sha256sum -c -
-          echo "d8225bf9201d09a20430b4923a4b5b7f6f2b68d9d24f1eabbba58faa45b02213  project/roles/Hunter/Candidates/APL_Hunter_Survival_v1.2_Draft.txt" | sha256sum -c -
+          echo "d8225bf9201d09a20430b4923a4b5b7f6f2b68d9d24f1eabbba58faa45b02213  project/roles/Hunter/Archive/APL_Hunter_Survival_v1.2_Draft.txt" | sha256sum -c -
           echo "95eaf06e943045d8f6e2f2eefd63331618214c0a7fbeff57e45a500690dec255  project/roles/Hunter/Candidates/APL_Hunter_Survival_v1.3_Draft.txt" | sha256sum -c -
       - name: Bootstrap
         working-directory: upstream/hekili
