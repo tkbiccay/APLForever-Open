@@ -45,3 +45,34 @@ Correction to comparison: total accepted candidate versus shipped is higher in7/
 ## Bounded baseline-block sensitivity (pre-run)
 
 The initial matched model still biases block returns toward Holy Shield. Released entities.lua L35 defaults block=0, scenarios.lua L138–152 does not pass a player avoid table, behaviours.lua L444–452 uses victim avoid.block plus the stock taking hook, paladin_world.lua L369–373 adds0.3 only when Holy Shield is present. Thus Current's zero block and zero block Mana are a known synthetic default, NOT evidence that actual shield-equipped tanks without Holy Shield cannot block. Equipment metadata enables the engine's shield condition, not baseline world avoidance. The pinned WoWSims character.go L187–190 permits blocking with a shield. No calibrated player block chance available. One deliberately synthetic 0.05 baseline-block perturbation (not a claim of live exact 5%, not a fitted threshold), identical for all arms, plus stock aura increment. 3 independent seeds40111/40123/40127 × one/three attackers × full/quarter Mana × 3 matched return profiles =36 additional worlds. Keep original 72 worlds, all original matched/fault-control gates. Four holdout cases each require actual Current unshielded gain across seeds, strict raw/short zero in all arms, postpull progression, classify every block as shielded or unshielded, retain all trade-offs. Report non-shield accepted actions and Holy Strike rather than only total action count. If advantage does not persist, retain on mixed evidence; even positive results cannot establish tank advantage or justify automatic promotion. No new APL or thresholds. Stop this model sensitivity after holdout; next meaningful evidence is live/comparative play or a separately demonstrated castability defect. No tests yet executed for holdout.
+
+## Independent baseline-block holdout — PASS, scope bounded (5 December 2026)
+
+Exact executed head `b405b5a807fdcd948edce62b81cf0964825ed46b`; [native run 47548119797](https://github.com/tkbiccay/APLForever-Open/actions/runs/47548119797), job145761325649, historical13/13, resource suite16/16, all108 planned worlds (72 original +36 independent holdout); [validator 47548119826](https://github.com/tkbiccay/APLForever-Open/actions/runs/47548119826) PASS. 72 mechanically matched worlds had zero raw/true-short; separate 36 missing-return fault worlds deliberately retain raw/short findings, not product passes. Stock default base block0 and synthetic0.05 holdout are sensitivity inputs, not calibrated live character data. All four holdout lanes exercised actual unshielded Current gains across independent seeds; no forced block, fixed proc, or user toggle override.
+
+| Holdout profile (12 worlds each) | Accepted postpull | Holy Shield | Non-Shield accepted | Holy Strike | Holy Shock | Consecration | Unshielded blocks / gains | All block gains | Final Mana sum |
+|---|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| Shipped | 443 | 53 | 390 | 117 | 58 | 49 | 18 / 15 | 91 | 1313.2 |
+| Current v1.0 | 341 | 0 | 341 | 123 | 53 | 44 | 42 / 35 | 35 | 3520.6 |
+| Candidate v1.1 | 434 | 70 | 364 | 125 | 64 | 42 | 11 / 7 | 115 | 1945.2 |
+
+| Seed | Attackers | Initial Mana fraction | Current / Candidate / Shipped accepted | Current / Candidate / Shipped non-Shield accepted | Current / Candidate / Shipped final Mana |
+|---|---:|---:|---|---|---|
+|40111|1|1|35 / 40 / 41|35 / 34 / 37|110.5 / 212.2 / 70|
+|40123|1|1|35 / 42 / 41|35 / 35 / 36|130.5 / 29 / 154|
+|40127|1|1|34 / 44 / 40|34 / 37 / 35|8.2 / 99 / 5.6|
+|40111|1|.25|23 / 29 / 30|23 / 23 / 27|112.6 / 89.8 / 109.8|
+|40123|1|.25|26 / 30 / 29|26 / 25 / 26|185.9 / 65 / 11.5|
+|40127|1|.25|28 / 31 / 31|28 / 26 / 28|446.8 / 308.5 / 183.4|
+|40111|3|1|34 / 43 / 44|34 / 36 / 38|114 / 184 / 204|
+|40123|3|1|30 / 44 / 44|30 / 37 / 38|1970 / 339 / 44|
+|40127|3|1|31 / 44 / 43|31 / 37 / 37|185 / 99 / 69|
+|40111|3|.25|21 / 29 / 35|21 / 24 / 31|56.3 / 123 / 332.3|
+|40123|3|.25|23 / 31 / 33|23 / 26 / 28|67.9 / 352.1 / 64.8|
+|40127|3|.25|21 / 27 / 32|21 / 24 / 29|132.9 / 44.6 / 64.8|
+
+v1.1 total accepted higher12/12 versus v1.0 (routine Shield counted), non-Shield higher7/12, equal2/12, lower3/12; final Mana better5/12, worse7/12. Versus shipped total higher4/12, equal2/12, lower6/12. Combined mechanically matched comparisons: v1.1 total857, Holy Shield136, non-Shield721; v1.0 676/0/676; shipped847/91/756. These are counts, not calibrated damage/mitigation/TPS. Non-Shield includes non-offensive actions. Actual block gain is not guaranteed live observation. Synthetic group/aggro is not evidence of real threat; one/three incoming attackers is not a verified client active_enemies count. v1.0 no routine Shield with Defensives OFF is historical intentional comparator, not a verdict on its ON performance. Rank0/1, full level 1–60, Defensives ON, Require Toggle, actual live damage/block/health, gear, enemy swing cadence and Shieldsworn mitigation remain untested here.
+
+**Decision:** retain exact protected v1.0 and sole unselected v1.1 Draft. The former systematic end-Mana deficit depends on build/resource modelling, not proof of an inherently flawed Holy Shield priority. Holdout does not establish a consistent shipped advantage or justify v1.2, guard tuning or promotion. Stop repeating this model; next discrimination is safe live solo/elite/group tank checks with actual rank/gear, Defensives OFF/ON and native Require Toggle recorded, actual block/Mana observation if available, three accepted post-Shield actions and final low-Mana fallback, fair shipped and v1.0 comparison. No unsafe intentional death, no target dummy, no real-time resource claim where client hides data. If an observed refusal or repeated starvation occurs, capture /hek snap with exact import SHA, source/game build and setup; restore last actual working import if different from development rollback. No new APL, upstream edits or formal approval.
+
+Cross-role applicability in [CROSS_APL_TRANSFER](knowledge/lessons/CROSS_APL_TRANSFER.md): exact Shield Specialization/Shield-equipped Shieldsworn mechanism specific to eligible Paladin builds, general resource-model consistency lesson applicable to other spending roles only after separate mechanics/observation proof. Do not transfer blanket block Mana or change other tank priority.
