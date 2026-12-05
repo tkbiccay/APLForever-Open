@@ -8,7 +8,7 @@ local function read(path)
  local f=assert(io.open(root.."/"..path,"rb"));local s=assert(f:read("*a"));f:close();return s
 end
 local current=read("roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt")
-local candidate=read("roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.5_Draft.txt")
+local candidate=read("roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.5_Draft.txt")
 local old="actions+=/arcane_shot,if=target.outside8&action.arcane_shot.in_range"
 local extra="&(!action.summon_hawk.known|boss|mana.lo>=action.arcane_shot.cost+action.summon_hawk.cost)"
 local expected,n=current:gsub("actions%+=/arcane_shot,if=target%.outside8&action%.arcane_shot%.in_range",old..extra)

@@ -6,7 +6,7 @@ local function read(path)
  local f=assert(io.open(root.."/"..path,"rb"));local s=assert(f:read("*a"));f:close();return s
 end
 local current=read("roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt")
-local candidate=read("roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.5_Draft.txt")
+local candidate=read("roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.5_Draft.txt")
 local offence={summon_hawk=true,arcane_shot=true,serpent_sting=true,aimed_shot=true,multi_shot=true}
 local function trial(profile,seed,lane)
  local initial=stock.WORLD.max*lane.pct
