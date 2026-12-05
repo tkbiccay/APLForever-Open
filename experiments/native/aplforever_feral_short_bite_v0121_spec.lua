@@ -12,6 +12,9 @@ local apl={current=read("roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorkin
 local n
 apl.execute,n=apl.current:gsub("actions%.finish=rip", "actions.finish=ferocious_bite,if=action.ferocious_bite.known&talent.predatory_discipline.enabled&active_enemies=1&combo_points.current>=5&fight_remains<8&energy.lo>=action.ferocious_bite.cost\nactions.finish+=/rip")
 assert.are.equal(1,n,"exact one insertion before Rip")
+local m
+apl.dump,m=apl.current:gsub("actions%.finish=rip", "actions.finish=ferocious_bite,if=action.ferocious_bite.known&talent.predatory_discipline.enabled&active_enemies=1&combo_points.current>=2&fight_remains<=1&energy.lo>=action.ferocious_bite.cost\nactions.finish+=/rip")
+assert.are.equal(1,m,"independent shipped floor dump, not combined with five-point branch")
 local function trial(profile,seed,case)
   local seconds,targeted,initial,minor=95,case.targeted,case.energy,false
   local obs={}
@@ -49,7 +52,7 @@ local function trial(profile,seed,case)
     maxCP=0,minEnergy=100,firstRip=-1,first4=-1,actualTargeted=0,postRip=0}
   assert.is_true(H.Hekili.State.talent.predatory_discipline.enabled,"source talent control")
   local capTicks,capRipSafe,capWindow,landedBite,avoidedBite,afterBite=0,0,0,0,0,0
-  t.trace={};t.live=0;t.short=0;t.unknown=0;t.minTTD=3600;t.maxEnemies=0;t.shortBite=0;t.shortRip=0;t.shortCap=0;t.trueShort=0;t.cpEnd=0
+  t.trace={};t.live=0;t.short=0;t.unknown=0;t.minTTD=3600;t.maxEnemies=0;t.shortBite=0;t.shortRip=0;t.shortCap=0;t.trueShort=0;t.cpEnd=0;t.floorWindow=0;t.floorEligible=0;t.floorBite=0;t.floorLanded=0;t.floorAvoided=0;t.floorEvents={};t.floorFirst=nil
   local installed=false
   local rr=loop.run(L,seed,{duration=seconds,arm=case.arm,on=function(w,_,time)
     if time>=loop.PULL and not w.us.stopped then
@@ -59,6 +62,11 @@ local function trial(profile,seed,case)
       if est>=3590 then t.unknown=t.unknown+1 else
         t.live=t.live+1;t.minTTD=math.min(t.minTTD,est)
         if est<8 then t.short=t.short+1;if w.W.res(w.us,4)==5 then t.shortCap=t.shortCap+1 end end
+        if est<=1 then
+          t.floorWindow=t.floorWindow+1
+          if not t.floorFirst then t.floorFirst=time end
+          if w.W.res(w.us,4)>=2 and w.us.power>=35 then t.floorEligible=t.floorEligible+1 end
+        end
       end
     end
     if time>=loop.PULL and w.W.res(w.us,4)==5 then
@@ -133,7 +141,17 @@ local function trial(profile,seed,case)
           local landed=after==0 and cp>0
           local avoided=after==cp and cp>0 and e.lastHit and e.lastHit.act~="WOUND"
           if landed then landedBite=landedBite+1 elseif avoided then avoidedBite=avoidedBite+1 else t.invalid=t.invalid+1 end
-          if profile~="shipped" and cp~=5 then t.invalid=t.invalid+1 end
+          if profile~="shipped" then
+            if profile=="dump" then
+              if cp<2 then t.invalid=t.invalid+1 end
+              if cp<5 and estimate>1 then t.invalid=t.invalid+1 end
+            elseif cp~=5 then t.invalid=t.invalid+1 end
+          end
+          if estimate<=1 then
+            t.floorBite=t.floorBite+1
+            if landed then t.floorLanded=t.floorLanded+1 elseif avoided then t.floorAvoided=t.floorAvoided+1 end
+            t.floorEvents[#t.floorEvents+1]={time=w.W.t,cp=cp,energy=energy,paid=p.cost,landed=landed,avoided=avoided}
+          end
           print("FERAL_BITE_TRUTH",profile,seed,targeted,initial,minor,w.W.t,cp,energy,p.cost,e.power,expiry and expiry-w.W.t or 0,after,tostring(landed),tostring(avoided))
         end
       end
@@ -170,6 +188,10 @@ local function trial(profile,seed,case)
   assert.is_true(up>=0 and up<=seconds+1e-6)
   t.endEnergy=rr.us.power;t.cpEnd=rr.W.res(rr.us,4);t.kill=rr.W.killAt or -1;t.idle=rr.idle
   print("FERAL_TTD_RESULT",profile,case.name,seed,t.live,t.short,t.unknown,t.minTTD,t.maxEnemies,t.shortCap,t.shortBite,t.shortRip,t.landedBite,t.avoidedBite,t.ripApplied,t.ripAvoid,t.offense,t.cpWaste,t.raw,t.activeRefused,t.terminalRefused,t.trueShort,t.cpEnd,t.endEnergy,t.kill,t.idle)
+  print("FERAL_DUMP_RESULT",profile,case.name,seed,t.floorWindow,t.floorEligible,t.floorBite,t.floorLanded,t.floorAvoided,t.floorFirst or -1,t.kill,t.cpEnd,t.endEnergy,t.offense,t.raw,t.trueShort)
+  for _,ev in ipairs(t.floorEvents) do
+    print("FERAL_DUMP_ACTUAL",profile,case.name,seed,ev.time,ev.cp,ev.energy,ev.paid,tostring(ev.landed),tostring(ev.avoided),t.kill>=0 and t.kill-ev.time or -1)
+  end
   return t
 end
 describe("#192 Feral short-target Bite PD-only",function()
@@ -186,7 +208,8 @@ describe("#192 Feral short-target Bite PD-only",function()
         local shipped=trial("shipped",seed,case)
         local old=trial("current",seed,case)
         local new=trial("execute",seed,case)
-        for _,v in ipairs({old,new}) do
+        local dump=trial("dump",seed,case)
+        for _,v in ipairs({old,new,dump}) do
           assert.are.equal(0,v.raw,"raw refusals incl terminal; diagnose rather than waive")
           assert.are.equal(0,v.invalid)
           assert.are.equal(0,v.trueShort)
@@ -202,7 +225,12 @@ describe("#192 Feral short-target Bite PD-only",function()
           assert.are.same(old.trace,new.trace,"inert control trace changed")
           assert.are.equal(old.cpEnd,new.cpEnd)
           assert.are.equal(old.endEnergy,new.endEnergy)
+          assert.are.equal(0,dump.short,"floor dump inert control not exercised")
+          assert.are.same(old.trace,dump.trace,"floor dump inert trace changed")
+          assert.are.equal(old.cpEnd,dump.cpEnd)
+          assert.are.equal(old.endEnergy,dump.endEnergy)
         end
+        print("FERAL_DUMP_MATCH",case.name,seed,old.floorLanded,dump.floorLanded,old.ripApplied,dump.ripApplied,old.offense,dump.offense,old.cpEnd,dump.cpEnd,old.endEnergy,dump.endEnergy,old.idle,dump.idle,old.kill,dump.kill)
         print("FERAL_TTD_MATCH",case.name,seed,old.shortCap,new.shortCap,old.shortBite,new.shortBite,old.landedBite,new.landedBite,old.ripApplied,new.ripApplied,old.offense,new.offense,old.cpEnd,new.cpEnd,old.endEnergy,new.endEnergy,old.idle,new.idle)
       end)
     end
