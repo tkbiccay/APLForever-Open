@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reviewed_on": "2026-11-29",
+  "reviewed_on": "2026-12-05",
   "authorisation": "Owner approved archival exception after review of the three named historical branches on 28 November 2026; future entries require explicit documented retirement decision and protected-main review.",
   "retirements": [
     {
@@ -57,6 +57,15 @@
       "reason": "Reject range-order alternative: 13/21, distant missing bracket illegal requests persist, low-energy/core losses, no consistent early coverage gain. Not related to live health warning; preserve exact rejected head and v1.6. v1.8 health-only candidate independent.",
       "evidence": "https://github.com/tkbiccay/APLForever-Open/pull/180",
       "run": "https://github.com/tkbiccay/APLForever-Open/actions/runs/46301350906"
+    },
+    {
+      "branch": "sprint/enh-chain-lightning-20261205",
+      "sha": "5103a9c69b7d61e1f87923fb3f29756f47c35f8d",
+      "pr": 194,
+      "tag": "archive/retired-pr-194-5103a9c69b7d",
+      "reason": "Independent negative-evidence review accepted retirement 5 December 2026: both in-memory Enhancement Chain Lightning policies rejected after 16/16 native / 75 worlds, two of three full-Mana matched seeds fail progression; SS37→31, offence66→60, CL0→3. Retain v1.1 and protected v1.0; no new APL, no threshold sweep. Review gaps remain, exact report on main. Preserve exact original tested experiment, do not merge rejected code.",
+      "evidence": "https://github.com/tkbiccay/APLForever-Open/pull/194",
+      "run": "https://github.com/tkbiccay/APLForever-Open/actions/runs/47522363769"
     }
   ]
 }
