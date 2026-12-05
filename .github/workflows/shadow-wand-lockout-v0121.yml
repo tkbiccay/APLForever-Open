@@ -41,3 +41,7 @@ jobs:
         run: |
           cp "$APLFOREVER_ROOT/experiments/native/aplforever_shadow_wand_lockout_v0121_spec.lua" tests/Forever/aplforever_shadow_wand_lockout_v0121_spec.lua
           .lua/bin/busted --verbose tests/Forever/aplforever_shadow_wand_lockout_v0121_spec.lua
+      - name: Verify tracked upstream unchanged
+        if: always()
+        working-directory: upstream/hekili
+        run: git diff --exit-code
