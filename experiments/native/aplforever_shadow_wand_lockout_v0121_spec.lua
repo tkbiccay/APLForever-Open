@@ -145,7 +145,7 @@ local function combat(profile,seed,lane)
  local locked=lane~="normal" and lane~="low_normal" and lane~="trained_no_wand_normal"
  local initial=stock.WORLD.max*((lane=="low" or lane=="low_normal" or unequipped) and 0.05 or 1)
  local lockEnd=loop.PULL+(lane=="short_lock" and 4 or 12)
- local v={badWand=0,shot=0,shotLocked=0,shootPress=0,normal=0,raw=0,ties=0,otherRefused=0,short=0,blocked=0,tap=0,clips=0,after=0}
+ local v={badWand=0,wandRequires=0,wandClock=0,shot=0,shotLocked=0,shootPress=0,normal=0,raw=0,ties=0,otherRefused=0,short=0,blocked=0,tap=0,clips=0,after=0}
  local C=setmetatable({WORLD=setmetatable({power=initial,ranged=wand and smite.WORLD.ranged or nil,
  distance=20,mobHealth=1e9,script=function(W,e) stock.WORLD.script(W,e);W.moveTo(e,20) end},{__index=stock.WORLD}),
  OBSERVE=setmetatable({plainPower={[0]="ooc"},powerMax=true},{__index=stock.OBSERVE})},{__index=stock})
@@ -226,7 +226,11 @@ local function combat(profile,seed,lane)
    local accepted,why=press(e,key,p)
    if e==w.us and w.W.t>=loop.PULL then
     if not wand and key=="shoot" then
-     v.badWand=v.badWand+1;assert.is_false(accepted,"cannot shoot without a wand");assert.are.equal("requires:no wand",why)
+     v.badWand=v.badWand+1
+     assert.is_false(accepted,"cannot shoot without a wand")
+     if why=="requires:no wand" then v.wandRequires=v.wandRequires+1
+     elseif why=="casting" and settled and left>0 and left<=loop.TIE then v.wandClock=v.wandClock+1
+     else error("unexpected unequipped Shoot refusal: "..tostring(why).." remainder="..tostring(left).." settled="..tostring(settled)) end
     end
     if (p.cost or 0)>pre+1e-6 then v.short=v.short+1 end
     if locked and w.W.t<lockEnd and shadow[key] then v.blocked=v.blocked+1 end
@@ -255,7 +259,7 @@ local function combat(profile,seed,lane)
   end
  end
  v.mana=rr.us.power;v.counts=rr.pressedBy
- print("SHADOW_WAND_F3",profile,seed,lane,v.shot,v.shotLocked,v.shootPress,v.normal,v.after,v.raw,v.short,v.blocked,v.clips,v.tap,v.mana,v.ties,v.otherRefused,v.badWand)
+ print("SHADOW_WAND_F3",profile,seed,lane,v.shot,v.shotLocked,v.shootPress,v.normal,v.after,v.raw,v.short,v.blocked,v.clips,v.tap,v.mana,v.ties,v.otherRefused,v.badWand,v.wandRequires,v.wandClock)
  return v
 end
 describe("Shadow actual wand shots and post-lockout progression",function()
@@ -268,7 +272,9 @@ describe("Shadow actual wand shots and post-lockout progression",function()
     assert.are.equal(0,c.badWand);assert.are.equal(0,c.otherRefused)
     assert.is_true(c.raw<=b.raw,"no added refused presses");assert.is_true(c.after>=3,"actual spell recovery")
     if lane=="trained_no_wand" or lane=="trained_no_wand_normal" then
-     assert.is_true(b.badWand>0,"positive independent equipment refusal")
+     assert.is_true(b.wandRequires>0,"positive independent equipment refusal")
+     assert.are.equal(b.badWand,b.wandRequires+b.wandClock,"classify every invalid equipment request")
+     assert.are.equal(0,c.wandRequires);assert.are.equal(0,c.wandClock)
      assert.are.equal(0,c.shot);assert.are.equal(0,b.shot)
      assert.is_true(c.normal>=3)
      assert.is_true(c.after>=b.after,"post-lockout offensive completion not reduced")
