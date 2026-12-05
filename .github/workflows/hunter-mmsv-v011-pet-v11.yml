@@ -4,7 +4,7 @@ on:
     paths:
       - ".github/workflows/hunter-mmsv-v011-pet-v11.yml"
       - "experiments/native/aplforever_hunter_mmsv_pet_v11_full_spec.lua"
-      - "roles/Hunter/Candidates/APL_Hunter_Marksmanship_v1.1_Draft.txt"
+      - "roles/Hunter/Archive/APL_Hunter_Marksmanship_v1.1_Draft.txt"
       - "roles/Hunter/Candidates/APL_Hunter_Survival_v1.1_Draft.txt"
   workflow_dispatch:
 permissions:

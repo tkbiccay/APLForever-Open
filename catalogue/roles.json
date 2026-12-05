@@ -837,10 +837,11 @@
       "last_working_apl": null,
       "last_approved_apl": null,
       "shipped_default_apl": null,
-      "latest_revision": "v1.1",
+      "latest_revision": "v1.2",
       "limitations": [
         "Archived Marksmanship ranged/melee branch may form a valid DPS weave; verify swing-clock/auto-shot clipping, talent unlocks and stable ranged damage.",
-        "New unselected v1.1 pet upkeep candidate: actual successful Call/Revive and arrival still require in-game proof, source-world first-three icons are not accepted casts."
+        "New unselected v1.1 pet upkeep candidate: actual successful Call/Revive and arrival still require in-game proof, source-world first-three icons are not accepted casts.",
+        "v1.2 Draft only: learned Wing Clip explicit negative can resolve contradictory range bracket. Unlearned Wing Clip or both observations nil remain permissive; no Hawk on tested MM turret, 6yd genuine no-manual-action. Live pet/range/levelling/DPS proof absent."
       ],
       "revisions": [
         {
@@ -868,7 +869,7 @@
         },
         {
           "revision": "v1.1",
-          "apl_file": "roles/Hunter/Candidates/APL_Hunter_Marksmanship_v1.1_Draft.txt",
+          "apl_file": "roles/Hunter/Archive/APL_Hunter_Marksmanship_v1.1_Draft.txt",
           "status": "Draft",
           "sha256": "fa434dbcfaf802ff1fbfc2d5f667b67aa840dc4603825018aeb2026aad8be007",
           "min_source_release": "v0.11.0",
@@ -890,7 +891,34 @@
           "talents": null,
           "gear": null,
           "settings": "Standalone class-verified pet upkeep. No required manual Hekili settings; honour actual Lone Wolf talent and native Ability Require Toggle.",
-          "caveat": "Unselected Draft. Full v0.11.0 native source tests 8/8 PASS across MM and SV in source pet-client-state and accepted normal-combat modes. No actual accepted pet summon/revive, arrival, pet damage, level 1–60, DPS or in-game validation."
+          "caveat": "Unselected Draft. Full v0.11.0 native source tests 8/8 PASS across MM and SV in source pet-client-state and accepted normal-combat modes. No actual accepted pet summon/revive, arrival, pet damage, level 1–60, DPS or in-game validation. Archived 5 December 2026 as exact pet-intent predecessor; #201 measured learned-melee range defect. Retain historical comparator and independent pet evidence.",
+          "relocated_from": "roles/Hunter/Candidates/APL_Hunter_Marksmanship_v1.1_Draft.txt"
+        },
+        {
+          "revision": "v1.2",
+          "apl_file": "roles/Hunter/Candidates/APL_Hunter_Marksmanship_v1.2_Draft.txt",
+          "status": "Draft",
+          "sha256": "55667bf04e9caa74643a885faea5bd56317a3e03659f40276598c17b654d45ee",
+          "min_source_release": "v0.12.1",
+          "evidence": [
+            "#201 exact in-memory prototype c4951d599930fbe3b1b1aaa5d212e11b6b74de55: https://github.com/tkbiccay/APLForever-Open/actions/runs/47568792331 21/21 native,60 F3 and12 F1 client instances, illegal/refused1956→0, actual ranged casts at12yd0→69,9 unaffected exact pairs incl60 Raptor strikes. Sole changed line on v1.1; exact stored validation pending.",
+            "Exact stored v1.2 native PASS 21/21, https://github.com/tkbiccay/APLForever-Open/actions/runs/47572893704 at b4bf29468e3089fb4593053ad9075ad65790c03a; all prototype metrics reproduced; first publication gate RED only known historical path references, corrected with identical archived bytes; final CI pending."
+          ],
+          "test_results": [
+            {
+              "kind": "native_full_apl_learned_melee_range",
+              "source": "Hekili Forever v0.12.1 @ a4ca044512d7aacfdebca85cef617b1127115962",
+              "reference": "https://github.com/tkbiccay/APLForever-Open/actions/runs/47572893704",
+              "result": "PASS 21/21, 60 F3 worlds, 12 F1 boots, 1956 invalid requests removed, 69 ranged cast events recovered, 9 unaffected exact pairs and 60 Raptor strikes preserved; no actual resource shortage. Partial range-loss only; pre-unlock/both-nil and real gameplay unresolved."
+            }
+          ],
+          "rollback_reference": "roles/Hunter/Current/APL_Hunter_Marksmanship_DPS_v1.0_Draft.txt",
+          "game_build": null,
+          "addon_version": "v0.12.1",
+          "talents": null,
+          "gear": null,
+          "settings": "Standalone; retain pet/Lone Wolf intent, native toggles and range handling. No mandatory extra settings.",
+          "caveat": "Unselected Draft. Positive in-memory source-native evidence; exact stored native21/21 PASS; corrected lifecycle CI pending. Both-nil/pre-Wing Clip limitation retained, actual pet arrival and real gameplay/damage not proven. v1.0 protected."
         }
       ],
       "apl_name": "Hunter_Marksmanship",
