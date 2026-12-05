@@ -6,7 +6,8 @@ on:
       - "experiments/native/aplforever_mm_learned_range_v0121_spec.lua"
       - "docs/Tests_Hunter_MM_Learned_Range_v0121.md"
       - "roles/Hunter/Current/APL_Hunter_Marksmanship_DPS_v1.0_Draft.txt"
-      - "roles/Hunter/Candidates/APL_Hunter_Marksmanship_v1.1_Draft.txt"
+      - "roles/Hunter/Archive/APL_Hunter_Marksmanship_v1.1_Draft.txt"
+      - "roles/Hunter/Candidates/APL_Hunter_Marksmanship_v1.2_Draft.txt"
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,7 +31,8 @@ jobs:
           test "$(git -C upstream/hekili rev-parse HEAD)" = "a4ca044512d7aacfdebca85cef617b1127115962"
           python project/scripts/validate_repository.py
           echo "43c78f4517f260e54d59cb2bac06f7464bdc78306d1df6a2977b4366c335bc9a  project/roles/Hunter/Current/APL_Hunter_Marksmanship_DPS_v1.0_Draft.txt" | sha256sum -c -
-          echo "fa434dbcfaf802ff1fbfc2d5f667b67aa840dc4603825018aeb2026aad8be007  project/roles/Hunter/Candidates/APL_Hunter_Marksmanship_v1.1_Draft.txt" | sha256sum -c -
+          echo "fa434dbcfaf802ff1fbfc2d5f667b67aa840dc4603825018aeb2026aad8be007  project/roles/Hunter/Archive/APL_Hunter_Marksmanship_v1.1_Draft.txt" | sha256sum -c -
+          echo "55667bf04e9caa74643a885faea5bd56317a3e03659f40276598c17b654d45ee  project/roles/Hunter/Candidates/APL_Hunter_Marksmanship_v1.2_Draft.txt" | sha256sum -c -
       - name: Bootstrap released source
         working-directory: upstream/hekili
         run: make bootstrap

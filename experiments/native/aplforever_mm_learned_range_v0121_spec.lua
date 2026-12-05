@@ -9,10 +9,13 @@ local function read(path)
 end
 -- Independent MM reproduction; candidate v1.1 pet intent preserved in test-only variant.
 local sp={id="Hunter_Marksmanship",name="MM",stock=hunter.MarksmanshipTurret,hawkKnown=false,
- apl={current=read("roles/Hunter/Current/APL_Hunter_Marksmanship_DPS_v1.0_Draft.txt"),candidate=read("roles/Hunter/Candidates/APL_Hunter_Marksmanship_v1.1_Draft.txt")}}
+ apl={current=read("roles/Hunter/Current/APL_Hunter_Marksmanship_DPS_v1.0_Draft.txt"),candidate=read("roles/Hunter/Archive/APL_Hunter_Marksmanship_v1.1_Draft.txt")}}
 local n
 sp.apl.guarded,n=sp.apl.candidate:gsub("actions%+=/call_action_list,name=melee,if=target%.within5","actions+=/call_action_list,name=melee,if=target.within5&(!target.outside5|!action.wing_clip.known|action.wing_clip.in_range)")
 assert.are.equal(1,n,"one in-memory change only")
+local stored=read("roles/Hunter/Candidates/APL_Hunter_Marksmanship_v1.2_Draft.txt")
+assert.are.equal(sp.apl.guarded,stored,"exact full stored v1.2 differs from measured guard")
+sp.apl.guarded=stored
 local function trial(sp,profile,seed,yd,pct,missing)
  local stock=ws.content(sp.stock,{level=60,learn=learn,kit={"raptor_strike","wing_clip"}})
  local initial=stock.WORLD.max*pct/100

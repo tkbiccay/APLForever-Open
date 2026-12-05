@@ -75,7 +75,16 @@ local function trial(profile,clock,pct,wand,lock,knownWithoutWand)
   print("SHADOW_WAND",profile,clock,pct,tostring(wand),tostring(lock),i,out[i],S.mana.pct_lo,tostring(S.locked_out_shadow),tostring(S.action.shoot.known))
   if not wand and (not knownWithoutWand or profile=="alternative") then assert.are_not.equal("shoot",out[i]) end
   if lock and pct==1 then assert.is_true(S.mana.pct_lo>=12,"isolate non-Mana block, not original gate") end
-  if pct==0 then assert.are.equal(0,S.mana.pct_lo,"actual zero-Mana observation") end
+  if pct==0 then
+   assert.are.equal(0,S.mana.pct_lo,"actual zero-Mana observation")
+   -- Use the published first record's own timing and resolved cost, not a
+   -- reset-now TTD/resource snapshot as a substitute for the forecast.
+   local info={action=out[i],delay=rec and rec.delay,cost=rec and rec.cost,
+    forecastFloor=rec and rec.floors and rec.floors.mana,nowFloor=S.mana.lo,
+    focus=S.buff.inner_focus.up}
+   out["readiness"..i]=info
+   print("SHADOW_OOM_ICON",profile,clock,tostring(wand),i,info.action,tostring(info.delay),tostring(info.cost),tostring(info.forecastFloor),info.nowFloor,tostring(info.focus))
+  end
  end
  if lock then
   events[1]=nil
@@ -140,10 +149,11 @@ local smite=require("Forever.helpers.priest_world").Smite
 local shadow={shadow_word_pain=true,devouring_plague=true,mind_blast=true,mind_flay=true,shadow_word_death=true,vampiric_embrace=true}
 local offensive={shadow_word_pain=true,devouring_plague=true,mind_blast=true,mind_flay=true,shadow_word_death=true,smite=true}
 local function combat(profile,seed,lane)
- local unequipped=lane=="trained_no_wand" or lane=="trained_no_wand_normal"
+ local zero=lane=="zero_no_wand" or lane=="zero_wand"
+ local unequipped=lane=="trained_no_wand" or lane=="trained_no_wand_normal" or lane=="zero_no_wand"
  local wand=lane~="no_wand" and not unequipped
- local locked=lane~="normal" and lane~="low_normal" and lane~="trained_no_wand_normal"
- local initial=stock.WORLD.max*((lane=="low" or lane=="low_normal" or unequipped) and 0.05 or 1)
+ local locked=not zero and lane~="normal" and lane~="low_normal" and lane~="trained_no_wand_normal"
+ local initial=stock.WORLD.max*(zero and 0 or ((lane=="low" or lane=="low_normal" or unequipped) and 0.05 or 1))
  local lockEnd=loop.PULL+(lane=="short_lock" and 4 or 12)
  local v={badWand=0,wandRequires=0,wandClock=0,shot=0,shotLocked=0,shootPress=0,normal=0,raw=0,ties=0,otherRefused=0,short=0,blocked=0,tap=0,clips=0,after=0}
  local C=setmetatable({WORLD=setmetatable({power=initial,ranged=wand and smite.WORLD.ranged or nil,
@@ -232,6 +242,10 @@ local function combat(profile,seed,lane)
      elseif why=="casting" and settled and left>0 and left<=loop.TIE then v.wandClock=v.wandClock+1
      else error("unexpected unequipped Shoot refusal: "..tostring(why).." remainder="..tostring(left).." settled="..tostring(settled)) end
     end
+    if zero and accepted and offensive[key] and not v.firstPaid and (p.cost or 0)>0 then
+     v.firstPaid={t=w.W.t,key=key,pre=pre,cost=p.cost}
+     print("SHADOW_OOM_FIRST_PAID",profile,seed,lane,w.W.t,key,pre,p.cost)
+    end
     if (p.cost or 0)>pre+1e-6 then v.short=v.short+1 end
     if locked and w.W.t<lockEnd and shadow[key] then v.blocked=v.blocked+1 end
     if accepted and key=="shoot" then v.shootPress=v.shootPress+1 end
@@ -284,6 +298,46 @@ describe("Shadow actual wand shots and post-lockout progression",function()
      assert.are.equal(b.shot,c.shot);assert.are.equal(b.mana,c.mana)
      assert.are.equal(b.raw,c.raw)
     end
+   end)
+  end
+ end
+end)
+
+-- Reproduce the unresolved zero-Mana icon without assuming a new guard is needed.
+describe("Shadow zero-Mana readiness versus actual progression",function()
+ for _,clock in ipairs({1000,7200}) do
+  it("published first record at "..clock,function()
+   for _,profile in ipairs({"shipped","alternative"}) do
+    local q=trial(profile,clock,0,false,false,true)
+    for i=1,3 do
+     local rec=q["readiness"..i]
+     if rec.action=="mind_flay" then
+      assert.is_number(rec.delay);assert.is_number(rec.cost)
+      assert.is_false(rec.focus,"no observed Inner Focus in paid diagnostic")
+      assert.is_true(rec.cost>0,"paid Mind Flay sentinel")
+      assert.is_true(rec.delay>loop.REACT,"paid ready-now icon with zero observed Mana")
+     end
+    end
+   end
+  end)
+ end
+ for _,seed in ipairs({94711,94721,94733}) do
+  for _,lane in ipairs({"zero_no_wand","zero_wand"}) do
+   it(seed.." "..lane,function()
+    local shipped=combat("shipped",seed,lane)
+    local b=combat("current",seed,lane)
+    local c=combat("alternative",seed,lane)
+    print("SHADOW_OOM_MATCH",seed,lane,shipped.normal,b.normal,c.normal,shipped.shot,b.shot,c.shot,shipped.raw,b.raw,c.raw,shipped.short,b.short,c.short,shipped.mana,b.mana,c.mana)
+    assert.are.equal(0,c.short,"actual pre-press Mana shortage")
+    assert.are.equal(0,c.badWand);assert.are.equal(0,c.otherRefused)
+    assert.are.equal(0,c.tap);assert.are.equal(0,c.blocked)
+    assert.is_table(c.firstPaid,"paid recovery must actually occur")
+    assert.is_true(c.firstPaid.pre+1e-6>=c.firstPaid.cost)
+    assert.is_true(c.normal>=3,"actual paid follow-ons")
+    if lane=="zero_wand" then
+     assert.are.same(b.counts,c.counts);assert.are.equal(b.mana,c.mana)
+     assert.are.equal(b.raw,c.raw);assert.are.equal(b.shot,c.shot)
+    else assert.are.equal(0,c.shot) end
    end)
   end
  end

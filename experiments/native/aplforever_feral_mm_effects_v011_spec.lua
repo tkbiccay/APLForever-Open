@@ -9,7 +9,7 @@ local files={
   feral={current="roles/Druid/Archive/APL_Druid_Feral_DPS_v1.0_Draft.txt",
     candidate="roles/Druid/Archive/APL_Druid_Feral_v1.4_Draft.txt"},
   mm={current="roles/Hunter/Current/APL_Hunter_Marksmanship_DPS_v1.0_Draft.txt",
-    candidate="roles/Hunter/Candidates/APL_Hunter_Marksmanship_v1.1_Draft.txt"},
+    candidate="roles/Hunter/Archive/APL_Hunter_Marksmanship_v1.1_Draft.txt"},
 }
 local function read(path)
   local f=assert(io.open(root.."/"..path,"rb"))

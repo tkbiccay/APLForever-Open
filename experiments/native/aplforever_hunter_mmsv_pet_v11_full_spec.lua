@@ -10,7 +10,7 @@ local root=assert(os.getenv("APLFOREVER_ROOT"))
 local specs={
   {name="MM",apl="Hunter_Marksmanship",world="MarksmanshipTurret",
    path="roles/Hunter/Current/APL_Hunter_Marksmanship_DPS_v1.0_Draft.txt",
-   candidatePath="roles/Hunter/Candidates/APL_Hunter_Marksmanship_v1.1_Draft.txt",
+   candidatePath="roles/Hunter/Archive/APL_Hunter_Marksmanship_v1.1_Draft.txt",
    lwBase=true},
   {name="SV",apl="Hunter_Survival",world="SurvivalMelee",
    path="roles/Hunter/Current/APL_Hunter_Survival_DPS_v1.0_Draft.txt",

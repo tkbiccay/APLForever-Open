@@ -11,7 +11,7 @@ local function read(path)
  local s=assert(f:read("*a")); f:close();return s
 end
 local current=read("roles/Hunter/Current/APL_Hunter_Marksmanship_DPS_v1.0_Draft.txt")
-local candidate=read("roles/Hunter/Candidates/APL_Hunter_Marksmanship_v1.1_Draft.txt")
+local candidate=read("roles/Hunter/Archive/APL_Hunter_Marksmanship_v1.1_Draft.txt")
 local function one(profile,seed,mana,distance,duration)
  local world=setmetatable({
   power=mana or stock.WORLD.power,
