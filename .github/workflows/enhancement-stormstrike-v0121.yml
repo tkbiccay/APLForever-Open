@@ -4,6 +4,7 @@ on:
     paths:
       - ".github/workflows/enhancement-stormstrike-v0121.yml"
       - "experiments/native/aplforever_enhancement_stormstrike_v0121_spec.lua"
+      - "experiments/native/aplforever_enhancement_chain_lightning_v0121_spec.lua"
       - "docs/Tests_Breadth_Enhancement_Stormstrike_v0121.md"
       - "roles/Shaman/Current/APL_Shaman_Enhancement_v1.0_Draft.txt"
       - "roles/Shaman/Candidates/APL_Shaman_Enhancement_v1.1_Draft.txt"
@@ -41,3 +42,15 @@ jobs:
         run: |
           cp "$APLFOREVER_ROOT/experiments/native/aplforever_enhancement_stormstrike_v0121_spec.lua" tests/Forever/aplforever_enhancement_stormstrike_v0121_spec.lua
           .lua/bin/busted --verbose tests/Forever/aplforever_enhancement_stormstrike_v0121_spec.lua
+
+      - name: Chain Lightning opportunity (in-memory variants)
+        working-directory: upstream/hekili
+        env:
+          APLFOREVER_ROOT: ${{ github.workspace }}/project
+        run: |
+          cp "$APLFOREVER_ROOT/experiments/native/aplforever_enhancement_chain_lightning_v0121_spec.lua" tests/Forever/
+          .lua/bin/busted --verbose tests/Forever/aplforever_enhancement_chain_lightning_v0121_spec.lua
+      - name: Verify tracked upstream unchanged
+        if: always()
+        working-directory: upstream/hekili
+        run: git diff --exit-code
