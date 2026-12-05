@@ -13,7 +13,7 @@ local specs={
  {id="Hunter_Marksmanship",name="MM",stock=hunter.MarksmanshipTurret,hawkKnown=false,
  current="roles/Hunter/Current/APL_Hunter_Marksmanship_DPS_v1.0_Draft.txt",candidate="roles/Hunter/Archive/APL_Hunter_Marksmanship_v1.1_Draft.txt"},
  {id="Hunter_Survival",name="SV",stock=hunter.SurvivalMelee,hawkKnown=true,
- current="roles/Hunter/Current/APL_Hunter_Survival_DPS_v1.0_Draft.txt",candidate="roles/Hunter/Candidates/APL_Hunter_Survival_v1.2_Draft.txt"}
+ current="roles/Hunter/Current/APL_Hunter_Survival_DPS_v1.0_Draft.txt",candidate="roles/Hunter/Archive/APL_Hunter_Survival_v1.2_Draft.txt"}
 }
 for _,sp in ipairs(specs) do
  sp.apl={current=read(sp.current),candidate=read(sp.candidate)}
