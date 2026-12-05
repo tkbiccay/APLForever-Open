@@ -134,10 +134,14 @@ local function trial(profile,seed,attackers,pct,returns)
   local press=w.W.press
   w.W.press=function(e,key,p)
    local before=e.power
+   local band=H.ns.VirtualState.Power(0,H.ctl.now)
    local ok,why=press(e,key,p)
    if e==w.us and w.W.t>=loop.PULL and not e.stopped then
     v.trace[#v.trace+1]={w.W.t,key,before,p.cost,ok,why,e.power}
-    if (p.cost or 0)>before+1e-6 then v.short=v.short+1 end
+    if (p.cost or 0)>before+1e-6 then
+     v.short=v.short+1
+     print("PAL_MANA_SHORT",profile,seed,attackers,pct,tostring(returns),w.W.t,key,before,p.cost,band and band.lo,band and band.hi,band and band.est,tostring(ok))
+    end
     v.minMana=math.min(v.minMana,before,e.power)
    end
    if e==w.us and w.W.t>=loop.PULL then
@@ -186,11 +190,10 @@ local function trial(profile,seed,attackers,pct,returns)
  if returns then assert.are.equal(v.landedStrikes,v.strikeGains)
  else assert.are.equal(0,v.blockGains+v.strikeGains) end
  print("PAL_MANA_RESULT",profile,seed,attackers,pct,tostring(returns),v.shield,v.applied,v.blocks,v.spends,v.depleted,v.expired,v.blockGains,v.blockMana,v.landedStrikes,v.avoidedStrikes,v.strikeGains,v.strikeMana,v.follow,v.post,v.raw,v.short,v.minMana,v.endMana,actual.holy_strike or 0,actual.holy_shock or 0,actual.consecration or 0,v.falseDown,v.falseUp)
- if profile~="shipped" then
-  assert.are.equal(0,v.raw,"raw refusal; no waiver")
-  assert.are.equal(0,v.short,"true Mana short")
-  assert.are.equal(0,v.major)
- end
+ if profile~="shipped" then assert.are.equal(0,v.major) end
+ -- All raw/short counts retained. Product assertions run AFTER all six worlds.
+ -- The intentionally missing-return arm is an inconsistent-truth fault injection,
+ -- not a faithful build or a passing APL validation.
  if profile=="current" then assert.are.equal(0,v.shield,"Defensives OFF gate") end
  return v
 end
@@ -207,6 +210,14 @@ describe("#28 rank-two Shield Specialization Mana sensitivity",function()
      local o,n=plain.candidate,adapted.candidate
      local c=adapted.current
      print("PAL_MANA_MATCH",seed,attackers,pct,o.endMana,n.endMana,c.endMana,o.shield,n.shield,o.follow,n.follow,c.follow,o.actual.holy_strike or 0,n.actual.holy_strike or 0,c.actual.holy_strike or 0,n.blockGains,n.strikeGains,n.blockMana,n.strikeMana)
+     -- Fault control must actually reproduce a shortage, not silently waive it.
+     assert.is_true(plain.current.short>0,"missing-return fault control not reproduced")
+     for _,profile in ipairs({"shipped","current","candidate"}) do
+      local v=adapted[profile]
+      assert.are.equal(0,v.raw,profile.." matched-return raw refusal; no waiver")
+      assert.are.equal(0,v.short,profile.." matched-return true Mana short")
+      assert.is_true(v.follow>=4,profile.." no combat progression")
+     end
      assert.is_true(n.blockGains+n.strikeGains>0,"no actual source-triggered return; case blocked")
     end)
    end
