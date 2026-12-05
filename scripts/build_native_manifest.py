@@ -76,6 +76,16 @@ def select_revision(role: dict[str, Any], source_release: str) -> dict[str, Any]
     return selected
 
 
+def select_current_revision(role: dict[str, Any], source_release: str) -> dict[str, Any]:
+    """Select the exact protected Current, never a preferred/test substitute."""
+    current = [rev for rev in role["revisions"] if "Current" in Path(rev["apl_file"]).parts]
+    if len(current) != 1 or current[0]["apl_file"] != role.get("protected_rollback_apl"):
+        raise ValueError(f"missing or ambiguous protected Current: {role['apl_name']}")
+    if not _compatible(current[0], source_release):
+        raise ValueError(f"protected Current requires newer source: {current[0]['apl_file']}")
+    return current[0]
+
+
 def _lua_string(value: str) -> str:
     """Quote the ASCII catalogue values as Lua 5.1 string literals."""
     if not value.isascii():
@@ -83,7 +93,7 @@ def _lua_string(value: str) -> str:
     return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-def build_manifest(root: Path = ROOT, source_release: str = PROTECTED_SOURCE_RELEASE) -> tuple[list[dict[str, Any]], int]:
+def build_manifest(root: Path = ROOT, source_release: str = PROTECTED_SOURCE_RELEASE, *, current_only: bool = False) -> tuple[list[dict[str, Any]], int]:
     _version(source_release)
     data = json.loads((root / "catalogue" / "roles.json").read_text(encoding="utf-8-sig"))
     roles = [role for role in data["roles"] if role.get("support_status") == "Supported"]
@@ -92,19 +102,25 @@ def build_manifest(root: Path = ROOT, source_release: str = PROTECTED_SOURCE_REL
         raise ValueError(f"expected 23 unique supported roles, found {len(by_name)}")
 
     selected: list[tuple[dict[str, Any], dict[str, Any], bool]] = []
-    for apl_name in PILOT_ROLES:
-        role = by_name.get(apl_name)
-        if role is None:
-            raise ValueError(f"pilot role is not Supported: {apl_name}")
-        for revision in role["revisions"]:
-            if _compatible(revision, source_release):
-                selected.append((role, revision, True))
+    if current_only:
+        # Prioritise equal P0s and Feral, while retaining every exact Current.
+        order = {"Druid_Guardian": 0, "Hunter_BeastMastery": 1, "Druid_Feral": 2}
+        for role in sorted(roles, key=lambda r: order.get(r["apl_name"], 3)):
+            selected.append((role, select_current_revision(role, source_release), False))
+    else:
+        for apl_name in PILOT_ROLES:
+            role = by_name.get(apl_name)
+            if role is None:
+                raise ValueError(f"pilot role is not Supported: {apl_name}")
+            for revision in role["revisions"]:
+                if _compatible(revision, source_release):
+                    selected.append((role, revision, True))
 
-    for role in roles:
-        if role["apl_name"] in PILOT_ROLES:
-            continue
-        revision = select_revision(role, source_release)
-        selected.append((role, revision, False))
+        for role in roles:
+            if role["apl_name"] in PILOT_ROLES:
+                continue
+            revision = select_revision(role, source_release)
+            selected.append((role, revision, False))
 
     verified_revisions = 0
     for role in data["roles"]:
@@ -152,9 +168,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True, help="generated Lua manifest path")
     parser.add_argument("--source-release", required=True, help="exact checked-out released version, e.g. v0.8.5")
+    parser.add_argument("--current-only", action="store_true", help="exact protected Current per Supported role; never select alternatives")
     args = parser.parse_args()
     try:
-        entries, verified = build_manifest(source_release=args.source_release)
+        entries, verified = build_manifest(source_release=args.source_release, current_only=args.current_only)
         write_lua_manifest(entries, args.output)
     except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
         parser.exit(1, f"native manifest: FAIL: {exc}\n")

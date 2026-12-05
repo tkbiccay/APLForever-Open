@@ -5,7 +5,14 @@ local headless=require("Game.harness.headless")
 local root=assert(os.getenv("APLFOREVER_ROOT"))
 local manifest=assert(dofile(assert(os.getenv("APLFOREVER_NATIVE_MANIFEST"))))
 local sourceRelease=assert(os.getenv("APLFOREVER_SOURCE_RELEASE"))
-assert.are.equal("v0.12.1",sourceRelease)
+local currentOnly=os.getenv("APLFOREVER_CURRENT_ONLY")=="1"
+if currentOnly then
+    assert.is_truthy(sourceRelease:match("^v%d+%.%d+%.%d+$"))
+    assert.are.equal(23,#manifest,"one exact Current per Supported role")
+    for _,row in ipairs(manifest) do assert.is_truthy(row.apl_file:find("/Current/",1,true)) end
+else
+    assert.are.equal("v0.12.1",sourceRelease)
+end
 local worlds={
     Druid=require("Forever.helpers.druid_loop_world"),
     Hunter=require("Forever.helpers.hunter_world"),
@@ -97,6 +104,7 @@ describe("v0.12.1 exact protected/latest compatibility diagnostic",function()
     it("checks every exact profile; classifies only the precisely reproduced Ret failure",function()
         local roles,seen,unexpected={}, {}, {}
         local clean,known,guardDebt=0,0,0
+        local report={}
         for _,r in ipairs(manifest) do
             assert.is_nil(seen[r.apl_file],"duplicate manifest file")
             seen[r.apl_file]=true
@@ -109,7 +117,10 @@ describe("v0.12.1 exact protected/latest compatibility diagnostic",function()
                 guardDebt=guardDebt+result.guardDebt
                 local isRet=r.apl_file=="roles/Paladin/Current/APL_Paladin_Retribution_DPS_v1.0_Draft.txt"
                     and r.sha256=="dcbfa7e6c9ba4d34d40c3d464652917c47b240c4743ace3f2ba89595f693a3aa"
-                if isRet then
+                local hasFailure=result.compiler>0 or result.rejects>0 or result.inactive>0
+                -- Only the independently reproduced, exact v0.12.1 Ret error
+                -- set is a known BLOCKED import. Future pins must be assessed anew.
+                if isRet and sourceRelease=="v0.12.1" and (not currentOnly or hasFailure) then
                     local exact=result.compiler==2 and result.rejects==1 and result.inactive==0
                       and result.rejectDetails[1]:find("Line 1: Unsupported action 'blessing_of_might'.",1,true)
                       and result.errors[1]:find("Unable to compile 'action.blessing_of_might.known'",1,true)
@@ -119,19 +130,32 @@ describe("v0.12.1 exact protected/latest compatibility diagnostic",function()
                             if not e:find("attempt to index field 'blessing_of_might' (a nil value)",1,true) then exact=false end
                         end
                     end
-                    if exact then known=known+1;print("EXACT_COMPAT_BLOCKED",key,"known unsupported Blessing; NOT importable")
+                    if exact then
+                        known=known+1
+                        report[#report+1]=table.concat({r.apl_name,r.apl_file,r.sha256,"BLOCKED"},"\t")
+                        print("EXACT_COMPAT_BLOCKED",key,"known unsupported Blessing; NOT importable")
                     else unexpected[#unexpected+1]=key..": known error set changed; reassess" end
                 elseif result.compiler>0 or result.rejects>0 or result.inactive>0 then
                     unexpected[#unexpected+1]=key..": compiler="..result.compiler.." rejected="..result.rejects.." inactive="..result.inactive
-                else clean=clean+1 end
+                else
+                    clean=clean+1
+                    report[#report+1]=table.concat({r.apl_name,r.apl_file,r.sha256,"CLEAN"},"\t")
+                end
             end
         end
         local n=0;for _ in pairs(roles) do n=n+1 end
         assert.are.equal(23,n)
         print("EXACT_COMPAT_SUMMARY",n,#manifest,clean,known,#unexpected,guardDebt,"IMPORT_ONLY")
         for _,v in ipairs(unexpected) do print("EXACT_COMPAT_UNEXPECTED",v) end
-        assert.are.equal(1,known,"expected historical incompatibility must be independently confirmed")
+        if not currentOnly then
+            assert.are.equal(1,known,"expected historical incompatibility must be independently confirmed")
+        end
         assert.are.same({},unexpected,"additional exact profile incompatibility; diagnose, do not waive")
         assert.are.equal(#manifest,clean+known)
+        if currentOnly then
+            local f=assert(io.open(assert(os.getenv("APLFOREVER_CURRENT_IMPORT_REPORT")),"w"))
+            f:write(table.concat(report,"\n"),"\n");f:close()
+            print("CURRENT_IMPORT_SUMMARY",sourceRelease,"clean",clean,"blocked",known,"total",#manifest)
+        end
     end)
 end)

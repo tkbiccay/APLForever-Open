@@ -173,6 +173,28 @@ class NativeManifestTests(unittest.TestCase):
                 self.assertTrue(bm["bundle_path"].endswith("APL_Hunter_BeastMastery_DPS_v1.0_Draft.txt"))
                 self.assertFalse(any("BeastMastery_v1.1" in name for name in archive.namelist()))
 
+    def test_current_only_uses_exact_protected_paths_not_historical_or_candidate(self) -> None:
+        pin = json.loads((ROOT / "docs/knowledge/engine/current-release.json").read_text())["release_tag"]
+        entries, verified = manifest.build_manifest(ROOT, source_release=pin, current_only=True)
+        roles = {r["apl_name"]: r for r in json.loads((ROOT / "catalogue/roles.json").read_text(encoding="utf-8-sig"))["roles"]
+                 if r["support_status"] == "Supported"}
+        self.assertEqual(len(entries), len(roles))
+        self.assertEqual(len(entries), 23)
+        self.assertEqual([r["apl_name"] for r in entries[:3]], ["Druid_Guardian", "Hunter_BeastMastery", "Druid_Feral"])
+        self.assertEqual(verified, self.expected_protected_revision_count())
+        for row in entries:
+            role = roles[row["apl_name"]]
+            self.assertEqual(row["apl_file"], role["protected_rollback_apl"])
+            self.assertIn("/Current/", row["apl_file"])
+            self.assertFalse(row["pilot"])
+            self.assertEqual(row["sha256"], next(v["sha256"] for v in role["revisions"] if v["apl_file"] == row["apl_file"]))
+        ret = next(r for r in entries if r["apl_name"] == "Paladin_Retribution")
+        self.assertEqual(ret["revision"], "v1.0")  # known blocked import must not be hidden
+
+    def test_current_only_fails_closed_on_incompatible_current(self) -> None:
+        with self.assertRaisesRegex(ValueError, "protected Current requires newer source"):
+            manifest.build_manifest(ROOT, source_release="v0.8.2", current_only=True)
+
     def test_manifest_is_valid_lua_and_contains_exact_hashes(self) -> None:
         entries, _ = manifest.build_manifest(ROOT)
         with tempfile.TemporaryDirectory() as directory:
