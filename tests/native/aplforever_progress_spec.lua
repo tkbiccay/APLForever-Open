@@ -33,9 +33,12 @@ local function contentFor(entry)
     -- fixtures, not silently compare unlike reference builds.
     if entry.class == "Hunter"
         and (entry.spec == "BeastMastery" or entry.spec == "Marksmanship") then
-        if os.getenv("APLFOREVER_SOURCE_RELEASE") == "v0.9.0" then
+        local release=os.getenv("APLFOREVER_SOURCE_RELEASE") or "v0.8.2"
+        local major,minor,patch=release:match("^v(%d+)%.(%d+)%.(%d+)$")
+        assert(major and minor and patch,"invalid pinned release: "..release)
+        if tonumber(major)>0 or tonumber(minor)>=9 then
             return assert(byClass[entry.spec .. "Turret"],
-                "v0.9.0 source lacks retired Hunter replacement world for " .. entry.apl_name)
+                release .. " source lacks retired Hunter replacement world for " .. entry.apl_name)
         end
         return assert(byClass[entry.spec],
             "legacy source lacks Hunter world for " .. entry.apl_name)
@@ -337,7 +340,34 @@ describe("Warrior Protection unlock boundaries", function()
 end)
 
 describe("imported APLForever cast progression", function()
+    local status={}
+    if os.getenv("APLFOREVER_CURRENT_ONLY")=="1" then
+        local report=assert(io.open(assert(os.getenv("APLFOREVER_CURRENT_IMPORT_REPORT")),"r"))
+        local count=0
+        for line in report:lines() do
+            local name,path,sha,result=line:match("^([^\t]+)\t([^\t]+)\t([^\t]+)\t([^\t]+)$")
+            assert(name and not status[name],"invalid or duplicate Current import result")
+            assert(result=="CLEAN" or result=="BLOCKED","unexpected import result")
+            status[name]={path=path,sha=sha,result=result};count=count+1
+        end
+        report:close()
+        assert.are.equal(#manifest,count,"every exact Current needs a fresh import result")
+        for _,entry in ipairs(manifest) do
+            local row=assert(status[entry.apl_name])
+            assert.are.equal(entry.apl_file,row.path)
+            assert.are.equal(entry.sha256,row.sha)
+            if row.result=="BLOCKED" then
+                assert.are.equal("v0.12.1",os.getenv("APLFOREVER_SOURCE_RELEASE"))
+                assert.are.equal("Paladin_Retribution",entry.apl_name)
+                assert.are.equal("dcbfa7e6c9ba4d34d40c3d464652917c47b240c4743ace3f2ba89595f693a3aa",entry.sha256)
+            end
+        end
+    end
     for _, entry in ipairs(manifest) do
+        if status[entry.apl_name] and status[entry.apl_name].result=="BLOCKED" then
+            print("NATIVE_PROGRESS_BLOCKED",entry.apl_name,entry.apl_file,entry.sha256,"NOT RUN: exact import blocked")
+            pending("blocked import: "..entry.apl_file)
+        else
         it("executes three combat presses for " .. entry.apl_file, function()
             local content = contentFor(entry)
             print("PROGRESS_FIXTURE " .. entry.apl_file .. " pack=" .. content.PACK .. " " ..
@@ -394,12 +424,15 @@ describe("imported APLForever cast progression", function()
             assert.are.equal(0, run.errors, "native engine raised an error")
             assert.is_true(run.presses >= 3, "imported profile did not execute three successful presses")
             assert.is_true(#actual >= 3, "fewer than three in-combat successful presses")
+            local refused=0
+            for _,n in pairs(run.refused) do refused=refused+n end
             print(string.format(
-                "NATIVE_PROGRESS role=%s file=%s presses=%d combat=%d attempts=%d first3=%s,%s,%s errors=%d raises=%d",
+                "NATIVE_PROGRESS role=%s file=%s presses=%d combat=%d attempts=%d first3=%s,%s,%s errors=%d raises=%d sha=%s combatPresses=%d rawRefused=%d",
                 entry.apl_name, entry.apl_file, run.presses, run.combat, run.attempts,
-                actual[1], actual[2], actual[3], run.errors, run.raises
+                actual[1], actual[2], actual[3], run.errors, run.raises, entry.sha256,#actual,refused
             ))
         end)
+        end
     end
 end)
 

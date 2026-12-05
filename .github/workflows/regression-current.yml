@@ -1,0 +1,122 @@
+name: "Current APL regression — exact released pin"
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/regression-current.yml"
+      - "docs/knowledge/engine/current-release.json"
+      - "catalogue/roles.json"
+      - "roles/*/Current/**"
+      - "roles/*/Archive/**"
+      - "roles/*/Candidates/**"
+      - "scripts/build_native_manifest.py"
+      - "scripts/validate_repository.py"
+      - "tests/test_native_manifest.py"
+      - "tests/native/aplforever_progress_spec.lua"
+      - "experiments/native/aplforever_exact_compat_v0121_spec.lua"
+      - "experiments/native/aplforever_guardian_v18_pack_roar_spec.lua"
+      - "experiments/native/aplforever_feral_v18_health_warning_spec.lua"
+      - "experiments/native/aplforever_bm_*_spec.lua"
+      - "experiments/native/aplforever_cosmos_bm_*_spec.lua"
+      - "experiments/native/aplforever_cosmos_hunter_unknown_melee_v0121_spec.lua"
+  push:
+    branches: [main]
+    paths:
+      - "docs/knowledge/engine/current-release.json"
+      - "roles/*/Current/**"
+  workflow_dispatch:
+  schedule:
+    - cron: "0 21 * * 5"
+permissions:
+  contents: read
+jobs:
+  current-regression:
+    name: "${{ matrix.lane }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [guardian, beast-mastery, feral, portfolio]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: project
+          persist-credentials: false
+      - name: Read released pin
+        id: pin
+        run: |
+          tag=$(jq -er '.release_tag' project/docs/knowledge/engine/current-release.json)
+          commit=$(jq -er '.release_commit' project/docs/knowledge/engine/current-release.json)
+          test "$(jq -er '.upstream_repository' project/docs/knowledge/engine/current-release.json)" = "zmsl/hekili"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$commit" =~ ^[0-9a-f]{40}$ ]]
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          echo "APLFOREVER_SOURCE_RELEASE=$tag" >> "$GITHUB_ENV"
+          echo "APLFOREVER_ROOT=$GITHUB_WORKSPACE/project" >> "$GITHUB_ENV"
+          echo "APLFOREVER_NATIVE_MANIFEST=$RUNNER_TEMP/current-manifest.lua" >> "$GITHUB_ENV"
+          echo "APLFOREVER_CURRENT_IMPORT_REPORT=$RUNNER_TEMP/current-import.tsv" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          repository: zmsl/hekili
+          ref: ${{ steps.pin.outputs.commit }}
+          path: upstream/hekili
+          persist-credentials: false
+      - name: Verify exact pin and catalogue; build Current-only manifest
+        env:
+          EXPECTED_COMMIT: ${{ steps.pin.outputs.commit }}
+        run: |
+          test "$(git -C upstream/hekili rev-parse HEAD)" = "$EXPECTED_COMMIT"
+          python project/scripts/validate_repository.py
+          python project/scripts/build_native_manifest.py --current-only --source-release "$APLFOREVER_SOURCE_RELEASE" --output "$APLFOREVER_NATIVE_MANIFEST"
+          printf '### %s — %s (%s)\n' "${{ matrix.lane }}" "$APLFOREVER_SOURCE_RELEASE" "$EXPECTED_COMMIT" >> "$GITHUB_STEP_SUMMARY"
+      - name: Bootstrap released engine
+        working-directory: upstream/hekili
+        run: make bootstrap
+      - name: Exact Current import and progression smoke
+        if: matrix.lane == 'portfolio'
+        working-directory: upstream/hekili
+        env:
+          APLFOREVER_CURRENT_ONLY: "1"
+        run: |
+          set -o pipefail
+          cp "$APLFOREVER_ROOT/experiments/native/aplforever_exact_compat_v0121_spec.lua" tests/Forever/
+          cp "$APLFOREVER_ROOT/tests/native/aplforever_progress_spec.lua" tests/Forever/
+          .lua/bin/busted --verbose tests/Forever/aplforever_exact_compat_v0121_spec.lua | tee "$RUNNER_TEMP/current-import.log"
+          .lua/bin/busted --verbose --filter="imported APLForever cast progression" tests/Forever/aplforever_progress_spec.lua | tee "$RUNNER_TEMP/current-progress.log"
+      - name: Exact priority-role regressions (historical comparator arms retained)
+        if: matrix.lane != 'portfolio'
+        working-directory: upstream/hekili
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          python - <<'PY'
+          import json, os
+          r = {x["apl_name"]: x["protected_rollback_apl"] for x in json.load(open(os.environ["APLFOREVER_ROOT"] + "/catalogue/roles.json"))["roles"]}
+          expected = {"guardian": ("Druid_Guardian", "roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt"), "beast-mastery": ("Hunter_BeastMastery", "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt"), "feral": ("Druid_Feral", "roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorking.txt")}
+          name, path = expected[os.environ["LANE"]]
+          assert r[name] == path, "Current changed; remap exact priority-role fixtures"
+          PY
+          case "$LANE" in
+            guardian) specs=(aplforever_guardian_v18_pack_roar_spec.lua) ;;
+            beast-mastery) specs=(aplforever_cosmos_bm_pet_recovery_v0121_spec.lua aplforever_bm_lone_wolf_v14_spec.lua aplforever_bm_lone_wolf_v14_combat_spec.lua aplforever_bm_hawk_cap_v011_spec.lua aplforever_bm_hawk_expiry_v0121_spec.lua aplforever_bm_v15_hawk_mana_reserve_v0121_spec.lua aplforever_cosmos_bm_mana_progression_v0121_spec.lua aplforever_cosmos_bm_hawk_unlock_v0121_spec.lua aplforever_cosmos_hunter_unknown_melee_v0121_spec.lua aplforever_bm_v16_range_spec.lua) ;;
+            feral) specs=(aplforever_feral_v18_health_warning_spec.lua) ;;
+            *) exit 1 ;;
+          esac
+          # These exact revision fixtures must be remapped if Current changes.
+          for spec in "${specs[@]}"; do
+            cp "$APLFOREVER_ROOT/experiments/native/$spec" "tests/Forever/$spec"
+            .lua/bin/busted --verbose "tests/Forever/$spec"
+          done
+      - name: Report portfolio status and raw smoke counts
+        if: always() && matrix.lane == 'portfolio'
+        run: |
+          echo 'Import outcomes (BLOCKED is not PASS; progression is not run for that exact import):' >> "$GITHUB_STEP_SUMMARY"
+          printf '%s\n' '```' >> "$GITHUB_STEP_SUMMARY"
+          if test -f "$APLFOREVER_CURRENT_IMPORT_REPORT"; then cat "$APLFOREVER_CURRENT_IMPORT_REPORT" >> "$GITHUB_STEP_SUMMARY"; else echo 'No complete import report: see failed job.' >> "$GITHUB_STEP_SUMMARY"; fi
+          if test -f "$RUNNER_TEMP/current-progress.log"; then grep -E 'NATIVE_PROGRESS(_BLOCKED)?[[:space:]]' "$RUNNER_TEMP/current-progress.log" >> "$GITHUB_STEP_SUMMARY" || true; else echo 'Progression NOT RUN: see job.' >> "$GITHUB_STEP_SUMMARY"; fi
+          printf '%s\n' '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify no tracked upstream changes
+        if: always()
+        working-directory: upstream/hekili
+        run: git diff --exit-code
