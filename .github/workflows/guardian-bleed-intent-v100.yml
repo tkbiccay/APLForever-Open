@@ -1,0 +1,45 @@
+name: "Guardian v1.0.0 — optional bleed-immune intent"
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/guardian-bleed-intent-v100.yml"
+      - "experiments/native/aplforever_guardian_bleed_intent_v100_spec.lua"
+      - "docs/Tests_Guardian_Bleed_Intent_v100.md"
+      - "roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-guardian:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: project
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: zmsl/hekili
+          ref: 0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d
+          path: upstream/hekili
+          persist-credentials: false
+      - name: Exact source and APL identity
+        run: |
+          test "$(git -C upstream/hekili rev-parse HEAD)" = "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
+          python project/scripts/validate_repository.py
+          echo "c318d2cdc2e63efd505735ed6cdc22b6fbdc88e6637c55a29c7f87248ee407ad  project/roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt" | sha256sum -c -
+      - name: Bootstrap released source
+        working-directory: upstream/hekili
+        run: make bootstrap
+      - name: Exact full-priority comparison
+        working-directory: upstream/hekili
+        env:
+          APLFOREVER_ROOT: ${{ github.workspace }}/project
+        run: |
+          cp "$APLFOREVER_ROOT/experiments/native/aplforever_guardian_bleed_intent_v100_spec.lua" tests/Forever/
+          .lua/bin/busted --verbose tests/Forever/aplforever_guardian_bleed_intent_v100_spec.lua
+      - name: Verify tracked upstream unchanged
+        if: always()
+        working-directory: upstream/hekili
+        run: git diff --exit-code
