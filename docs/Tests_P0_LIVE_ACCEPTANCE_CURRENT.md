@@ -1,3 +1,121 @@
+# Weekly live testing — Saturday 12 December 2026
+
+Release v1.0.0 `0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d`; WoWSims `a4bb3482dff9ebdab523139459092800934b7d00`. Step5 owner directive. No Guardian/Feral active Draft: optional Current retests, not new Drafts. BM v1.6 first actual Draft. Paladin Protection v1.1 (20 Nov 20:04:49 UTC public path introduction) oldest remaining current-release measured latest Draft. Ret v1.2 earlier historical 14 Nov but v1.0.0 unmeasured and R1 owner gate; Fury v1.2 18 Nov not latest exact-release audited, distinct v1.3 exists; don't create or promote replacements. Oldest criterion on eligible latest Draft by public path history, not fabricated author dates. Multiple pre-existing alternatives retained, no path changes.
+
+**Maximum 40 minutes play**, four independent <=10-minute scripts. Common setup: download exact Raw files or build the checked weekly ZIP with `python scripts/build_testing_bundle.py --weekly --output testing-weekly.zip`. Keep existing playable profile and import each under a separate name. PowerShell `Get-FileHash -Algorithm SHA256`; verify actual game build, addon, level/talents/gear, toggles/AoE/Require Toggle, warnings. If mismatch or missing ability, defer/Unclear. Never force low health, pet death, unsafe tanking or dummies. The native compatibility audit is not gameplay approval. No required tick box. Prior profile restored if issue; protected file not necessarily proven working.
+
+## 1. Guardian v1.8 — Current retest (no active Draft)
+
+Import: [roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt](../roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt)
+SHA-256: `c318d2cdc2e63efd505735ed6cdc22b6fbdc88e6637c55a29c7f87248ee407ad`
+Comparator: [roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt](../roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt), `c318d2cdc2e63efd505735ed6cdc22b6fbdc88e6637c55a29c7f87248ee407ad`.
+
+Settings: Bear Form trained; native Defensives ON, normal AoE mode; bleed_immune OFF; keep usual Major/Minor/Require Toggle settings.
+
+Where: Your actual level; safe same-level solo Bear mobs, then a natural group of 3+ only if Roar and Swipe trained and safe; no forced threat or low health.
+
+- 2 min: confirm exact import and settings; safe solo low-Rage pull.
+- 4 min: observe legal Primal Bite/Lacerate/Maul and the next three actual actions; pooling is allowed.
+- 4 min: if naturally eligible, observe early Roar and follow-on Swipe in group; otherwise record Unclear for this branch.
+
+Watch:
+- No repeated unusable spender or form loop; actual next-swing Maul, not just queued icon.
+- Early Roar only with observed eligibility and reserve; actual debuff and legal continuation.
+- Barkskin only when trained/eligible; do not turn off needed protection.
+
+Snapshot: Capture /hek snap at refused/stuck spender, missing eligible Roar or unexpected repeat, or one representative eligible pull if successful.
+
+Comparison: Current itself; no new Candidate or superiority claim. Optional comparable shipped pull only if time/safe.
+
+Result (one update to this role's `weekly_live.slots[].result`): Pass / Fail / Unclear; date, setup, notes, actual actions, comparison, tested/untested, snap text. Do not infer pass from recommendation only.
+
+## 2. BM v1.6 — range-guard Draft
+
+Import: [roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.6_Draft.txt](../roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.6_Draft.txt)
+SHA-256: `d4947a366840f8ab9b4157438e0cf1e0606879606eed40af0fd12885c88de003`
+Comparator: [roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt](../roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt), `718182dca05bbb926652a8b824127a212651bcbdf930d820c5afd726b613aae5`.
+
+Settings: Healthy permanent pet, trained Wing Clip and Summon Hawk where available; Major OFF for safe range test, Defensives normal, usual AoE/Require Toggle. No required specialisation setting.
+
+Where: Actual level; safe solo mobs, >=12 yards then 6–8 and <=5 yards if safe, no deliberately dead pet; skip any unlearned branch.
+
+- 2 min: save v1.4 profile, import v1.6 separately, verify SHA/pack.
+- 4 min: compare v1.4 and v1.6 on matched safe ranged pulls and the 6–8-yard transition.
+- 4 min: test close learned melee, then return to range; note actual next three actions and natural low Mana if reached.
+
+Watch:
+- At >=12yd continue real ranged attacks; do not enter melee when learned Wing Clip reports out of range.
+- At 6–8yd legal affordable Hawk when learned, in range and below cap; justified no action if no eligible spell. No repeated refused melee.
+- At <=5yd retain learned melee progression; no unwanted pet-recovery repeat.
+
+Snapshot: Capture /hek snap while contradictory range/stuck melee icon is visible, or one representative range transition; record actual casts, pet state and distance.
+
+Comparison: Compare exact v1.4 if safe, shipped only if time allows; untested partial API-loss condition is Unclear, not a manufactured fault.
+
+Result (one update to this role's `weekly_live.slots[].result`): Pass / Fail / Unclear; date, setup, notes, actual actions, comparison, tested/untested, snap text. Do not infer pass from recommendation only.
+
+## 3. Feral v1.8 — Current retest (no active Draft)
+
+Import: [roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorking.txt](../roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorking.txt)
+SHA-256: `1b2bbc4ac66458d3ff6b5667dab02d25c2177c49e89c285862521f44876429db`
+Comparator: [roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorking.txt](../roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorking.txt), `1b2bbc4ac66458d3ff6b5667dab02d25c2177c49e89c285862521f44876429db`.
+
+Settings: Cat Form if trained, ordinary levelling talents; Defensives ON, normal Major/Minor/AoE and Require Toggle settings; bleed_immune OFF.
+
+Where: Actual level; safe same-level solo mobs in Cat, natural Prowl if trained. No forced low HP or hard-to-reach rear position.
+
+- 2 min: verify exact import and Cat/Prowl availability.
+- 4 min: ordinary stealth/open-world pulls; confirm opener and legal builders/follow-ons.
+- 4 min: longer safe target if available; observe Rip at >=4 CP and Bite conditions only when actually met.
+
+Watch:
+- Learned/in-range opener, no stuck rear-only action or repeated form change.
+- Legal builders and finishers; energy pooling is not failure.
+- Safe Barkskin when trained and eligible; defer low-health or group branch if not naturally observed.
+
+Snapshot: /hek snap when opener, energy, CP or finisher is repeatedly unusable; otherwise capture representative pull and actual actions.
+
+Comparison: Current retest; no new Candidate, no short-target TTD hypothesis presented as implemented.
+
+Result (one update to this role's `weekly_live.slots[].result`): Pass / Fail / Unclear; date, setup, notes, actual actions, comparison, tested/untested, snap text. Do not infer pass from recommendation only.
+
+## 4. Protection Paladin v1.1 — Holy Shield upkeep Draft
+
+Import: [roles/Paladin/Candidates/APL_Paladin_Protection_v1.1_Draft.txt](../roles/Paladin/Candidates/APL_Paladin_Protection_v1.1_Draft.txt)
+SHA-256: `4d6e30ad15f9c2a51b0722988f893ae7d1e3724035526348b5765c56b27a873d`
+Comparator: [roles/Paladin/Current/APL_Paladin_Protection_Tank_v1.0_Draft.txt](../roles/Paladin/Current/APL_Paladin_Protection_Tank_v1.0_Draft.txt), `8f1ba35a46634b615ce42d3983a6ace740da499bd96cb91b5470a850159a9690`.
+
+Settings: Trained Holy Shield, shield equipped; usual seals, talents, native toggles and Require Toggle. Only on safe ordinary mobs, optionally compare Defensives OFF; keep needed protection ON for difficult fights.
+
+Where: Actual level with Holy Shield learned; safe solo long pull (>=10s) or naturally grouped/2+ mobs if safe. Do not force a dangerous encounter.
+
+- 2 min: save prior playable profile, import Draft and verify shield/talents/settings.
+- 4 min: matched safe pulls with prior profile or exact Current if safe; observe Holy Shield eligibility and actual aura.
+- 4 min: repeat on Draft with normal toggles; safe optional Defensives OFF comparison only if needed; record follow-ons and Mana.
+
+Watch:
+- Routine Holy Shield on eligible threat/aggro, missing aura, affordable cost and group/2+/boss/10s guard; no duplicate while active.
+- Legal Holy Strike/Judgement/filler progression and no repeated unaffordable Holy Shield.
+- If Shield Specialisation rank2 and actual blocks observed, record Mana trend without asserting damage, TPS or survival gain.
+
+Snapshot: /hek snap when Holy Shield is eligible but missing, repeats while active, or obstructs affordable follow-ons; capture actual block/aura if visible.
+
+Comparison: Exact Current v1.0 is development reference, not proven rollback. Prior playable profile/shipped safer if uncertain; compare only matched safe pulls.
+
+Result (one update to this role's `weekly_live.slots[].result`): Pass / Fail / Unclear; date, setup, notes, actual actions, comparison, tested/untested, snap text. Do not infer pass from recommendation only.
+
+## Record and next week
+
+Owner may submit one slot.result object at a time with exact role/path/hash/session. Pass flags Draft for owner designation review only (not Approved); Fail parks failed Draft with snap and exact repro next task, retain all bytes; Unclear/deferred remains waiting; Current retests never imply new selection. Missing setup/evidence => Unclear. Maintain separate independent session records if repeated; no overwrite/delete historical evidence.
+
+Before each Saturday UK, review actual owner results and current pin/catalogue on demand; choose Guardian/BM then Feral if Draft exists, else optional Current retest; oldest eligible untested other-role Draft (verify exact history and native compatibility). Max4, each <=10min; never create a Draft just for testing; one waiting per role except defect. Archive previous weekly record in state history without removing evidence. If actual toon/level/ability unavailable, defer. No new schedule.
+
+All prior acceptance criteria remain: two independent applicable sessions and fair shipped AND working comparison for future full validation/approval; only owner designates. A 10-minute screen is not approval; defer untested contexts. See [state.json](knowledge/state.json) for structured fill-in records and [validation policy](VALIDATION_POLICY.md).
+
+---
+
+## Historical detailed checklist (5 December, v0.12.1; retained verbatim)
+
 # P0 live acceptance — Guardian v1.8 / Beast Mastery v1.4
 
 5 December 2026 | protected main dc1c798b9c3e708a83b722fa5d2c7201beeb574f | released Hekili Forever v0.12.1, a4ca044512d7aacfdebca85cef617b1127115962. Independent review: clarify operational live evidence without weakening [validation policy](VALIDATION_POLICY.md). This is the active P0 checklist; [v0.11 guide](Tests_P0_LIVE_ACCEPTANCE_V011.md) is historical. Max three role test packs per Saturday; equal P0s first, optional Feral as third only if time. About 60–90 minutes per session, not an obligation to manufacture every encounter.

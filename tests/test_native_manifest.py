@@ -173,6 +173,28 @@ class NativeManifestTests(unittest.TestCase):
                 self.assertTrue(bm["bundle_path"].endswith("APL_Hunter_BeastMastery_DPS_v1.0_Draft.txt"))
                 self.assertFalse(any("BeastMastery_v1.1" in name for name in archive.namelist()))
 
+    def test_weekly_bundle_preserves_explicit_profiles_and_comparators(self) -> None:
+        import build_testing_bundle
+        import hashlib
+        from zipfile import ZipFile
+        plan = json.loads((ROOT / "docs/knowledge/state.json").read_text())["weekly_live"]
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "weekly.zip"
+            build_testing_bundle.build_weekly_bundle(output)
+            with ZipFile(output) as archive:
+                payload = json.loads(archive.read("manifest.json"))
+                self.assertEqual(len(payload["slots"]), len(plan["slots"]))
+                self.assertLessEqual(len(payload["slots"]), 4)
+                self.assertEqual(payload["release_pin"], plan["release_pin"])
+                for row, source in zip(payload["slots"], plan["slots"]):
+                    self.assertEqual(row["apl_file"], source["apl_file"])
+                    self.assertEqual(row["result"], source["result"])
+                    self.assertLessEqual(row["minutes"], 10)
+                    for label, exact in (("testing", source), ("comparators", source["comparator"])):
+                        data = archive.read(row[label + "_member"])
+                        self.assertEqual(hashlib.sha256(data).hexdigest(), exact["sha256"])
+                        self.assertEqual(data, (ROOT / exact["apl_file"]).read_bytes())
+
     def test_current_only_uses_exact_protected_paths_not_historical_or_candidate(self) -> None:
         pin = json.loads((ROOT / "docs/knowledge/engine/current-release.json").read_text())["release_tag"]
         entries, verified = manifest.build_manifest(ROOT, source_release=pin, current_only=True)
