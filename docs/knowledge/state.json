@@ -4,24 +4,22 @@
     "sha": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
   },
   "active": {
-    "id": "OWNER-PHASE-STEP5",
-    "role": "Project",
-    "goal": "Weekly exact-file live test bundle, max four ten-minute slots.",
+    "id": "OWNER-PHASE-STEP6",
+    "role": "Hunter_BeastMastery",
+    "goal": "Owner-review measurement decision memo only; define better and smallest faithful first experiment.",
     "pr": null,
-    "stage": "READY",
+    "stage": "NEEDS_OWNER",
     "attempts": 0,
-    "blocked_reason": null,
+    "blocked_reason": "needs_owner",
     "files": [
-      "docs/Tests_P0_LIVE_ACCEPTANCE_CURRENT.md",
-      "scripts/build_testing_bundle.py",
-      "docs/knowledge/state.json"
+      "docs/MEASUREMENT_DECISION.md"
     ],
     "on_demand": [
-      "catalogue/roles.json (relevant roles only)",
-      "docs/VALIDATION_POLICY.md"
+      "docs/Tests_P0_LIVE_ACCEPTANCE_CURRENT.md",
+      "docs/Tests_BM_HHA_v100.md"
     ],
-    "done_when": "Four or fewer exact-hash live slots, each <=10 minutes and one-record result template, package under existing builder and verify in CI.",
-    "next_action": "Verify Step5 exact-head CI and merge; then prepare Step6 owner-reviewed measurement memo, build nothing."
+    "done_when": "Owner reviews proposed measurement contract, outcomes, options and done_when; no measurement implementation before approval.",
+    "next_action": "Review the open Step6 measurement memo PR; obtain explicit owner acceptance of the actual proposal before implementing any measurement experiment."
   },
   "queue": [
     {
@@ -113,13 +111,34 @@
       "done_when": "Owner reviews the <=8KB rules card and complete old-rule mapping before merge.",
       "next_action": "Verify exact head CI and obtain explicit owner approval; do not self-merge. After owner-approved merge, proceed Step5.",
       "outcome": "Owner approved; #212 corrected d267f97 validator47697449951 success; merged 3cc0917a53b2724dd2a39323ea8c7ecdf843d689; original AGENTS exact blob345b47c, 8117-byte rules card."
+    },
+    {
+      "id": "OWNER-PHASE-STEP5",
+      "role": "Project",
+      "goal": "Weekly exact-file live test bundle, max four ten-minute slots.",
+      "pr": 213,
+      "stage": "COMPLETED",
+      "attempts": 0,
+      "blocked_reason": null,
+      "files": [
+        "docs/Tests_P0_LIVE_ACCEPTANCE_CURRENT.md",
+        "scripts/build_testing_bundle.py",
+        "docs/knowledge/state.json"
+      ],
+      "on_demand": [
+        "catalogue/roles.json (relevant roles only)",
+        "docs/VALIDATION_POLICY.md"
+      ],
+      "done_when": "Four or fewer exact-hash live slots, each <=10 minutes and one-record result template, package under existing builder and verify in CI.",
+      "next_action": "Use weekly bundle for scoped live evidence; no selection.",
+      "outcome": "Exact df3401e4e37e20123abb150bebbfd089dfcf4dc1 validator47697914332 and Current47697914507 green; actual job logs inspected, 158 unit tests, BM200/Guardian16/Feral10, eligible portfolio22 pass/Ret1 blocked; merged 7546da58e01c5d6d4cf897beb5456616c6a0f211."
     }
   ],
   "phase": {
     "directive": "Owner next phase, 6 Dec 2026",
-    "step": 5,
-    "stage": "WEEKLY_BUNDLE_PREPARED",
-    "next": "Exact-head Step5 CI then routine merge; Step6 memo only with explicit owner gate."
+    "step": 6,
+    "stage": "OWNER_REVIEW",
+    "next": "Owner review of docs/MEASUREMENT_DECISION.md; no measurement build or experiment until explicit approval."
   },
   "run_rules": {
     "startup": [
