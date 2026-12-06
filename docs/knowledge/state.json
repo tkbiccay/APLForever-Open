@@ -1,0 +1,57 @@
+{
+  "main_sha_seen": "adc617682564bf7f65ecd105d89f5f3307b4c9b4",
+  "release_pin": {
+    "tag": "v1.0.0",
+    "sha": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
+  },
+  "active": {
+    "id": "BM-HHA-V100",
+    "role": "Hunter_BeastMastery",
+    "goal": "Compare released shipped hha sequence with direct Hawk cap in exact v1.4 and v1.6; retain or publish a new unselected full candidate only with evidence.",
+    "files": [
+      "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt",
+      "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.6_Draft.txt",
+      "docs/knowledge/engine/v100-release-review.md",
+      "docs/Tests_Cosmos_BM_Mana_Progression_v0121.md",
+      "catalogue/roles.json",
+      "scripts/validate_repository.py",
+      "zmsl/hekili@0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d:src/Hekili_Hunter/APLs/Beast Mastery Turret (wowsims.com).simc",
+      "zmsl/hekili@0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d:src/Hekili_Hunter/Hunter.lua",
+      "experiments/native/aplforever_bm_hha_v100_spec.lua",
+      ".github/workflows/bm-hha-v100.yml"
+    ],
+    "done_when": "Exact-head required CI and native comparison reviewed: accepted ordering, actual follow-ons, shared-CD timing, Mana and safety establish a useful player-facing delta or evidence-backed retain/reject; actual Hawk uptime/damage Not Comparable without faithful evidence; no automatic selection.",
+    "stage": "PR_OPEN",
+    "attempts": 0,
+    "pr": 208,
+    "next_action": "Read #208 exact-head native job output, classify any failed gate and compare the four arms before deciding whether to retain v1.6 or refine a full candidate.",
+    "outcome": "Draft #208 at 09cf51b8cedadd79e9256c4e92c3cb0b1f31ea2e contains independent executable spec and pinned workflow; 36 planned worlds, no local execution or measured result. Model lacks independent Hawk lifecycle/guardian damage, so actual Hawk uptime and damage are Not Comparable."
+  },
+  "queue": [
+    {
+      "id": "GUARDIAN-BLEED-V100",
+      "role": "Druid_Guardian",
+      "goal": "Optional bleed_immune default-OFF, verify OFF parity and ON legal fallback; resume existing PR #206 rather than duplicate.",
+      "blocked_by": []
+    },
+    {
+      "id": "FERAL-TTD-V100",
+      "role": "Druid_Feral",
+      "goal": "Evaluate target-specific TTD cutoff against exact working v1.8 and shipped.",
+      "blocked_by": []
+    },
+    {
+      "id": "LIFECYCLE-ONE",
+      "role": "Warlock_Affliction / Warrior_Arms / Warrior_Fury",
+      "goal": "One evidence-specific retain/reject decision for a standalone candidate.",
+      "blocked_by": []
+    }
+  ],
+  "parked": [
+    {
+      "id": "RET-ROLLBACK-V100",
+      "reason": "Ret v1.0 replacement requires explicit owner designation.",
+      "review_trigger": "Owner designates a replacement."
+    }
+  ]
+}
