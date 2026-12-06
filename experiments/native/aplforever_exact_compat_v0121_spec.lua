@@ -6,12 +6,14 @@ local root=assert(os.getenv("APLFOREVER_ROOT"))
 local manifest=assert(dofile(assert(os.getenv("APLFOREVER_NATIVE_MANIFEST"))))
 local sourceRelease=assert(os.getenv("APLFOREVER_SOURCE_RELEASE"))
 local currentOnly=os.getenv("APLFOREVER_CURRENT_ONLY")=="1"
+local releaseAudit=os.getenv("APLFOREVER_RELEASE_AUDIT")=="1"
+if releaseAudit then assert.are.equal("v1.0.0",sourceRelease) end
 if currentOnly then
     assert.is_truthy(sourceRelease:match("^v%d+%.%d+%.%d+$"))
     assert.are.equal(23,#manifest,"one exact Current per Supported role")
     for _,row in ipairs(manifest) do assert.is_truthy(row.apl_file:find("/Current/",1,true)) end
 else
-    assert.are.equal("v0.12.1",sourceRelease)
+    assert.is_truthy(sourceRelease:match("^v%d+%.%d+%.%d+$"))
 end
 local worlds={
     Druid=require("Forever.helpers.druid_loop_world"),
@@ -115,12 +117,18 @@ describe("v0.12.1 exact protected/latest compatibility diagnostic",function()
                 unexpected[#unexpected+1]=key..": harness/engine exception "..tostring(result)
             else
                 guardDebt=guardDebt+result.guardDebt
-                local isRet=r.apl_file=="roles/Paladin/Current/APL_Paladin_Retribution_DPS_v1.0_Draft.txt"
+                local isRet=r.apl_name=="Paladin_Retribution"
+                    and r.apl_file=="roles/Paladin/Current/APL_Paladin_Retribution_DPS_v1.0_Draft.txt"
                     and r.sha256=="dcbfa7e6c9ba4d34d40c3d464652917c47b240c4743ace3f2ba89595f693a3aa"
                 local hasFailure=result.compiler>0 or result.rejects>0 or result.inactive>0
-                -- Only the independently reproduced, exact v0.12.1 Ret error
-                -- set is a known BLOCKED import. Future pins must be assessed anew.
-                if isRet and sourceRelease=="v0.12.1" and (not currentOnly or hasFailure) then
+                if isRet and not hasFailure then
+                    print("BLOCKED-RESOLVED",sourceRelease,r.apl_name,r.apl_file,r.sha256,"exact import CLEAN; reassess catalogue, no automatic selection")
+                end
+                -- Exact independent reproductions: v0.12.1 run47510475916;
+                -- v1.0.0 run47678855122 and 47678854857. BLOCKED, never CLEAN.
+                -- Other releases and any changed error set must fail closed.
+                local reproducedPin=sourceRelease=="v0.12.1" or sourceRelease=="v1.0.0"
+                if isRet and reproducedPin and (not currentOnly or hasFailure) then
                     local exact=result.compiler==2 and result.rejects==1 and result.inactive==0
                       and result.rejectDetails[1]:find("Line 1: Unsupported action 'blessing_of_might'.",1,true)
                       and result.errors[1]:find("Unable to compile 'action.blessing_of_might.known'",1,true)
@@ -147,15 +155,15 @@ describe("v0.12.1 exact protected/latest compatibility diagnostic",function()
         assert.are.equal(23,n)
         print("EXACT_COMPAT_SUMMARY",n,#manifest,clean,known,#unexpected,guardDebt,"IMPORT_ONLY")
         for _,v in ipairs(unexpected) do print("EXACT_COMPAT_UNEXPECTED",v) end
-        if not currentOnly then
+        if not currentOnly and (sourceRelease=="v0.12.1" or releaseAudit) then
             assert.are.equal(1,known,"expected historical incompatibility must be independently confirmed")
         end
         assert.are.same({},unexpected,"additional exact profile incompatibility; diagnose, do not waive")
         assert.are.equal(#manifest,clean+known)
-        if currentOnly then
+        if currentOnly or releaseAudit then
             local f=assert(io.open(assert(os.getenv("APLFOREVER_CURRENT_IMPORT_REPORT")),"w"))
             f:write(table.concat(report,"\n"),"\n");f:close()
-            print("CURRENT_IMPORT_SUMMARY",sourceRelease,"clean",clean,"blocked",known,"total",#manifest)
+            print(currentOnly and "CURRENT_IMPORT_SUMMARY" or "EXACT_RELEASE_IMPORT_SUMMARY",sourceRelease,"clean",clean,"blocked",known,"total",#manifest)
         end
     end)
 end)

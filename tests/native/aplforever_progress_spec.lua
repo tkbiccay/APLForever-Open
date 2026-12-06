@@ -339,32 +339,50 @@ describe("Warrior Protection unlock boundaries", function()
     end
 end)
 
+-- Preserve the originally diagnostic raw-count contract only at explicitly
+-- named historical pins. Unknown/missing/new releases are strict by default.
+-- v0.9.0: native-v090-compat.yml, historical progression suite.
+-- v0.12.1: #190 exact Current, historical measured contract.
+local historicalRawDiagnostic = { ["v0.9.0"] = true, ["v0.12.1"] = true }
+local function requireZeroRawRefusals(release)
+    return historicalRawDiagnostic[release] ~= true
+end
+
 describe("imported APLForever cast progression", function()
+    assert.is_true(requireZeroRawRefusals("v1.0.0"))
+    assert.is_true(requireZeroRawRefusals("v1.0.1"))
+    assert.is_true(requireZeroRawRefusals("v2.0.0"))
+    assert.is_true(requireZeroRawRefusals(nil))
+    assert.is_false(requireZeroRawRefusals("v0.9.0"))
+    assert.is_false(requireZeroRawRefusals("v0.12.1"))
     local status={}
-    if os.getenv("APLFOREVER_CURRENT_ONLY")=="1" then
+    if os.getenv("APLFOREVER_CURRENT_ONLY")=="1" or os.getenv("APLFOREVER_RELEASE_AUDIT")=="1" then
         local report=assert(io.open(assert(os.getenv("APLFOREVER_CURRENT_IMPORT_REPORT")),"r"))
         local count=0
         for line in report:lines() do
             local name,path,sha,result=line:match("^([^\t]+)\t([^\t]+)\t([^\t]+)\t([^\t]+)$")
-            assert(name and not status[name],"invalid or duplicate Current import result")
+            assert(name and not status[path],"invalid or duplicate exact import path")
             assert(result=="CLEAN" or result=="BLOCKED","unexpected import result")
-            status[name]={path=path,sha=sha,result=result};count=count+1
+            status[path]={name=name,path=path,sha=sha,result=result};count=count+1
         end
         report:close()
-        assert.are.equal(#manifest,count,"every exact Current needs a fresh import result")
+        assert.are.equal(#manifest,count,"every exact profile needs a fresh import result")
         for _,entry in ipairs(manifest) do
-            local row=assert(status[entry.apl_name])
+            local row=assert(status[entry.apl_file])
+            assert.are.equal(entry.apl_name,row.name)
             assert.are.equal(entry.apl_file,row.path)
             assert.are.equal(entry.sha256,row.sha)
             if row.result=="BLOCKED" then
-                assert.are.equal("v0.12.1",os.getenv("APLFOREVER_SOURCE_RELEASE"))
+                local release=os.getenv("APLFOREVER_SOURCE_RELEASE")
+                assert.is_true(release=="v0.12.1" or release=="v1.0.0","unverified blocked release")
+                assert.are.equal("roles/Paladin/Current/APL_Paladin_Retribution_DPS_v1.0_Draft.txt",entry.apl_file)
                 assert.are.equal("Paladin_Retribution",entry.apl_name)
                 assert.are.equal("dcbfa7e6c9ba4d34d40c3d464652917c47b240c4743ace3f2ba89595f693a3aa",entry.sha256)
             end
         end
     end
     for _, entry in ipairs(manifest) do
-        if status[entry.apl_name] and status[entry.apl_name].result=="BLOCKED" then
+        if status[entry.apl_file] and status[entry.apl_file].result=="BLOCKED" then
             print("NATIVE_PROGRESS_BLOCKED",entry.apl_name,entry.apl_file,entry.sha256,"NOT RUN: exact import blocked")
             pending("blocked import: "..entry.apl_file)
         else
@@ -431,6 +449,9 @@ describe("imported APLForever cast progression", function()
                 entry.apl_name, entry.apl_file, run.presses, run.combat, run.attempts,
                 actual[1], actual[2], actual[3], run.errors, run.raises, entry.sha256,#actual,refused
             ))
+            if requireZeroRawRefusals(os.getenv("APLFOREVER_SOURCE_RELEASE")) then
+                assert.are.equal(0,refused,"raw refusal in strict release audit; classify before acceptance")
+            end
         end)
         end
     end

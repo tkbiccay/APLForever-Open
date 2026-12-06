@@ -1,25 +1,26 @@
 {
   "schema_version": 1,
   "upstream_repository": "zmsl/hekili",
-  "release_tag": "v0.12.1",
-  "release_commit": "a4ca044512d7aacfdebca85cef617b1127115962",
-  "published_at_utc": "2026-11-25",
-  "recorded_on": "2026-11-26",
-  "compatibility_status": "Partial / exact Current: 22 clean imports and combat smoke PASS; Ret v1.0 BLOCKED",
-  "compatibility_notes": "CurseForge published 25 Nov 2026 (day precision; tag commit 21:05:03 UTC, not assumed publication time). Exact tested head f892fe4bd1e4f3be92b19a077b966c2e0aa17576, native run 45908071181 job 140209545129. Legacy selection: 31/31 clean compiler/reject/inactive checks across 23 roles (not exact protected Current; includes Ret v1.2 Candidate and historical pilot rows); all 53 catalogue hashes verified. Old Feral three and Arms one health compiler errors no longer reproduced without exemptions. Four self-health guard review lines remain (Feral Current Barkskin, Frenzied Regeneration, Nature's Grasp; Arms Current precombat Bloodrage). Generic trinket warnings retained. Import/compile only; no current-release cast progression, health/TTD decision correctness, live proof or Approval. P0 Guardian/BM native combat next. 28 Nov #114 merged after corrected 27/27 native PASS 46119049582, all 25 checks green; actual Guardian/BM source worlds and separate defensive display, permanent pet recovery and live damage/mitigation remain unproven. At 5 Dec, PR #190 head 9d76d5d6500325879ade3aa9eb0883a7c0cbba22 run 47510475916: 22/23 exact protected imports CLEAN, 1 BLOCKED (Ret v1.0 SHA dcbfa7e6c9ba4d34d40c3d464652917c47b240c4743ace3f2ba89595f693a3aa, unsupported blessing_of_might and two compiler errors); 22/22 eligible single-seed 25s combat smoke PASS, zero raw refusals/errors/raises; Ret progression NOT RUN. Guardian/BM/Feral lanes PASS. This is scoped evidence, not full fallback coverage or live approval.",
+  "release_tag": "v1.0.0",
+  "release_commit": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d",
+  "published_at_utc": "2026-12-05T23:08:35Z",
+  "recorded_on": "2026-12-06",
+  "compatibility_status": "Partial / 40/41 protected/latest imports clean; Ret v1.0 BLOCKED; BM 200/200, Guardian 16/16, Feral 10/10 native regression at a0f8b267; final gate pending",
+  "compatibility_notes": "Initial exact head 2cf10e0f713e4d7b6949d1fe5be46b501a71c120, native 47678855122 job146174918739: 40/41 clean, exact Ret v1.0 compiler=2,reject=1,inactive=0; all40 clean profiles completed25s seed30417 combat smoke with rawRefused/errors/raises0. Ret progression failed at import, NOT a combat result. Current 47678854857: BM200/200, Guardian16/16, Feral10/10; portfolio22/23 clean, same Ret failure. Both aggregate gates RED on exact known defect independently reproduced at new pin. Record precise v1.0.0 BLOCKED signature without waiving any new error; same-run path-keyed import results restrict progression to clean profiles, retain pending/blocked Ret and require strict raw0. No APL changes, live/overall compatibility or selection claim. Prior v0.12.1 exact Current 22 clean, 1 blocked; historical run47510475916, #202 postmerge47631070935. Earlier evidence preserved in main history and release ledger. Generic trinket warnings and one health guard review retained. New shipped WoWSims data a4bb3482dff9. Actual client build unverified. Reviewed head a0f8b267f7feb86563477191efc4965a538c92e4 independently verified all29 workflows success: exact release47680432228 (40 CLEAN / 1 BLOCKED, 40 successes/0 failures/0 errors/1 pending, all40 raw0), exact Current47680432361 (22 CLEAN/1 BLOCKED, 22 successes/0 failures/0 errors/1 pending, all22 raw0, P0 BM200/Guardian16/Feral10 native regressions), validator47680432250. Claude static review requested future-proof strict raw default, visible BLOCKED-RESOLVED marker and precise wording; implemented, fresh exact-head gate pending. Historical raw diagnostic allowlist only v0.9.0 and v0.12.1; unknown/missing/new release strict. Ret v1.0 remains immutable, unavailable as a usable protected APL on v1.0.0; no replacement designated, shipped Retribution priority available as a manual alternative. Catalogue Supported is role scope, not protected import compatibility. New WoWSims pin a4bb3482dff9ebdab523139459092800934b7d00. Pin remains in same Draft only if final exact-head regression and audit green; otherwise split evidence from pin. No live proof or Approved.",
   "latest_passing_historical_native_release": {
     "tag": "v0.9.0",
     "commit": "8f95f2ea0a45428554c1e938ed7357b870030514",
     "scope": "bounded source-native tests, not real gameplay"
   },
   "tracking_issue_numbers": [
+    203,
     112,
     26,
     14,
     15
   ],
   "draft_compatibility_pr": null,
-  "source_release_url": "https://www.curseforge.com/wow/addons/hekili-forever/files/9818487",
+  "source_release_url": "https://github.com/zmsl/hekili/releases/tag/v1.0.0",
   "historical_evidence_pins": [
     {
       "release_tag": "v0.10.0",
@@ -30,6 +31,11 @@
       "release_tag": "v0.11.0",
       "release_commit": "86b739cbc4e6afbcbc693c3790ee81197fc6234b",
       "scope": "Historical 23-role import (21 clean/2 known faults), bounded combat breadth through #30; not v0.12.1 proof"
+    },
+    {
+      "release_tag": "v0.12.1",
+      "release_commit": "a4ca044512d7aacfdebca85cef617b1127115962",
+      "scope": "Historical exact Current 22 clean / Ret v1.0 blocked; #202 postmerge Current 47631070935 PASS under old scoped contract, not v1.0.0 evidence."
     }
   ]
 }
