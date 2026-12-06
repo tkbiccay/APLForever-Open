@@ -1,0 +1,54 @@
+{
+  "main_sha_seen": "adc617682564bf7f65ecd105d89f5f3307b4c9b4",
+  "release_pin": {
+    "tag": "v1.0.0",
+    "sha": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
+  },
+  "active": {
+    "id": "BM-HHA-V100",
+    "role": "Hunter_BeastMastery",
+    "goal": "Compare released shipped hha sequence with direct Hawk cap in exact v1.4 and v1.6; retain or publish a new unselected full candidate only with evidence.",
+    "files": [
+      "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt",
+      "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.6_Draft.txt",
+      "docs/knowledge/engine/v100-release-review.md",
+      "docs/Tests_Cosmos_BM_Mana_Progression_v0121.md",
+      "catalogue/roles.json",
+      "scripts/validate_repository.py",
+      "zmsl/hekili@0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d:src/Hekili_Hunter/APLs/Beast Mastery Turret (wowsims.com).simc",
+      "zmsl/hekili@0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d:src/Hekili_Hunter/Hunter.lua"
+    ],
+    "done_when": "Matched native evidence for accepted Hawk/Arcane order, cap/expiry, shared cooldown, Mana, follow-on actions and refusals supports retain/reject or full standalone candidate; no synthetic damage claim; exact-head required CI green.",
+    "stage": "READY",
+    "attempts": 0,
+    "pr": null,
+    "next_action": "Read the pinned shipped hha sequence and existing BM Mana progression spec to design a matched direct-cap comparison."
+  },
+  "queue": [
+    {
+      "id": "GUARDIAN-BLEED-V100",
+      "role": "Druid_Guardian",
+      "goal": "Optional bleed_immune default-OFF, verify OFF parity and ON legal fallback; resume existing PR #206 rather than duplicate.",
+      "blocked_by": []
+    },
+    {
+      "id": "FERAL-TTD-V100",
+      "role": "Druid_Feral",
+      "goal": "Evaluate target-specific TTD cutoff against exact working v1.8 and shipped.",
+      "blocked_by": []
+    },
+    {
+      "id": "LIFECYCLE-ONE",
+      "role": "Warlock_Affliction / Warrior_Arms / Warrior_Fury",
+      "goal": "One evidence-specific retain/reject decision for a standalone candidate.",
+      "blocked_by": []
+    }
+  ],
+  "parked": [
+    {
+      "id": "RET-ROLLBACK-V100",
+      "reason": "Ret v1.0 replacement requires explicit owner designation.",
+      "review_trigger": "Owner designates a replacement."
+    }
+  ]
+}
