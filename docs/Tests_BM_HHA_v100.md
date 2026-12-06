@@ -1,0 +1,13 @@
+# BM v1.0.0 — HHA versus direct cap
+
+6 December 2026. Released Hekili `0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d`. Exact v1.4 `718182dca05bbb926652a8b824127a212651bcbdf930d820c5afd726b613aae5`, v1.6 `d4947a366840f8ab9b4157438e0cf1e0606879606eed40af0fd12885c88de003`; shipped and full v1.6-derived sequence insertion. [Exact measured head 09cf51b](https://github.com/tkbiccay/APLForever-Open/commit/09cf51b8cedadd79e9256c4e92c3cb0b1f31ea2e), [native job 146218336932](https://github.com/tkbiccay/APLForever-Open/actions/runs/47692622315/job/146218336932): independently inspected logs, 9/9 tests, 36 worlds, all raw refusals and pre-press shortages zero, Major OFF respected. Full Mana Major ON control passed. Three seeds 40111/40123/40127; 12yd, 25s short-full-off or 95s long-empty-off / long-full-on. No local execution.
+
+| Lane (three seeds combined) | Shipped actual offence | v1.4/v1.6 actual offence | Sequence actual offence | v1.6→sequence Hawk | v1.6→sequence Arcane |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Short full OFF | 28 | 28 | 26 | 8→9 | 6→3 |
+| Long empty OFF | 39 | 39 | 39 | 27→27 | 12→12 |
+| Long full ON | 83 | 84 | 85 | 26→31 | 21→15 |
+
+v1.4/v1.6 match all nine ranged lanes on reported metrics (not independent melee guard validation). Short full: sequence loses one actual offensive event on two seeds; long empty exact reported parity; long full sequence has +1 on seed40127 only and changes end Mana from 573.25→163.25 there, 121.25→105.5 on 40111, 253.625→352.875 on 40123. Same autos counts in each matched lane. Sequence insertion is not a pure reorder ablation; direct Hawk/Arcane fallbacks remain. More Hawk casts do not establish better uptime or damage: released model does not independently represent Hawk lifecycle or guardian damage, and hit amounts are unmeasured. Actual DPS, pet uptime and live performance Not Comparable. No coverage of low-kit, movement, or melee transitions in this experiment.
+
+**Decision: retain protected v1.4 and existing unselected v1.6; reject publication of the HHA insertion as a new revision on present evidence.** There is a real replicated change in accepted Hawk/Arcane ordering but mixed resource/short-pull trade-offs and no faithful outcome evidence to justify replacing the direct cap. Reopen only on faithful policy-equivalent Hawk outcome evidence or an independently reproducible player-facing defect. No upstream edit, selection, settings or protected-byte change. Final publication exact-head CI required; initial native green is not final-head proof. Next queued task Guardian #206; separate failed cancellation trace is not a BM finding.
