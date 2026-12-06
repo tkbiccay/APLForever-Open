@@ -8,8 +8,9 @@ from build_native_manifest import ROOT, build_manifest, write_lua_manifest, _com
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--source-release", default="v0.12.1", help="exact published source release")
     args = p.parse_args()
-    release = "v0.12.1"
+    release = args.source_release
     # Reuse the canonical all-hash validation; do not change its historical selection.
     _, verified = build_manifest(source_release=release)
     roles = [r for r in json.loads((ROOT / "catalogue/roles.json").read_text(encoding="utf-8-sig"))["roles"]

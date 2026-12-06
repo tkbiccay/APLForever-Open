@@ -11,7 +11,7 @@ if currentOnly then
     assert.are.equal(23,#manifest,"one exact Current per Supported role")
     for _,row in ipairs(manifest) do assert.is_truthy(row.apl_file:find("/Current/",1,true)) end
 else
-    assert.are.equal("v0.12.1",sourceRelease)
+    assert.is_truthy(sourceRelease:match("^v%d+%.%d+%.%d+$"))
 end
 local worlds={
     Druid=require("Forever.helpers.druid_loop_world"),
@@ -147,7 +147,7 @@ describe("v0.12.1 exact protected/latest compatibility diagnostic",function()
         assert.are.equal(23,n)
         print("EXACT_COMPAT_SUMMARY",n,#manifest,clean,known,#unexpected,guardDebt,"IMPORT_ONLY")
         for _,v in ipairs(unexpected) do print("EXACT_COMPAT_UNEXPECTED",v) end
-        if not currentOnly then
+        if not currentOnly and sourceRelease=="v0.12.1" then
             assert.are.equal(1,known,"expected historical incompatibility must be independently confirmed")
         end
         assert.are.same({},unexpected,"additional exact profile incompatibility; diagnose, do not waive")

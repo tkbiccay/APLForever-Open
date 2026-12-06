@@ -431,6 +431,9 @@ describe("imported APLForever cast progression", function()
                 entry.apl_name, entry.apl_file, run.presses, run.combat, run.attempts,
                 actual[1], actual[2], actual[3], run.errors, run.raises, entry.sha256,#actual,refused
             ))
+            if os.getenv("APLFOREVER_RELEASE_AUDIT")=="1" then
+                assert.are.equal(0,refused,"raw refusal in new-release audit; classify before acceptance")
+            end
         end)
         end
     end
