@@ -1,2 +1,5 @@
 utc_time,agent,task_id,stage_before,stage_after,pr,outcome
 2026-12-06T19:37:46Z,ChatGPT,BM-HHA-V100,READY,PR_OPEN,208,"Independent native spec and pinned CI opened; 36 planned worlds; no measured result"
+2026-12-06,ChatGPT,BM-HHA-V100,PR_OPEN,RETAINED,208,"Exact724586f all3 CI; 9/9 36 worlds; mixed outcomes, retain v1.4/v1.6; merged"
+2026-12-06,ChatGPT,GUARDIAN-BLEED-V100,CI_RED,PR_OPEN,206,"Claude advice adopted; causal trace confirmed competing spends; one-clause fallback mitigation, original red control and strict gates retained; fresh CI pending"
+2026-12-06T20:10:48Z,ChatGPT,OWNER-PHASE-STEP1,READY,PR_OPEN,,"Reconcile task checkpoint to live Guardian #206 and already merged BM #208; no APL changes"

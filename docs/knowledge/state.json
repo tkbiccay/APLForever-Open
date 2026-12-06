@@ -1,57 +1,83 @@
 {
-  "main_sha_seen": "adc617682564bf7f65ecd105d89f5f3307b4c9b4",
   "release_pin": {
     "tag": "v1.0.0",
     "sha": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
   },
   "active": {
-    "id": "BM-HHA-V100",
-    "role": "Hunter_BeastMastery",
-    "goal": "Compare released shipped hha sequence with direct Hawk cap in exact v1.4 and v1.6; retain or publish a new unselected full candidate only with evidence.",
+    "id": "GUARDIAN-BLEED-V100",
+    "role": "Druid_Guardian",
+    "goal": "Optional bleed_immune default-OFF, verify OFF parity and ON legal fallback; resume existing PR #206 rather than duplicate.",
     "files": [
-      "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt",
-      "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.6_Draft.txt",
-      "docs/knowledge/engine/v100-release-review.md",
-      "docs/Tests_Cosmos_BM_Mana_Progression_v0121.md",
-      "catalogue/roles.json",
-      "scripts/validate_repository.py",
-      "zmsl/hekili@0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d:src/Hekili_Hunter/APLs/Beast Mastery Turret (wowsims.com).simc",
-      "zmsl/hekili@0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d:src/Hekili_Hunter/Hunter.lua",
-      "experiments/native/aplforever_bm_hha_v100_spec.lua",
-      ".github/workflows/bm-hha-v100.yml"
+      "experiments/native/aplforever_guardian_bleed_intent_v100_spec.lua",
+      "docs/Tests_Guardian_Bleed_Intent_v100.md",
+      "roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt"
     ],
-    "done_when": "Exact-head required CI and native comparison reviewed: accepted ordering, actual follow-ons, shared-CD timing, Mana and safety establish a useful player-facing delta or evidence-backed retain/reject; actual Hawk uptime/damage Not Comparable without faithful evidence; no automatic selection.",
+    "on_demand": [
+      ".github/workflows/guardian-bleed-intent-v100.yml",
+      "docs/knowledge/engine/v100-release-review.md",
+      "zmsl/hekili@0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d:src/Hekili_Druid/Druid.lua#L265-L312",
+      "catalogue/roles.json (Guardian role only)"
+    ],
+    "done_when": "Mitigation arm: cancels no higher than current in all 3 seeds, raw 0, short 0, OFF parity exact; retain/store decision recorded.",
     "stage": "PR_OPEN",
-    "attempts": 0,
-    "pr": 208,
-    "next_action": "Read #208 exact-head native job output, classify any failed gate and compare the four arms before deciding whether to retain v1.6 or refine a full candidate.",
-    "outcome": "Draft #208 at 09cf51b8cedadd79e9256c4e92c3cb0b1f31ea2e contains independent executable spec and pinned workflow; 36 planned worlds, no local execution or measured result. Model lacks independent Hawk lifecycle/guardian damage, so actual Hawk uptime and damage are Not Comparable."
+    "attempts": 1,
+    "pr": 206,
+    "blocked_reason": null,
+    "escalation": {
+      "asked": true,
+      "answered": true,
+      "scope": "Claude review e18314e: forecast hypothesis; one-clause mitigation"
+    },
+    "next_action": "Step 2 run rules, then inspect #206 exact mitigation CI and diagnostic rows, preserving red control; require no worse early Roar coverage as well as done_when before deciding store/retain.",
+    "outcome": "Initial and causal runs15/16; explicit setting works, extra Maul cancel from two15-Rage spends; forecast floor34.25 vs actual23.5. Test one-clause mitigation only, original red control preserved. Owner directive six-step next phase, 6 December; existing diagnostic and mitigation branch predates directive."
   },
   "queue": [
-    {
-      "id": "GUARDIAN-BLEED-V100",
-      "role": "Druid_Guardian",
-      "goal": "Optional bleed_immune default-OFF, verify OFF parity and ON legal fallback; resume existing PR #206 rather than duplicate.",
-      "blocked_by": []
-    },
     {
       "id": "FERAL-TTD-V100",
       "role": "Druid_Feral",
       "goal": "Evaluate target-specific TTD cutoff against exact working v1.8 and shipped.",
-      "blocked_by": []
+      "blocked_by": [],
+      "stage": "READY",
+      "attempts": 0,
+      "pr": null,
+      "blocked_reason": null
     },
     {
       "id": "LIFECYCLE-ONE",
       "role": "Warlock_Affliction / Warrior_Arms / Warrior_Fury",
       "goal": "One evidence-specific retain/reject decision for a standalone candidate.",
-      "blocked_by": []
+      "blocked_by": [],
+      "stage": "READY",
+      "attempts": 0,
+      "pr": null,
+      "blocked_reason": null
     }
   ],
   "parked": [
     {
       "id": "RET-ROLLBACK-V100",
       "reason": "Ret v1.0 replacement requires explicit owner designation.",
-      "review_trigger": "Owner designates a replacement."
+      "review_trigger": "Owner designates a replacement.",
+      "pr": null,
+      "stage": "PARKED",
+      "attempts": 0,
+      "blocked_reason": "needs_owner"
+    },
+    {
+      "id": "BM-HHA-V100",
+      "role": "Hunter_BeastMastery",
+      "pr": 208,
+      "stage": "RETAINED",
+      "attempts": 0,
+      "reason": "HHA insertion rejected on mixed short/long/Mana evidence, no faithful damage/uptime advantage. Protected1.4 and sole1.6 unchanged. Exact724586f all3 success, merged 785c627e2af36abaecb3e31e6913d451eb510751",
+      "review_trigger": "Faithful policy-equivalent Hawk outcome evidence or independently reproduced player-facing defect.",
+      "blocked_reason": null
     }
-  ]
+  ],
+  "phase": {
+    "directive": "Owner next phase, 6 Dec 2026",
+    "step": 1,
+    "stage": "STATE_FIXED",
+    "next": "Step 2 run rules after exact-head Step 1 merge; Steps 4 and 6 require owner review."
+  }
 }
