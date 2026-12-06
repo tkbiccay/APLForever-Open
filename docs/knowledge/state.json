@@ -4,38 +4,25 @@
     "sha": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
   },
   "active": {
-    "id": "FERAL-TTD-V100",
-    "role": "Druid_Feral",
-    "goal": "Evaluate target-specific TTD cutoff against exact working v1.8 and shipped.",
+    "id": "LIFECYCLE-ONE",
+    "role": "Warlock_Affliction / Warrior_Arms / Warrior_Fury",
+    "goal": "One evidence-specific retain/reject decision for a standalone candidate.",
     "blocked_by": [],
     "stage": "READY",
     "attempts": 0,
     "pr": null,
     "blocked_reason": null,
     "files": [
-      "roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorking.txt",
-      "docs/knowledge/engine/v100-release-review.md"
+      "catalogue/roles.json"
     ],
     "on_demand": [
-      "Issue #192 and PR #196 negative evidence",
-      "catalogue/roles.json (Feral only)",
-      "pinned released target-specific estimator and shipped Feral pack"
+      "Role-specific candidate and protected paths",
+      "Existing exact release results and prior lifecycle evidence"
     ],
-    "done_when": "Verify target-specific TTD availability and fallback at pinned release; compare distinct estimator-based hypothesis against exact working and shipped under matched legal scenarios, or record evidence-backed retain/block without a new Draft.",
-    "next_action": "After PR214 exact-head green merge, audit issue #192 and prior #196 before any new Feral implementation; verify estimator observability and independent holdouts."
+    "done_when": "For one of Affliction/Arms/Fury, compare exact active alternatives against protected and shipped; record one scoped retain/reject or independently verified candidate decision without altering protected/archive or selection.",
+    "next_action": "Select one underserved role based on actual competing Drafts and available evidence; reuse exact native results before any new experiment."
   },
-  "queue": [
-    {
-      "id": "LIFECYCLE-ONE",
-      "role": "Warlock_Affliction / Warrior_Arms / Warrior_Fury",
-      "goal": "One evidence-specific retain/reject decision for a standalone candidate.",
-      "blocked_by": [],
-      "stage": "READY",
-      "attempts": 0,
-      "pr": null,
-      "blocked_reason": null
-    }
-  ],
+  "queue": [],
   "parked": [
     {
       "id": "RET-ROLLBACK-V100",
@@ -154,6 +141,29 @@
       "blocked_reason": "needs_owner",
       "reason": "Approved measurement contract requires naturally observed matched live evidence; no simulator construction.",
       "review_trigger": "Owner submits exact-file paired BM v1.4/v1.6 and shipped when comparable observations through the existing weekly slot."
+    },
+    {
+      "id": "FERAL-TTD-V100",
+      "role": "Druid_Feral",
+      "goal": "Evaluate target-specific TTD cutoff against exact working v1.8 and shipped.",
+      "blocked_by": [],
+      "stage": "PARKED",
+      "attempts": 0,
+      "pr": null,
+      "blocked_reason": null,
+      "files": [
+        "roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorking.txt",
+        "docs/knowledge/engine/v100-release-review.md"
+      ],
+      "on_demand": [
+        "Issue #192 and PR #196 negative evidence",
+        "catalogue/roles.json (Feral only)",
+        "pinned released target-specific estimator and shipped Feral pack"
+      ],
+      "done_when": "Verify target-specific TTD availability and fallback at pinned release; compare distinct estimator-based hypothesis against exact working and shipped under matched legal scenarios, or record evidence-backed retain/block without a new Draft.",
+      "next_action": "Retain exact v1.8; no repeated Bite experiment or isolated blanket bleed cutoff.",
+      "reason": "F0: v1.0.0 State.lua 3442–3456 confirms own-target known estimate vs longest-fight/cycled proxy and unknown3600; shipped Feral uses target.time_to_die for Rake>3/Rip>=8. Exact v1.8 L24/26/39–41 Rake also enables Faerie Fire and Major; suppressing it alone holds those downstream actions. L31–34/45–46 Rip suppression can strand five CP when Bite's other guards fail. WoWSims pinned rake.go includes direct hit, landed CP and dynamic periodic damage; released native druid_loop_world.lua L41–45/202–215 omits Rake/Rip ticks and fixed Bite damage, so cannot rank short-bleed trade-offs. Prior #196 two Bite arms remain retired. No new native run or candidate; not a disproof of guarded Rake/Rip redesign.",
+      "review_trigger": "Natural matched live short-target pulls showing avoidable bleed investment, stranded CP or recovery delay, or demonstrated policy-equivalent released outcome model; independently test guard and all affected follow-ons before candidate."
     }
   ],
   "phase": {
