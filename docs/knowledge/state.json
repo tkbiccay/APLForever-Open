@@ -4,36 +4,27 @@
     "sha": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
   },
   "active": {
-    "id": "OWNER-PHASE-STEP5",
-    "role": "Project",
-    "goal": "Weekly exact-file live test bundle, max four ten-minute slots.",
-    "pr": null,
+    "id": "FERAL-TTD-V100",
+    "role": "Druid_Feral",
+    "goal": "Evaluate target-specific TTD cutoff against exact working v1.8 and shipped.",
+    "blocked_by": [],
     "stage": "READY",
     "attempts": 0,
+    "pr": null,
     "blocked_reason": null,
     "files": [
-      "docs/Tests_P0_LIVE_ACCEPTANCE_CURRENT.md",
-      "scripts/build_testing_bundle.py",
-      "docs/knowledge/state.json"
+      "roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorking.txt",
+      "docs/knowledge/engine/v100-release-review.md"
     ],
     "on_demand": [
-      "catalogue/roles.json (relevant roles only)",
-      "docs/VALIDATION_POLICY.md"
+      "Issue #192 and PR #196 negative evidence",
+      "catalogue/roles.json (Feral only)",
+      "pinned released target-specific estimator and shipped Feral pack"
     ],
-    "done_when": "Four or fewer exact-hash live slots, each <=10 minutes and one-record result template, package under existing builder and verify in CI.",
-    "next_action": "Verify Step5 exact-head CI and merge; then prepare Step6 owner-reviewed measurement memo, build nothing."
+    "done_when": "Verify target-specific TTD availability and fallback at pinned release; compare distinct estimator-based hypothesis against exact working and shipped under matched legal scenarios, or record evidence-backed retain/block without a new Draft.",
+    "next_action": "After PR214 exact-head green merge, audit issue #192 and prior #196 before any new Feral implementation; verify estimator observability and independent holdouts."
   },
   "queue": [
-    {
-      "id": "FERAL-TTD-V100",
-      "role": "Druid_Feral",
-      "goal": "Evaluate target-specific TTD cutoff against exact working v1.8 and shipped.",
-      "blocked_by": [],
-      "stage": "READY",
-      "attempts": 0,
-      "pr": null,
-      "blocked_reason": null
-    },
     {
       "id": "LIFECYCLE-ONE",
       "role": "Warlock_Affliction / Warrior_Arms / Warrior_Fury",
@@ -113,13 +104,63 @@
       "done_when": "Owner reviews the <=8KB rules card and complete old-rule mapping before merge.",
       "next_action": "Verify exact head CI and obtain explicit owner approval; do not self-merge. After owner-approved merge, proceed Step5.",
       "outcome": "Owner approved; #212 corrected d267f97 validator47697449951 success; merged 3cc0917a53b2724dd2a39323ea8c7ecdf843d689; original AGENTS exact blob345b47c, 8117-byte rules card."
+    },
+    {
+      "id": "OWNER-PHASE-STEP5",
+      "role": "Project",
+      "goal": "Weekly exact-file live test bundle, max four ten-minute slots.",
+      "pr": 213,
+      "stage": "COMPLETED",
+      "attempts": 0,
+      "blocked_reason": null,
+      "files": [
+        "docs/Tests_P0_LIVE_ACCEPTANCE_CURRENT.md",
+        "scripts/build_testing_bundle.py",
+        "docs/knowledge/state.json"
+      ],
+      "on_demand": [
+        "catalogue/roles.json (relevant roles only)",
+        "docs/VALIDATION_POLICY.md"
+      ],
+      "done_when": "Four or fewer exact-hash live slots, each <=10 minutes and one-record result template, package under existing builder and verify in CI.",
+      "next_action": "Use weekly bundle for scoped live evidence; no selection.",
+      "outcome": "Exact df3401e4e37e20123abb150bebbfd089dfcf4dc1 validator47697914332 and Current47697914507 green; actual job logs inspected, 158 unit tests, BM200/Guardian16/Feral10, eligible portfolio22 pass/Ret1 blocked; merged 7546da58e01c5d6d4cf897beb5456616c6a0f211."
+    },
+    {
+      "id": "OWNER-PHASE-STEP6",
+      "role": "Hunter_BeastMastery",
+      "goal": "Owner-review measurement decision memo only; define better and smallest faithful first experiment.",
+      "pr": 214,
+      "stage": "COMPLETED",
+      "attempts": 0,
+      "blocked_reason": null,
+      "files": [
+        "docs/MEASUREMENT_DECISION.md"
+      ],
+      "on_demand": [
+        "docs/Tests_P0_LIVE_ACCEPTANCE_CURRENT.md",
+        "docs/Tests_BM_HHA_v100.md"
+      ],
+      "done_when": "Owner reviews proposed measurement contract, outcomes, options and done_when; no measurement implementation before approval.",
+      "next_action": "Reuse the existing weekly BM live slot; await actual owner observations.",
+      "outcome": "Owner explicitly accepted the measurement contract in APLForever 20 on 2026-12-06; recorded on PR214 comment 7464995242. Memo approval only; no measured outcome or APL promotion."
+    },
+    {
+      "id": "BM-MEASUREMENT-LIVE",
+      "role": "Hunter_BeastMastery",
+      "stage": "PARKED",
+      "attempts": 0,
+      "pr": null,
+      "blocked_reason": "needs_owner",
+      "reason": "Approved measurement contract requires naturally observed matched live evidence; no simulator construction.",
+      "review_trigger": "Owner submits exact-file paired BM v1.4/v1.6 and shipped when comparable observations through the existing weekly slot."
     }
   ],
   "phase": {
     "directive": "Owner next phase, 6 Dec 2026",
-    "step": 5,
-    "stage": "WEEKLY_BUNDLE_PREPARED",
-    "next": "Exact-head Step5 CI then routine merge; Step6 memo only with explicit owner gate."
+    "step": 6,
+    "stage": "OWNER_ACCEPTED",
+    "next": "Record Step6 owner approval; live BM evidence pending, continue queued APL tasks without building new measurement infrastructure."
   },
   "run_rules": {
     "startup": [
