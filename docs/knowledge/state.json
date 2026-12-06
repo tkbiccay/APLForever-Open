@@ -16,13 +16,16 @@
       "catalogue/roles.json",
       "scripts/validate_repository.py",
       "zmsl/hekili@0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d:src/Hekili_Hunter/APLs/Beast Mastery Turret (wowsims.com).simc",
-      "zmsl/hekili@0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d:src/Hekili_Hunter/Hunter.lua"
+      "zmsl/hekili@0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d:src/Hekili_Hunter/Hunter.lua",
+      "experiments/native/aplforever_bm_hha_v100_spec.lua",
+      ".github/workflows/bm-hha-v100.yml"
     ],
-    "done_when": "Matched native evidence for accepted Hawk/Arcane order, cap/expiry, shared cooldown, Mana, follow-on actions and refusals supports retain/reject or full standalone candidate; no synthetic damage claim; exact-head required CI green.",
-    "stage": "READY",
+    "done_when": "Exact-head required CI and native comparison reviewed: accepted ordering, actual follow-ons, shared-CD timing, Mana and safety establish a useful player-facing delta or evidence-backed retain/reject; actual Hawk uptime/damage Not Comparable without faithful evidence; no automatic selection.",
+    "stage": "PR_OPEN",
     "attempts": 0,
-    "pr": null,
-    "next_action": "Read the pinned shipped hha sequence and existing BM Mana progression spec to design a matched direct-cap comparison."
+    "pr": 208,
+    "next_action": "Read #208 exact-head native job output, classify any failed gate and compare the four arms before deciding whether to retain v1.6 or refine a full candidate.",
+    "outcome": "Draft #208 at 09cf51b8cedadd79e9256c4e92c3cb0b1f31ea2e contains independent executable spec and pinned workflow; 36 planned worlds, no local execution or measured result. Model lacks independent Hawk lifecycle/guardian damage, so actual Hawk uptime and damage are Not Comparable."
   },
   "queue": [
     {
