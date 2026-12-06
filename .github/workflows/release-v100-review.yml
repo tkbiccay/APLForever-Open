@@ -35,6 +35,7 @@ jobs:
           python project/scripts/build_exact_compat_manifest.py --source-release v1.0.0 --output "$RUNNER_TEMP/exact-release.lua"
           echo "APLFOREVER_ROOT=$GITHUB_WORKSPACE/project" >> "$GITHUB_ENV"
           echo "APLFOREVER_NATIVE_MANIFEST=$RUNNER_TEMP/exact-release.lua" >> "$GITHUB_ENV"
+          echo "APLFOREVER_CURRENT_IMPORT_REPORT=$RUNNER_TEMP/exact-release-import.tsv" >> "$GITHUB_ENV"
       - name: Bootstrap exact release
         working-directory: upstream/hekili
         run: make bootstrap
@@ -48,6 +49,12 @@ jobs:
           .lua/bin/busted --verbose tests/Forever/aplforever_exact_compat_v0121_spec.lua | tee "$RUNNER_TEMP/v100-import.log" || rc=1
           .lua/bin/busted --verbose --filter="imported APLForever cast progression" tests/Forever/aplforever_progress_spec.lua | tee "$RUNNER_TEMP/v100-progress.log" || rc=1
           exit "$rc"
+      - name: Report exact import and progression evidence
+        if: always()
+        run: |
+          echo "BLOCKED is not compatible; its progression is NOT RUN." >> "$GITHUB_STEP_SUMMARY"
+          if test -f "$APLFOREVER_CURRENT_IMPORT_REPORT"; then cat "$APLFOREVER_CURRENT_IMPORT_REPORT" >> "$GITHUB_STEP_SUMMARY"; else echo "No complete import report" >> "$GITHUB_STEP_SUMMARY"; fi
+          if test -f "$RUNNER_TEMP/v100-progress.log"; then grep -E 'NATIVE_PROGRESS(_BLOCKED)?[[:space:]]' "$RUNNER_TEMP/v100-progress.log" >> "$GITHUB_STEP_SUMMARY" || true; else echo "Progression NOT RUN" >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Verify tracked upstream unchanged
         if: always()
         working-directory: upstream/hekili
