@@ -4,32 +4,22 @@
     "sha": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
   },
   "active": {
-    "id": "GUARDIAN-BLEED-V100",
-    "role": "Druid_Guardian",
-    "goal": "Optional bleed_immune default-OFF, verify OFF parity and ON legal fallback; resume existing PR #206 rather than duplicate.",
+    "id": "OWNER-PHASE-STEP4",
+    "role": "Project",
+    "goal": "Slim AGENTS.md current rules card; preserve exact old file at docs/DECISIONS.md.",
+    "pr": null,
+    "stage": "READY",
+    "attempts": 0,
+    "blocked_reason": "needs_owner",
     "files": [
-      "experiments/native/aplforever_guardian_bleed_intent_v100_spec.lua",
-      "docs/Tests_Guardian_Bleed_Intent_v100.md",
-      "roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt"
+      "AGENTS.md"
     ],
     "on_demand": [
-      ".github/workflows/guardian-bleed-intent-v100.yml",
-      "docs/knowledge/engine/v100-release-review.md",
-      "zmsl/hekili@0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d:src/Hekili_Druid/Druid.lua#L265-L312",
-      "catalogue/roles.json (Guardian role only)"
+      "docs/PROJECT_PRIORITIES.md",
+      "docs/knowledge/state.json"
     ],
-    "done_when": "Mitigation arm: cancels no higher than current in all 3 seeds, raw 0, short 0, OFF parity exact; retain/store decision recorded.",
-    "stage": "PR_OPEN",
-    "attempts": 1,
-    "pr": 206,
-    "blocked_reason": null,
-    "escalation": {
-      "asked": true,
-      "answered": true,
-      "scope": "Claude review e18314e: forecast hypothesis; one-clause mitigation"
-    },
-    "next_action": "Inspect #206 exact mitigation result and original failure control. Retain/store only on all owner-defined gates, including early Roar parity.",
-    "outcome": "Initial and causal runs15/16; explicit setting works, extra Maul cancel from two15-Rage spends; forecast floor34.25 vs actual23.5. Test one-clause mitigation only, original red control preserved. Owner directive six-step next phase, 6 December; existing diagnostic and mitigation branch predates directive."
+    "done_when": "Owner reviews the <=8KB rules card and complete old-rule mapping before merge.",
+    "next_action": "Prepare Step4 owner-review PR; never self-merge."
   },
   "queue": [
     {
@@ -72,13 +62,43 @@
       "reason": "HHA insertion rejected on mixed short/long/Mana evidence, no faithful damage/uptime advantage. Protected1.4 and sole1.6 unchanged. Exact724586f all3 success, merged 785c627e2af36abaecb3e31e6913d451eb510751",
       "review_trigger": "Faithful policy-equivalent Hawk outcome evidence or independently reproduced player-facing defect.",
       "blocked_reason": null
+    },
+    {
+      "id": "GUARDIAN-BLEED-V100",
+      "role": "Druid_Guardian",
+      "goal": "Optional bleed_immune default-OFF, verify OFF parity and ON legal fallback; resume existing PR #206 rather than duplicate.",
+      "files": [
+        "experiments/native/aplforever_guardian_bleed_intent_v100_spec.lua",
+        "docs/Tests_Guardian_Bleed_Intent_v100.md",
+        "roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt"
+      ],
+      "on_demand": [
+        ".github/workflows/guardian-bleed-intent-v100.yml",
+        "docs/knowledge/engine/v100-release-review.md",
+        "zmsl/hekili@0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d:src/Hekili_Druid/Druid.lua#L265-L312",
+        "catalogue/roles.json (Guardian role only)"
+      ],
+      "done_when": "Mitigation arm: cancels no higher than current in all 3 seeds, raw 0, short 0, OFF parity exact; retain/store decision recorded.",
+      "stage": "RETAINED",
+      "attempts": 2,
+      "pr": 206,
+      "blocked_reason": null,
+      "escalation": {
+        "asked": true,
+        "answered": true,
+        "scope": "Claude review e18314e: forecast hypothesis; one-clause mitigation"
+      },
+      "next_action": "No repeat of rejected hypothesis.",
+      "outcome": "Retain; rejected candidate unmerged, exact archive pending trusted cleanup.",
+      "reason": "Rejected optional immune fallback: mitigation removes additional cancellation but fails per-seed early Roar gate 2.2→1.2s. Exact final e9c82f1, native47695614785 job146227772838 16/17, 46 worlds. Preserve v1.8, no v1.9. See PR206.",
+      "review_trigger": "New source or live evidence enables safe queued-Maul/immune fallback without mitigation loss."
     }
   ],
   "phase": {
     "directive": "Owner next phase, 6 Dec 2026",
-    "step": 2,
-    "stage": "RUN_RULES_ACTIVE",
-    "next": "Step 3: conclude existing Guardian #206; no new experiment until resolved; Step 4 owner review."
+    "step": 3,
+    "stage": "GUARDIAN_RETAINED",
+    "next": "Step4 owner-review PR only after Step3 records green and merged; no new experiment."
   },
   "run_rules": {
     "startup": [
