@@ -1,1 +1,2 @@
 utc_time,agent,task_id,stage_before,stage_after,pr,outcome
+2026-12-06T19:37:46Z,ChatGPT,BM-HHA-V100,READY,PR_OPEN,208,"Independent native spec and pinned CI opened; 36 planned worlds; no measured result"
