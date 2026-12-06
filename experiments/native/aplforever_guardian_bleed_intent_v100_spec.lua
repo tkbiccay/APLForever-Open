@@ -66,9 +66,52 @@ local function trial(profile,seed,lane)
    if S.group==lane.group and S.aggro==lane.threat and (lane.mode~="aoe" or S.active_enemies>=3) then v.observed=v.observed+1 end
   end
   if installed then return end;installed=true
+  -- Reuse the #158 queue-window ledger, scoped to the failed matched case.
+  -- Truth is observed only after selection; never supplied to the APL.
+  if seed==97111 and lane.name=="on-empty" then
+   local maul=H.ns.VirtualState.KnownID(H.Hekili.Class.abilities.maul.id)
+   local emit=w.W.emit
+   local pending
+   w.W.emit=function(ev)
+    local before=w.us.power
+    local queued=w.us.queued
+    local cost=queued and queued.cost
+    local isMaul=ev.src==w.us and ev.spell==maul and (ev.kind=="queue" or ev.kind=="strike" or ev.kind=="unqueue")
+    local result=emit(ev)
+    local after=w.us.power
+    if isMaul and ev.kind=="queue" then
+     assert.is_nil(pending,"overlapping Maul queue")
+     pending={t=ev.t,start=before,up=0,down=0}
+     print("GUARDIAN_IMMUNE_QUEUE",profile,seed,lane.name,ev.t,before,cost or "unknown")
+    elseif pending then
+     if isMaul and (ev.kind=="strike" or ev.kind=="unqueue") then
+      assert.is_true(math.abs(pending.start+pending.up-pending.down-before)<1e-6,"queue-window Rage conservation")
+      local due=ev.kind=="strike" and ev.cost or cost
+      if ev.kind=="unqueue" then
+       assert.is_number(due,"swing-time cost missing")
+       assert.is_true(before<due,"cancellation not explained by actual swing-time cost")
+      end
+      print("GUARDIAN_IMMUNE_QUEUE_CLOSE",profile,seed,lane.name,pending.t,ev.t,ev.kind,pending.start,pending.up,pending.down,before,due or "unknown",after)
+      pending=nil
+     else
+      local delta=after-before
+      if math.abs(delta)>1e-9 then
+       if delta>0 then pending.up=pending.up+delta else pending.down=pending.down-delta end
+       print("GUARDIAN_IMMUNE_QUEUE_DELTA",profile,seed,lane.name,pending.t,ev.t,ev.kind,ev.spell or 0,before,after,delta)
+      end
+     end
+    end
+    return result
+   end
+  end
   local press=w.W.press
   w.W.press=function(e,key,p)
-   local actual=e.power;local good,why=press(e,key,p)
+   local actual=e.power
+   if e==w.us and seed==97111 and lane.name=="on-empty" and (key=="maul" or e.queued) then
+    local rec=H.Hekili.Engine.Output.Primary.recs[1]
+    print("GUARDIAN_IMMUNE_QUEUE_PRESS",profile,w.W.t,key,actual,p.cost,rec and rec.script or "none",rec and rec.floors and rec.floors.rage or "unknown",rec and rec.delay or "unknown")
+   end
+   local good,why=press(e,key,p)
    if e==w.us and w.W.t>=loop.PULL then
     if good then casts[key]=(casts[key] or 0)+1;trace[#trace+1]=key end
     if not good then v.raw=v.raw+1;if v.raw<=5 then print("GUARDIAN_PACK_REFUSAL",profile,seed,lane.name,w.W.t,key,why,actual,p.cost) end end
