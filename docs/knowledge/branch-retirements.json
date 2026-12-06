@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reviewed_on": "2026-12-05",
+  "reviewed_on": "2026-12-06",
   "authorisation": "Owner approved archival exception after review of the three named historical branches on 28 November 2026; future entries require explicit documented retirement decision and protected-main review.",
   "retirements": [
     {
@@ -75,6 +75,15 @@
       "reason": "Independent Claude retirement review 5 December: five-CP execute inert (18/18,54 worlds); separate floor dump 17/18 FAIL,72 worlds, two landed 2CP Bites plus one avoided, reset-now assertion failure with forecast mismatch inferred; fixed Bite damage/no bleed prevents positive product decision, early-floor risk. Retain exact Feral v1.8; no new candidate or diagnostic rerun. Preserve original failed head; do not merge experimental code. Reopen only with live stranded CP/finisher evidence.",
       "evidence": "https://github.com/tkbiccay/APLForever-Open/pull/196",
       "run": "https://github.com/tkbiccay/APLForever-Open/actions/runs/47525931635"
+    },
+    {
+      "branch": "sprint/guardian-bleed-intent-v100-20261206",
+      "sha": "e9c82f14f9feb010c5a8d121130d35930d3a39e9",
+      "pr": 206,
+      "tag": "archive/retired-pr-206-e9c82f14f9fe",
+      "reason": "Owner Step3(c) retain on failed mitigation gate. Claude independently reviewed causal hypothesis; fallback-only mitigation removed extra cancellation, but early Roar 2.2→1.2s at seed97111 on-solo; 16/17 FAIL. Exact original negative control preserved; no v1.9 or upstream edits. Preserve entire exact rejected head and ancestors, no weakened test.",
+      "evidence": "https://github.com/tkbiccay/APLForever-Open/pull/206",
+      "run": "https://github.com/tkbiccay/APLForever-Open/actions/runs/47695614785"
     }
   ]
 }
