@@ -38,7 +38,16 @@ jobs:
           APLFOREVER_ROOT: ${{ github.workspace }}/project
         run: |
           cp "$APLFOREVER_ROOT/experiments/native/aplforever_guardian_bleed_intent_v100_spec.lua" tests/Forever/
-          .lua/bin/busted --verbose tests/Forever/aplforever_guardian_bleed_intent_v100_spec.lua
+          set -o pipefail
+          .lua/bin/busted --verbose tests/Forever/aplforever_guardian_bleed_intent_v100_spec.lua | tee "$RUNNER_TEMP/guardian-immune.log"
+      - name: Decision evidence summary
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/guardian-immune.log"; then
+            echo '```text' >> "$GITHUB_STEP_SUMMARY"
+            grep -E 'GUARDIAN_IMMUNE_MATCH|GUARDIAN_IMMUNE_QUEUE_CLOSE|successes /' "$RUNNER_TEMP/guardian-immune.log" >> "$GITHUB_STEP_SUMMARY" || true
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Verify tracked upstream unchanged
         if: always()
         working-directory: upstream/hekili

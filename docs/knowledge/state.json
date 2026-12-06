@@ -1,0 +1,71 @@
+{
+  "release_pin": {
+    "tag": "v1.0.0",
+    "sha": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
+  },
+  "active": {
+    "id": "GUARDIAN-BLEED-V100",
+    "role": "Druid_Guardian",
+    "goal": "Optional bleed_immune default-OFF, verify OFF parity and ON legal fallback; resume existing PR #206 rather than duplicate.",
+    "files": [
+      "experiments/native/aplforever_guardian_bleed_intent_v100_spec.lua",
+      "docs/Tests_Guardian_Bleed_Intent_v100.md",
+      "roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt"
+    ],
+    "on_demand": [
+      ".github/workflows/guardian-bleed-intent-v100.yml",
+      "docs/knowledge/engine/v100-release-review.md",
+      "zmsl/hekili@0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d:src/Hekili_Druid/Druid.lua#L265-L312"
+    ],
+    "done_when": "All matched ON pairs have no extra Maul cancellations or reduced early Roar coverage, raw/short zero and OFF exact parity; record retain/refine verdict.",
+    "stage": "PR_OPEN",
+    "attempts": 1,
+    "pr": 206,
+    "blocked_reason": null,
+    "escalation": {
+      "asked": true,
+      "answered": true,
+      "scope": "Claude review e18314e: forecast hypothesis; one-clause mitigation"
+    },
+    "next_action": "Read exact new-head native results and all Swipe/queue diagnostic rows; if safety fails again, retain v1.8 and escalate/park; if pass, assess coverage and minimal low-kit/two-target/toggle follow-up before full Draft.",
+    "outcome": "Initial and causal runs15/16; explicit setting works, extra Maul cancel from two15-Rage spends; forecast floor34.25 vs actual23.5. Test one-clause mitigation only, original red control preserved."
+  },
+  "queue": [
+    {
+      "id": "FERAL-TTD-V100",
+      "role": "Druid_Feral",
+      "goal": "Evaluate target-specific TTD cutoff against exact working v1.8 and shipped.",
+      "blocked_by": [],
+      "stage": "READY",
+      "attempts": 0,
+      "pr": null,
+      "blocked_reason": null
+    },
+    {
+      "id": "LIFECYCLE-ONE",
+      "role": "Warlock_Affliction / Warrior_Arms / Warrior_Fury",
+      "goal": "One evidence-specific retain/reject decision for a standalone candidate.",
+      "blocked_by": [],
+      "stage": "READY",
+      "attempts": 0,
+      "pr": null,
+      "blocked_reason": null
+    }
+  ],
+  "parked": [
+    {
+      "id": "RET-ROLLBACK-V100",
+      "reason": "Ret v1.0 replacement requires explicit owner designation.",
+      "review_trigger": "Owner designates a replacement."
+    },
+    {
+      "id": "BM-HHA-V100",
+      "role": "Hunter_BeastMastery",
+      "pr": 208,
+      "stage": "RETAINED",
+      "attempts": 0,
+      "reason": "HHA insertion rejected on mixed short/long/Mana evidence, no faithful damage/uptime advantage. Protected1.4 and sole1.6 unchanged. Exact724586f all3 success, merged 785c627e2af36abaecb3e31e6913d451eb510751",
+      "review_trigger": "Faithful policy-equivalent Hawk outcome evidence or independently reproduced player-facing defect."
+    }
+  ]
+}

@@ -16,6 +16,11 @@ apl.guarded,count=apl.guarded:gsub("(actions%.damage%+=/lacerate,focus=2,if=)","
 assert.are.equal(1,count)
 apl.guarded,count=apl.guarded:gsub("actions%.damage%+=/lacerate\n","actions.damage+=/lacerate,if=!settings.bleed_immune\nactions.damage+=/swipe_bear,if=settings.bleed_immune&action.swipe_bear.known&target.within5&rage.lo>=30&rage.lo>=action.swipe_bear.cost+10\n")
 assert.are.equal(1,count)
+-- Preserve the original red arm as a one-world causal control. The new
+-- variant only gates the new immune fallback; all existing lines unchanged.
+apl.original=apl.guarded
+apl.guarded,count=apl.original:gsub("if=settings%.bleed_immune&action%.swipe_bear%.known","if=settings.bleed_immune&!buff.maul.up&action.swipe_bear.known")
+assert.are.equal(1,count)
 local function trial(profile,seed,lane)
  local C=setmetatable({SCENARIO="game",WORLD=setmetatable({power=lane.rage,attackers=lane.mobs,distance=4,targetLevel=60,mobHealth=1e9},{__index=stock.WORLD})},{__index=stock})
  local original=fake.new
@@ -111,6 +116,12 @@ local function trial(profile,seed,lane)
     local rec=H.Hekili.Engine.Output.Primary.recs[1]
     print("GUARDIAN_IMMUNE_QUEUE_PRESS",profile,w.W.t,key,actual,p.cost,rec and rec.script or "none",rec and rec.floors and rec.floors.rage or "unknown",rec and rec.delay or "unknown")
    end
+   if e==w.us and w.W.t>=loop.PULL and key=="swipe_bear" then
+    local rec=H.Hekili.Engine.Output.Primary.recs[1]
+    local S=H.Hekili.State
+    local floor=rec and rec.floors and rec.floors.rage
+    print("GUARDIAN_IMMUNE_SWIPE",profile,seed,lane.name,w.W.t,actual,floor or "unknown",type(floor)=="number" and floor-actual or "unknown",rec and rec.delay or "unknown",rec and rec.script or "none",tostring(S.buff.maul.up),S.swing.mh.remains,tostring(e.queued~=nil),S.query_time or "unknown")
+   end
    local good,why=press(e,key,p)
    if e==w.us and w.W.t>=loop.PULL then
     if good then casts[key]=(casts[key] or 0)+1;trace[#trace+1]=key end
@@ -185,6 +196,7 @@ describe("Guardian optional bleed-immune fallback v1.0.0",function()
      assert.are.equal(0,b.lacerate)
      if a.lacerate>0 and b.swipe>0 then positive=positive+1 end
      assert.is_true(b.cancel<=a.cancel,"no additional cancelled Maul")
+     assert.is_true(b.uptime+1e-6>=a.uptime,"no reduced early Roar coverage")
      -- Actual core counts are not mitigation/damage; report any reduced
      -- throughput or Roar coverage rather than declaring a performance win.
     end
@@ -192,4 +204,8 @@ describe("Guardian optional bleed-immune fallback v1.0.0",function()
   end
  end
  it("reproduces actual requested bleed and legal replacement",function() assert.is_true(positive>=3,"no repeatable replacement opportunity") end)
+ it("original red arm still reproduces the specific cancellation",function()
+  local original=trial("original",97111,lanes[5])
+  assert.are.equal(1,original.cancel,"causal control must reproduce original negative outcome")
+ end)
 end)
