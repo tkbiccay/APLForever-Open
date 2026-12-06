@@ -9,7 +9,7 @@ local function read(path)
  local f=assert(io.open(root.."/"..path,"rb"));local s=assert(f:read("*a"));f:close();return s
 end
 local original=read("roles/Hunter/Current/APL_Hunter_Survival_DPS_v1.0_Draft.txt")
-local candidate=read("roles/Hunter/Candidates/APL_Hunter_Survival_v1.1_Draft.txt")
+local candidate=read("roles/Hunter/Archive/APL_Hunter_Survival_v1.1_Draft.txt")
 local meleeAttack={raptor_strike=true, mongoose_bite=true,strider_kick=true,wing_clip=true}
 local rangedAttack={arcane_shot=true,multi_shot=true,serpent_sting=true,aimed_shot=true}
 local offense={raptor_strike=true, mongoose_bite=true,strider_kick=true,wing_clip=true,

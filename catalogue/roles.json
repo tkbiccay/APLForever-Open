@@ -966,13 +966,14 @@
         },
         {
           "revision": "v1.1",
-          "apl_file": "roles/Hunter/Candidates/APL_Hunter_Survival_v1.1_Draft.txt",
+          "apl_file": "roles/Hunter/Archive/APL_Hunter_Survival_v1.1_Draft.txt",
           "status": "Draft",
           "sha256": "34e47115c07fff0234ce03520d480ad3d035753cec38e1968d6557671b2df43f",
           "min_source_release": "v0.11.0",
           "evidence": [
             "Published Hekili Forever v0.11.0 @ 86b739cbc4e6afbcbc693c3790ee81197fc6234b with separate Hunter_Survival source client/world: https://github.com/tkbiccay/APLForever-Open/actions/runs/44813605413, 8/8 cross-spec in-memory native tests PASS; complete stored APL source-native test pending",
-            "Exact full source-native stored-candidate tests 8/8 PASS, run https://github.com/tkbiccay/APLForever-Open/actions/runs/44814291357, no source-refused casts; normal published source world unchanged"
+            "Exact full source-native stored-candidate tests 8/8 PASS, run https://github.com/tkbiccay/APLForever-Open/actions/runs/44814291357, no source-refused casts; normal published source world unchanged",
+            "5 December lifecycle reconciliation: v1.1 pet intent and v1.2 Hawk fallback preserved exactly by v1.3 except the single tested melee entry guard; #174 native26/26,60 F3+22 F1, illegal1956→0, actual0→72, nine unaffected pairs exact incl54 Raptor. Historical comparator relocated, not rejected for gameplay."
           ],
           "test_results": [
             {
@@ -988,16 +989,18 @@
           "talents": null,
           "gear": null,
           "settings": "Standalone class-verified pet upkeep. No required manual Hekili settings; honour actual Lone Wolf talent and native Ability Require Toggle.",
-          "caveat": "Unselected Draft. Full v0.11.0 native source tests 8/8 PASS across MM and SV in source pet-client-state and accepted normal-combat modes. No actual accepted pet summon/revive, arrival, pet damage, level 1–60, DPS or in-game validation."
+          "caveat": "Unselected Draft. Full v0.11.0 native source tests 8/8 PASS across MM and SV in source pet-client-state and accepted normal-combat modes. No actual accepted pet summon/revive, arrival, pet damage, level 1–60, DPS or in-game validation. 5 December 2026: archived byte-for-byte as an incremental predecessor of v1.3; retain the original test comparator and evidence. No gameplay selection change.",
+          "relocated_from": "roles/Hunter/Candidates/APL_Hunter_Survival_v1.1_Draft.txt"
         },
         {
           "revision": "v1.2",
-          "apl_file": "roles/Hunter/Candidates/APL_Hunter_Survival_v1.2_Draft.txt",
+          "apl_file": "roles/Hunter/Archive/APL_Hunter_Survival_v1.2_Draft.txt",
           "status": "Draft",
           "sha256": "d8225bf9201d09a20430b4923a4b5b7f6f2b68d9d24f1eabbba58faa45b02213",
           "min_source_release": "v0.12.1",
           "evidence": [
-            "Exact in-memory full v1.1 + single dead-zone Hawk fallback, pinned v0.12.1 a4ca044512d7aacfdebca85cef617b1127115962. 36/36 native 144 worlds: https://github.com/tkbiccay/APLForever-Open/actions/runs/46194225237"
+            "Exact in-memory full v1.1 + single dead-zone Hawk fallback, pinned v0.12.1 a4ca044512d7aacfdebca85cef617b1127115962. 36/36 native 144 worlds: https://github.com/tkbiccay/APLForever-Open/actions/runs/46194225237",
+            "5 December lifecycle reconciliation: v1.1 pet intent and v1.2 Hawk fallback preserved exactly by v1.3 except the single tested melee entry guard; #174 native26/26,60 F3+22 F1, illegal1956→0, actual0→72, nine unaffected pairs exact incl54 Raptor. Historical comparator relocated, not rejected for gameplay."
           ],
           "test_results": [
             {
@@ -1019,7 +1022,8 @@
           "talents": "Pinned Survival Melee source kit, source level24/25 truncation and level60; not actual player build",
           "gear": "Source world only; synthetic pool inherited at lower levels",
           "settings": "Standalone; no new settings. Major OFF tested in 144 worlds.",
-          "caveat": "Unselected full Draft. Exact stored full native 36/36, 144 worlds and 10/10 CI passed. Actual client unknown/contradictory range, actual pet recovery, actual Hawk damage and live proof remain unverified. Retain v1.1 temporarily as active comparator for range observation follow-up; no promotion."
+          "caveat": "Unselected full Draft. Exact stored full native 36/36, 144 worlds and 10/10 CI passed. Actual client unknown/contradictory range, actual pet recovery, actual Hawk damage and live proof remain unverified. Retain v1.1 temporarily as active comparator for range observation follow-up; no promotion. 5 December 2026: archived byte-for-byte as an incremental predecessor of v1.3; retain the original test comparator and evidence. No gameplay selection change.",
+          "relocated_from": "roles/Hunter/Candidates/APL_Hunter_Survival_v1.2_Draft.txt"
         },
         {
           "revision": "v1.3",

@@ -11,7 +11,7 @@ local specs={
  {id="Hunter_Marksmanship",name="MM",stock=hunter.MarksmanshipTurret,normal=12,hawkKnown=false,
   current="roles/Hunter/Current/APL_Hunter_Marksmanship_DPS_v1.0_Draft.txt",candidate="roles/Hunter/Archive/APL_Hunter_Marksmanship_v1.1_Draft.txt"},
  {id="Hunter_Survival",name="SV",stock=hunter.SurvivalMelee,normal=5,hawkKnown=true,
-  current="roles/Hunter/Current/APL_Hunter_Survival_DPS_v1.0_Draft.txt",candidate="roles/Hunter/Candidates/APL_Hunter_Survival_v1.1_Draft.txt"}
+  current="roles/Hunter/Current/APL_Hunter_Survival_DPS_v1.0_Draft.txt",candidate="roles/Hunter/Archive/APL_Hunter_Survival_v1.1_Draft.txt"}
 }
 for _,sp in ipairs(specs) do
  sp.apl={current=read(sp.current),candidate=read(sp.candidate)}
@@ -20,7 +20,7 @@ for _,sp in ipairs(specs) do
  sp.apl.hawk,n=sp.apl.candidate:gsub("actions%+=/call_action_list,name=ranged,if=target%.outside8",anchor.."\nactions+=/summon_hawk,if=action.summon_hawk.known&action.summon_hawk.in_range&!target.within5&!target.outside8&pet.hawk.count<2")
  assert.are.equal(1,n,"single independent range fallback")
  if sp.name=="SV" then
-  local stored=read("roles/Hunter/Candidates/APL_Hunter_Survival_v1.2_Draft.txt")
+  local stored=read("roles/Hunter/Archive/APL_Hunter_Survival_v1.2_Draft.txt")
   assert.are.equal(sp.apl.hawk,stored,"full stored v1.2 exact tested variant")
   sp.apl.hawk=stored
  end
