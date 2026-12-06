@@ -7,8 +7,8 @@
     "id": "OWNER-PHASE-STEP4",
     "role": "Project",
     "goal": "Slim AGENTS.md current rules card; preserve exact old file at docs/DECISIONS.md.",
-    "pr": null,
-    "stage": "READY",
+    "pr": 212,
+    "stage": "NEEDS_OWNER",
     "attempts": 0,
     "blocked_reason": "needs_owner",
     "files": [
@@ -19,7 +19,7 @@
       "docs/knowledge/state.json"
     ],
     "done_when": "Owner reviews the <=8KB rules card and complete old-rule mapping before merge.",
-    "next_action": "Prepare Step4 owner-review PR; never self-merge."
+    "next_action": "Verify exact head CI and obtain explicit owner approval; do not self-merge. After owner-approved merge, proceed Step5."
   },
   "queue": [
     {
@@ -96,9 +96,9 @@
   ],
   "phase": {
     "directive": "Owner next phase, 6 Dec 2026",
-    "step": 3,
-    "stage": "GUARDIAN_RETAINED",
-    "next": "Step4 owner-review PR only after Step3 records green and merged; no new experiment."
+    "step": 4,
+    "stage": "OWNER_REVIEW",
+    "next": "Explicit owner approval and exact-head green merge of PR212 before Step5. No new experiment or Step5/6 until gate closes."
   },
   "run_rules": {
     "startup": [
