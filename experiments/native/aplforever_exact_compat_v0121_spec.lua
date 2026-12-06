@@ -117,9 +117,13 @@ describe("v0.12.1 exact protected/latest compatibility diagnostic",function()
                 unexpected[#unexpected+1]=key..": harness/engine exception "..tostring(result)
             else
                 guardDebt=guardDebt+result.guardDebt
-                local isRet=r.apl_file=="roles/Paladin/Current/APL_Paladin_Retribution_DPS_v1.0_Draft.txt"
+                local isRet=r.apl_name=="Paladin_Retribution"
+                    and r.apl_file=="roles/Paladin/Current/APL_Paladin_Retribution_DPS_v1.0_Draft.txt"
                     and r.sha256=="dcbfa7e6c9ba4d34d40c3d464652917c47b240c4743ace3f2ba89595f693a3aa"
                 local hasFailure=result.compiler>0 or result.rejects>0 or result.inactive>0
+                if isRet and not hasFailure then
+                    print("BLOCKED-RESOLVED",sourceRelease,r.apl_name,r.apl_file,r.sha256,"exact import CLEAN; reassess catalogue, no automatic selection")
+                end
                 -- Exact independent reproductions: v0.12.1 run47510475916;
                 -- v1.0.0 run47678855122 and 47678854857. BLOCKED, never CLEAN.
                 -- Other releases and any changed error set must fail closed.

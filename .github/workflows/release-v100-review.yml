@@ -54,6 +54,7 @@ jobs:
         run: |
           echo "BLOCKED is not compatible; its progression is NOT RUN." >> "$GITHUB_STEP_SUMMARY"
           if test -f "$APLFOREVER_CURRENT_IMPORT_REPORT"; then cat "$APLFOREVER_CURRENT_IMPORT_REPORT" >> "$GITHUB_STEP_SUMMARY"; else echo "No complete import report" >> "$GITHUB_STEP_SUMMARY"; fi
+          if test -f "$RUNNER_TEMP/v100-import.log"; then grep -E '^BLOCKED-RESOLVED[[:space:]]' "$RUNNER_TEMP/v100-import.log" >> "$GITHUB_STEP_SUMMARY" || true; fi
           if test -f "$RUNNER_TEMP/v100-progress.log"; then grep -E 'NATIVE_PROGRESS(_BLOCKED)?[[:space:]]' "$RUNNER_TEMP/v100-progress.log" >> "$GITHUB_STEP_SUMMARY" || true; else echo "Progression NOT RUN" >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Verify tracked upstream unchanged
         if: always()

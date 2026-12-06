@@ -121,6 +121,7 @@ jobs:
           echo 'Import outcomes (BLOCKED is not PASS; progression is not run for that exact import):' >> "$GITHUB_STEP_SUMMARY"
           printf '%s\n' '```' >> "$GITHUB_STEP_SUMMARY"
           if test -f "$APLFOREVER_CURRENT_IMPORT_REPORT"; then cat "$APLFOREVER_CURRENT_IMPORT_REPORT" >> "$GITHUB_STEP_SUMMARY"; else echo 'No complete import report: see failed job.' >> "$GITHUB_STEP_SUMMARY"; fi
+          if test -f "$RUNNER_TEMP/current-import.log"; then grep -E '^BLOCKED-RESOLVED[[:space:]]' "$RUNNER_TEMP/current-import.log" >> "$GITHUB_STEP_SUMMARY" || true; fi
           if test -f "$RUNNER_TEMP/current-progress.log"; then grep -E 'NATIVE_PROGRESS(_BLOCKED)?[[:space:]]' "$RUNNER_TEMP/current-progress.log" >> "$GITHUB_STEP_SUMMARY" || true; else echo 'Progression NOT RUN: see job.' >> "$GITHUB_STEP_SUMMARY"; fi
           printf '%s\n' '```' >> "$GITHUB_STEP_SUMMARY"
       - name: Verify no tracked upstream changes

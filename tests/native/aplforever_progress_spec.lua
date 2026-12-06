@@ -339,7 +339,22 @@ describe("Warrior Protection unlock boundaries", function()
     end
 end)
 
+-- Preserve the originally diagnostic raw-count contract only at explicitly
+-- named historical pins. Unknown/missing/new releases are strict by default.
+-- v0.9.0: native-v090-compat.yml, historical progression suite.
+-- v0.12.1: #190 exact Current, historical measured contract.
+local historicalRawDiagnostic = { ["v0.9.0"] = true, ["v0.12.1"] = true }
+local function requireZeroRawRefusals(release)
+    return historicalRawDiagnostic[release] ~= true
+end
+
 describe("imported APLForever cast progression", function()
+    assert.is_true(requireZeroRawRefusals("v1.0.0"))
+    assert.is_true(requireZeroRawRefusals("v1.0.1"))
+    assert.is_true(requireZeroRawRefusals("v2.0.0"))
+    assert.is_true(requireZeroRawRefusals(nil))
+    assert.is_false(requireZeroRawRefusals("v0.9.0"))
+    assert.is_false(requireZeroRawRefusals("v0.12.1"))
     local status={}
     if os.getenv("APLFOREVER_CURRENT_ONLY")=="1" or os.getenv("APLFOREVER_RELEASE_AUDIT")=="1" then
         local report=assert(io.open(assert(os.getenv("APLFOREVER_CURRENT_IMPORT_REPORT")),"r"))
@@ -351,7 +366,7 @@ describe("imported APLForever cast progression", function()
             status[path]={name=name,path=path,sha=sha,result=result};count=count+1
         end
         report:close()
-        assert.are.equal(#manifest,count,"every exact Current needs a fresh import result")
+        assert.are.equal(#manifest,count,"every exact profile needs a fresh import result")
         for _,entry in ipairs(manifest) do
             local row=assert(status[entry.apl_file])
             assert.are.equal(entry.apl_name,row.name)
@@ -434,8 +449,8 @@ describe("imported APLForever cast progression", function()
                 entry.apl_name, entry.apl_file, run.presses, run.combat, run.attempts,
                 actual[1], actual[2], actual[3], run.errors, run.raises, entry.sha256,#actual,refused
             ))
-            if os.getenv("APLFOREVER_SOURCE_RELEASE")=="v1.0.0" then
-                assert.are.equal(0,refused,"raw refusal in new-release audit; classify before acceptance")
+            if requireZeroRawRefusals(os.getenv("APLFOREVER_SOURCE_RELEASE")) then
+                assert.are.equal(0,refused,"raw refusal in strict release audit; classify before acceptance")
             end
         end)
         end
