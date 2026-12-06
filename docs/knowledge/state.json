@@ -5,22 +5,23 @@
   },
   "active": {
     "id": "LIFECYCLE-ONE",
-    "role": "Warlock_Affliction / Warrior_Arms / Warrior_Fury",
-    "goal": "One evidence-specific retain/reject decision for a standalone candidate.",
+    "role": "Warrior_Fury",
+    "goal": "Correct current-release Fury smoke fixture before lifecycle decision.",
     "blocked_by": [],
-    "stage": "READY",
+    "stage": "PR_OPEN",
     "attempts": 0,
-    "pr": null,
+    "pr": 216,
     "blocked_reason": null,
     "files": [
-      "catalogue/roles.json"
+      "tests/native/aplforever_progress_spec.lua"
     ],
     "on_demand": [
-      "Role-specific candidate and protected paths",
-      "Existing exact release results and prior lifecycle evidence"
+      "PR #97 and #143 prior evidence",
+      "PR #204 release audit job 146195932934",
+      "Fury v1.2/v1.3 and shipped exact comparators"
     ],
-    "done_when": "For one of Affliction/Arms/Fury, compare exact active alternatives against protected and shipped; record one scoped retain/reject or independently verified candidate decision without altering protected/archive or selection.",
-    "next_action": "Select one underserved role based on actual competing Drafts and available evidence; reuse exact native results before any new experiment."
+    "done_when": "Exact-head release and Current regressions green with Fury pack and Bloodthirst known/Mortal Strike unlearned checks. Correct fixture identity first; do not use the old Arms-backed smoke as Fury combat evidence.",
+    "next_action": "Inspect PR216 exact-head CI and Fury logs. Diagnose any red; merge only when green. Then compare v1.2/v1.3 under correct current release for a lifecycle decision if evidence warrants."
   },
   "queue": [],
   "parked": [
