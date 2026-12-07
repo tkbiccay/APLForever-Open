@@ -5,17 +5,22 @@
   },
   "active": {
     "id": "NEXT-UNDERSERVED",
-    "role": "Warlock_Affliction / Warrior_Arms",
-    "stage": "READY",
+    "role": "Warrior_Arms",
+    "stage": "PR_OPEN",
     "attempts": 0,
-    "pr": null,
+    "pr": 218,
     "blocked_reason": null,
-    "goal": "Select one evidence-backed underserved role defect from existing evidence",
+    "goal": "Restore omitted Pummel/Shield Bash recommendations with native toggle/stance/equipment/resource guards.",
     "files": [
-      "catalogue/roles.json"
+      "experiments/native/aplforever_arms_interrupt_v100_spec.lua",
+      "tests/native/aplforever_progress_spec.lua"
     ],
-    "done_when": "Scoped retain/reject or causal unblocker with exact comparators",
-    "next_action": "Inspect existing role evidence before selecting a distinct hypothesis."
+    "done_when": "F1 full-profile comparison with real source controls positive for stance-legal interrupt, negative for unavailable/off/uninterruptible; exact-head CI; then full candidate fallback tests before packaging. No actual interrupt outcomes modelled.",
+    "next_action": "Inspect PR218 exact CI and ARMS_INTERRUPT_V100 results; diagnose any red; positive test required, no waiver. If confirmed, validate full standalone candidate before publication.",
+    "on_demand": [
+      "Exact Arms v1.0/v1.1/v1.2, shipped, pinned Warrior.lua/State.lua/Target.lua/Toggles.md",
+      "PR115 Bloodrage evidence; no change to guard"
+    ]
   },
   "queue": [],
   "parked": [
