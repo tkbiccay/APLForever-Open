@@ -2115,7 +2115,7 @@
       "last_working_apl": null,
       "last_approved_apl": null,
       "shipped_default_apl": null,
-      "latest_revision": "v1.2",
+      "latest_revision": "v1.3",
       "limitations": [],
       "revisions": [
         {
@@ -2178,6 +2178,31 @@
           "gear": "Source two-handed world",
           "settings": "Native Minor off-switch; no additional settings",
           "caveat": "Unselected Draft: exact Current v1.0 plus first health.known conjunction. First-icon safety proven in controlled source reader, not real cast/health cost, source band accuracy, all levels or DPS. v1.1 omission retained. Full stored and progression gates pending."
+        },
+        {
+          "revision": "v1.3",
+          "apl_file": "roles/Warrior/Candidates/APL_Warrior_Arms_v1.3_Draft.txt",
+          "status": "Draft",
+          "sha256": "fde6d9af5b714af4046a46d8a01d39fad772b76c926841595256443bd9d6f97d",
+          "min_source_release": "v1.0.0",
+          "addon_version": "v1.0.0",
+          "evidence": [
+            {
+              "kind": "source",
+              "reference": "PR #218; pinned Hekili 0f2919b Warrior.lua 1802–1825,1949–1979; State.lua 7436 equipment before spellbook. Exact v1.2 plus interrupts call and two guarded lines."
+            },
+            {
+              "kind": "native",
+              "reference": "F1 prior head d0a0552 run47789650023: Pummel separate/inline positives and five negatives. df1bfc5 run47946253053 job147072383283: shipped/proposed Shield Bash 2/3 with shield; seven controls aborted on incorrect unconditional known assertion. Corrected stored-file comparison pending."
+            }
+          ],
+          "test_results": [],
+          "rollback_reference": "roles/Warrior/Current/APL_Warrior_Arms_DPS_v1.0_StaticValidated.txt",
+          "game_build": null,
+          "talents": null,
+          "gear": null,
+          "settings": "Native Interrupts toggle, separate or inline; no mandatory settings or forced stance changes.",
+          "caveat": "Unselected Draft; functional addition only. Full stored-file and matched fallback tests pending. No real interrupt outcomes, HP costs, in-game or DPS claim. Prior exact candidates retained pending reviewed role-local archival."
         }
       ],
       "apl_name": "Warrior_Arms",
