@@ -12,11 +12,12 @@
     "blocked_reason": null,
     "goal": "Deliver Arms v1.3 Draft: verified Pummel, Shield Bash if corrected positive gate passes.",
     "files": [
+      "roles/Warrior/Candidates/APL_Warrior_Arms_v1.3_Draft.txt",
       "experiments/native/aplforever_arms_interrupt_v100_spec.lua",
       "tests/native/aplforever_progress_spec.lua"
     ],
-    "done_when": "Correct actual newline corruption, verify preboot rank insertion and exact CI; deliver complete Arms Draft with safe independently demonstrated interrupt coverage and full-profile regression. If Shield Bash remains blocked by a new cause, deliver Pummel alone with transparent scope; no automatic selection.",
-    "next_action": "Claude independently located literal escaped-newline comment at 2a34062; fixed and read back real Lua lines. Check corrected exact-head CI once. On positive package both exact lines in full v1.3 Draft; on a new Shield Bash blocker isolate Pummel-only positive/negatives and deliver after safety/progression gates. Preserve exact prior candidates and known Bloodrage guard; no repeated blind diagnostics.",
+    "done_when": "Exact stored v1.3 hash fde6d9af5b714af4046a46d8a01d39fad772b76c926841595256443bd9d6f97d; all 8 recommendation controls and 9 matched no-cast fallback worlds pass, plus existing strict exact-release and regression gates. Then record evidence and merge; no selection; preserve prior revisions until verified archival references.",
+    "next_action": "Read exact-head CI: df1bfc5 log proves Shield Bash with shield (2/3 shipped/proposed); seven cases aborted because computeKnown checks equipment first (pinned State.lua L7436–7438). Correct equipment-dependent assertion, retain preboot rank checks and all original controls; stored complete v1.3 registered and exact equality asserted; matched v1.2 vs v1.3 OFF/ON 3 seeds/no enemy casts. No third blind retry. If new red diagnose from actual logs; no waiver. After merge proceed Guardian/Feral interrupt coverage.",
     "on_demand": [
       "Exact Arms v1.0/v1.1/v1.2, shipped, pinned Warrior.lua/State.lua/Target.lua/Toggles.md",
       "PR115 Bloodrage evidence; no change to guard"
