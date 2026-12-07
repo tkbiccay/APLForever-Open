@@ -6,22 +6,23 @@
   "active": {
     "id": "LIFECYCLE-ONE",
     "role": "Warrior_Fury",
-    "goal": "Correct current-release Fury smoke fixture before lifecycle decision.",
+    "goal": "Resolve Fury v1.2/v1.3 lifecycle with corrected v1.0.0 kit and exact shipped/Current comparator.",
     "blocked_by": [],
     "stage": "PR_OPEN",
     "attempts": 0,
-    "pr": 216,
+    "pr": 217,
     "blocked_reason": null,
     "files": [
+      "experiments/native/aplforever_fury_lifecycle_v100_spec.lua",
       "tests/native/aplforever_progress_spec.lua"
     ],
     "on_demand": [
-      "PR #97 and #143 prior evidence",
-      "PR #204 release audit job 146195932934",
-      "Fury v1.2/v1.3 and shipped exact comparators"
+      "PR #216 merged 93ff8a2, exact8a2df89 all4 green",
+      "PR #143 prior mixed reserve evidence",
+      "Fury exact catalogue comparators"
     ],
-    "done_when": "Exact-head release and Current regressions green with Fury pack and Bloodthirst known/Mortal Strike unlearned checks. Correct fixture identity first; do not use the old Arms-backed smoke as Fury combat evidence.",
-    "next_action": "Inspect PR216 exact-head CI and Fury logs. Diagnose any red; merge only when green. Then compare v1.2/v1.3 under correct current release for a lifecycle decision if evidence warrants."
+    "done_when": "Inspect actual 48 matched worlds and all exact-head gates; evidence-backed retain/reject, no new candidate or selection. Mixed/unexercised advantage retains both. No live or DPS claim.",
+    "next_action": "Inspect PR217 exact-head CI and per-seed FURY_V100_LIFECYCLE/TAIL/SUMMARY; diagnose any red, no new task while in flight. Record scoped lifecycle decision after results, then select another substantive APL task."
   },
   "queue": [],
   "parked": [
