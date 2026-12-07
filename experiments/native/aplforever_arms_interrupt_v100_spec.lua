@@ -27,6 +27,7 @@ return function(describe,it,assert)
         local character=C.character()
         character.form=case.form
         character.power.value=case.rage
+        -- The released Arms fixture omits trained Shield Bash entirely (KIT);\n        -- supplement its level-60 spellbook with the released class rank IDs.\n        -- Keep this constant across every profile/context, including no-shield controls.\n        for _,id in ipairs({72,1671,1672}) do\n            character.known[#character.known+1]=id\n        end
         if case.shield then
             -- Released Protection weapon+shield equipment; retain Arms spells/talents.
             local equipment=C.Protection.character()
@@ -36,6 +37,8 @@ return function(describe,it,assert)
         local H=headless.new({character=character,pack=C.PACK})
         assert.are.same({},H.loadErrors)
         assert.are.same({},H.Hekili.Class.loadErrors or {})
+        assert.is_true(H.Hekili.State.action.shield_bash.known,"level-60 Shield Bash training control missing")
+        assert.is_true(H.Hekili.State.action.pummel.known,"level-60 Pummel training control missing")
         if profile~="shipped" then
             local lists,warnings=H.Hekili:ImportSimcAPL("Warrior_Arms","APLForever-Arms-interrupt-"..profile,profiles[profile],C.PACK)
             assert.is_table(lists.default);assert.is_table(lists.precombat)
