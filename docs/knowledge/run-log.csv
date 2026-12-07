@@ -12,3 +12,4 @@ utc_time,agent,task_id,stage_before,stage_after,pr,outcome
 2026-12-07,ChatGPT,LIFECYCLE-ONE,PR_OPEN,PR_OPEN,217,"PR216 merged 93ff8a2 all4 exact CI green; exact Fury v1.0/v1.2/v1.3 and shipped 48 planned current-release worlds; no result yet; no APL changes"
 2026-12-07,ChatGPT,LIFECYCLE-ONE,PR_OPEN,RETAINED,217,"Exact dbcf879 all4 green; 48 worlds; v1.2/v1.3 raw0/0 offensive275/275, mixed seed outcomes; retain both; no APL changes"
 2026-12-07,ChatGPT,NEXT-UNDERSERVED,READY,PR_OPEN,218,"Arms v1.0/v1.1/v1.2 omit two released interrupts; in-memory exact v1.2 repair and 8 F1 contexts registered; no combat outcome claim or new revision; CI pending"
+2026-12-07,ChatGPT,NEXT-UNDERSERVED,PR_OPEN,PR_OPEN,218,"Claude newline correction enabled Shield Bash 2/3 shipped/proposed; 7 controls aborted on equipment-dependent known check; verified State.lua L7436; fixed test and stored full v1.3, exact hash fde6d9af, 8 F1 and 9 F3 parity worlds pending; no selection"
