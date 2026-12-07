@@ -8,3 +8,4 @@ utc_time,agent,task_id,stage_before,stage_after,pr,outcome
 2026-12-06,ChatGPT,OWNER-PHASE-STEP5,READY,PR_OPEN,,"Owner-approved Step4 merged; weekly 2 Drafts and 2 Current retests, exact hash bundle and result templates; no selection changes; CI pending"
 2026-12-06,ChatGPT,OWNER-PHASE-STEP5,PR_OPEN,COMPLETED,213,"Exact df3401e4 all2 CI green; 158 unit tests and four native jobs inspected; merged; Step6 memo only"
 2026-12-06,ChatGPT,FERAL-TTD-V100,READY,PARKED,215,"F0 source audit: target TTD available; isolated Rake cutoff holds FF/Major and Rip cutoff risks capped CP stall; native bleed ticks absent; preserve v1.8, no new experiment; guarded redesign awaits faithful outcome evidence"
+2026-12-06,ChatGPT,LIFECYCLE-ONE,READY,PR_OPEN,216,"Fury release audit loaded Arms kit; corrected source fixture selection and added Bloodthirst/Mortal Strike checks; exact-head CI pending; no APL changes"

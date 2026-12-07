@@ -19,7 +19,23 @@ local fixture = {
     Warrior = require("Forever.helpers.warrior_world"),
 }
 
+-- The legacy warrior_world.Fury inherits the Arms pack and talent table.
+-- Keep historical runs reproducible; current releases must use the released
+-- Fury gate's actual learned kit and pinned WoWSims talents.
+local function useExactFuryFixture(entry)
+    local release = os.getenv("APLFOREVER_SOURCE_RELEASE") or "v0.8.2"
+    local major = release:match("^v(%d+)%.%d+%.%d+$")
+    assert(major, "invalid pinned release: " .. release)
+    return entry.apl_name == "Warrior_Fury" and tonumber(major) >= 1
+end
+
 local function contentFor(entry)
+    if useExactFuryFixture(entry) then
+        local content = require("Forever.helpers.fury_gate").content(60)
+        assert.are.equal("Fury (wowsims.com)", content.PACK,
+            "Fury regression must not inherit the Arms pack")
+        return content
+    end
     if entry.apl_name == "Warrior_Protection" then
         return require("Forever.helpers.protection_gate").content()
     end
@@ -393,6 +409,12 @@ describe("imported APLForever cast progression", function()
             local L = loop.new(content)
             for _, H in ipairs({ L.us, L.oracle }) do
                 assert.are.same({}, H.loadErrors)
+                if useExactFuryFixture(entry) then
+                    local action = H.Hekili.State.action
+                    assert.is_true(action.bloodthirst.known, "Fury fixture lacks trained Bloodthirst")
+                    assert.is_false(action.mortal_strike.known, "Fury fixture inherited Arms talent")
+                    print("PROGRESS_FURY_KIT " .. entry.apl_file .. " bloodthirst=true mortal_strike=false")
+                end
                 install(H, content, entry)
             end
 
