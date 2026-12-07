@@ -19,6 +19,27 @@ Owner-authorised adoption of useful independent review findings, subordinate to 
 
 **Live and portfolio:** Small highest-information pre-registered Saturday bundle, exact hashes/settings, comparable open-world pulls alternating baseline/candidate where practical, /hek snap and optional local recording (redact private details before sharing). No target dummies or addon combat log assumed. Accept/reject/inconclusive with reasons; live scope limited to observed levels/contexts and actual client access, verify current cap rather than stale README. No approval from CI. Reuse existing cross-role transfer index rather than a duplicate backlog. Review candidate queue by value and evidence. One active full Candidate per role; resolve, reject or archive the earlier Candidate with exact evidence before publishing another, except a demonstrated critical safety regression with documented justification. No age-only retirement; historical comparators remain accessible. This is a Candidate WIP limit, not a cap on independent research branches. Saturday live packs have at most three role tests, with equal P0 Guardian/BM first and Feral next. Scoped in-game validation is distinct from AAAA approval. Track measured APL deltas, reproducible defects closed, live-validated scope and time to verdict; counts of tests/worlds/PRs are context only. Hobby fun facts remain explicitly separate from product evidence. Do not freeze other roles waiting for Saturday.
 
+## Owner directive — 7 December 2026: shipped reference and product delivery
+
+Claude's independent strategic review (owner accepted 7 December) found 45 commits after the v1.0.0 compatibility merge with zero changed APL files. Shift from micro-hypotheses to full-profile structural comparisons and bounded product deliverables. Reuse released source, existing native harness and the approved measurement contract. Distinguish Draft safety from performance evidence and final owner approval.
+
+- Functional additions (interrupts, missing legal abilities, level fallbacks): native safety, positive opportunity, negative controls, full-profile progression; no DPS case required.
+- Shipped convergence: same safety checks and matched press-diff explanation; unmeasured differences remain unmeasured. Protect proven deltas and compare against actual working/Current. Do not inherit unsafe shipped lines, mandatory settings or endgame-only assumptions.
+- Novel performance: same safety plus faithful pinned WoWSims or matched live outcome for an advantage claim. A safe complete experimental Draft is not a selection or a proven performance improvement.
+- Design: pinned shipped architecture with short enumerated LEVELLING, SAFETY, FOREVER-FIX, PERFORMANCE delta rationale and source/evidence links in the PR/role record. Keep a full single import file, licence/attribution and verified stock settings. Existing native tests establish recommendation/castability, not unmodelled DPS/mitigation.
+- Consolidate role by role, at most one active Draft, preserve exact historical bytes and catalogue provenance via reviewed relocation only, update existing comparator references when needed. Never move Current or alter existing Archive/working bytes. No mass cleanup.
+
+### Next deliverables (sequence, not artificial deadlines)
+
+1. Arms v1.3: restore Pummel and Shield Bash if corrected positive gate passes; otherwise independently validated Pummel-only Draft, park Shield Bash. #218 escaped-newline fixture correction; preserve failed runs and add cheap guard.
+2. Guardian and Feral: verify released feral_charge_interrupt mechanics/form/range/toggle before complete Drafts; reuse the same recommendation pattern only where actual positive opportunity exists.
+3. Guardian: shipped Hybrid architecture + proven v1.8 deltas; verify Maul reserve, Enrage, health-gated Frenzied Regeneration, bleed immune default OFF, Roar and all fallback. No claim of mitigation/DPS advantage without evidence.
+4. BM: v1.6 plus verified optional shipped Hawk/Arcane Shot off-switches, default autonomous behaviour; no repeat HHA tuning; protect v1.4. Feral: shipped reference + verified v1.8 deltas, interrupt and bleed immune intent; use #215 TTD safety findings.
+5. Remaining roles: source-verified interrupt gap audit (Balance, Mage x3, Rogue x3, Shaman x2, Shadow, Protection Warrior); tanks shipped+delta, Ret owner replacement decision, then other DPS. Five healer roles stay blocked until verified triage; no forced activation.
+6. Track validated full APL deliverables, reproducible functional gaps closed and scoped live confirmations. No weekly revision quota or new simulator. Continue other roles when a specific hypothesis is parked.
+
+The latest AGENTS.md and this directive supersede older conflicting process guidance. Exact-head CI, immutable rollback, known health/resource safety, user off-switches and owner designation remain hard gates.
+
 ## What we are building, in priority order
 
 ### 1. One original, optimised, fully standalone APL per supported role
