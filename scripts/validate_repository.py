@@ -191,6 +191,19 @@ def validate_repository(
 
     if data.get("schema_version") != 1:
         errors.append("catalogue/roles.json: schema_version must be 1")
+    # A literal escaped newline inside a Lua line comment can silently hide code.
+    # Inspect only full-line comments, not legitimate escaped strings in executable Lua.
+    for folder in ("tests", "experiments"):
+        for path in (root / folder).rglob("*.lua"):
+            try:
+                for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                    if re.search(r"^\s*--.*\\n", line):
+                        errors.append(
+                            f"{path.relative_to(root).as_posix()}:{number}: literal escaped newline in Lua comment; verify intended code"
+                        )
+            except (OSError, UnicodeError) as exc:
+                errors.append(f"{path.relative_to(root).as_posix()}: {exc}")
+
     # Handover readability is advisory housekeeping, not APL integrity.
     # See handover_checkpoint.py; never block native tests on document size.
 
