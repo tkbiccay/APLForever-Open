@@ -49,7 +49,10 @@ return function(describe,it,assert)
         local H=headless.new({character=character,pack=C.PACK})
         assert.are.same({},H.loadErrors)
         assert.are.same({},H.Hekili.Class.loadErrors or {})
-        assert.is_true(H.Hekili.State.action.shield_bash.known,"level-60 Shield Bash training control missing")
+        -- State.computeKnown checks equipment before the spellbook (v1.0.0 State.lua 7436).
+        -- The preboot rank assertion above independently checks training.
+        assert.are.equal(case.shield==true,H.Hekili.State.action.shield_bash.known,
+            "Shield Bash engine eligibility must match shield equipment")
         assert.is_true(H.Hekili.State.action.pummel.known,"level-60 Pummel training control missing")
         if profile~="shipped" then
             local lists,warnings=H.Hekili:ImportSimcAPL("Warrior_Arms","APLForever-Arms-interrupt-"..profile,profiles[profile],C.PACK)
