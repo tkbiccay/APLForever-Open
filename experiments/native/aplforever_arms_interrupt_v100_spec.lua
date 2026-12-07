@@ -19,6 +19,9 @@ return function(describe,it,assert)
     assert.are.equal(1,n)
     profiles.proposed=proposed.."\nactions.interrupts=pummel,if=action.pummel.known&toggle.interrupts&target.casting&buff.berserker_stance.up&rage.lo>=action.pummel.cost\n"..
         "actions.interrupts+=/shield_bash,if=action.shield_bash.known&toggle.interrupts&target.casting&(buff.battle_stance.up|buff.defensive_stance.up)&rage.lo>=action.shield_bash.cost\n"
+    local stored=read("roles/Warrior/Candidates/APL_Warrior_Arms_v1.3_Draft.txt")
+    assert.are.equal(profiles.proposed,stored,"stored full Draft must match exact tested delta")
+    profiles.proposed=stored
     for _,key in ipairs({"current","omitted","guarded"}) do
         assert.is_nil(profiles[key]:find("/pummel",1,true))
         assert.is_nil(profiles[key]:find("/shield_bash",1,true))
@@ -130,6 +133,60 @@ return function(describe,it,assert)
                 else
                     assert.is_false(revised.any,"unsafe interrupt recommendation")
                 end
+            end)
+        end
+    end)
+
+    -- No enemy casts in released warrior_world: compare actual ordinary progression
+    -- with the new interrupt list enabled and disabled; not an interrupt outcome model.
+    local loop=require("Game.harness.loop")
+    local function progression(profile,seed,rage,attackers,enabled)
+        local W=setmetatable({power=rage,attackers=attackers,mobHealth=1000000000},{__index=C.WORLD})
+        local content=setmetatable({WORLD=W},{__index=C})
+        local L=loop.new(content)
+        local H=L.us
+        assert.are.same({},H.loadErrors)
+        assert.are.equal("Arms (wowsims.com)",content.PACK)
+        local lists,warnings=H.Hekili:ImportSimcAPL("Warrior_Arms","APLForever-Arms-progression-"..profile,profiles[profile],content.PACK)
+        assert.is_table(lists)
+        for _,name in ipairs({"default","precombat","defensive_cures","minor_cooldowns","stance_control","major_cooldowns","cleave_and_aoe","rend_upkeep","utility","rage_dump"}) do
+            assert.is_table(lists[name],name)
+        end
+        if profile=="proposed" then assert.is_table(lists.interrupts) end
+        assert.is_falsy((warnings or ""):find("Unsupported action",1,true))
+        assert.is_falsy((warnings or ""):find("Unknown key",1,true))
+        H.Hekili.DB.profile.packs[content.PACK].lists=lists
+        H.Hekili:LoadScripts();H.Hekili:ReviewPacks()
+        for name in pairs(lists) do assert.is_true(H.Hekili:IsListActive(content.PACK,name),name) end
+        assert.are.same({},H.errors)
+        local t=H.Hekili.DB.profile.toggles
+        t.cooldowns.value=false;t.cooldowns.override=false;t.cooldowns.infusion=false
+        t.minor_cooldowns.value=false;t.minor_cooldowns.override=false
+        t.defensives.value=false;t.movement.value=false
+        t.interrupts.value=enabled;t.interrupts.separate=false
+        local rr=loop.run(L,seed,{duration=75},{{H=H}})
+        assert.are.equal(0,rr.errors);assert.are.equal(0,rr.raises)
+        local raw=0
+        for _,n in pairs(rr.refused or {}) do raw=raw+n end
+        local count=rr.pressedBy or {}
+        local offensive=0
+        for _,key in ipairs({"mortal_strike","slam","overpower","execute","heroic_strike","cleave","spearing_strike","whirlwind","sunder_armor","rend","thunder_clap","victory_rush"}) do offensive=offensive+(count[key] or 0) end
+        print("ARMS_INTERRUPT_PROGRESSION",profile,seed,rage,attackers,tostring(enabled),rr.presses,offensive,raw,rr.us.power)
+        assert.are.equal(rage,rr.us.power0)
+        assert.are.equal(0,count.pummel or 0);assert.are.equal(0,count.shield_bash or 0)
+        assert.are.equal(0,count.bloodrage or 0)
+        assert.is_true(rr.presses>=3 and offensive>=2,"ordinary progression failed")
+        return {accepted=rr.presses,counts=count,raw=raw,offensive=offensive}
+    end
+    describe("Arms full stored Draft ordinary fallback regression",function()
+        for _,case in ipairs({{30417,0,1},{30503,25,2},{30509,90,1}}) do
+            it("matched seed "..case[1],function()
+                local old=progression("guarded",case[1],case[2],case[3],true)
+                local on=progression("proposed",case[1],case[2],case[3],true)
+                local off=progression("proposed",case[1],case[2],case[3],false)
+                assert.are.equal(0,on.raw);assert.are.equal(0,off.raw)
+                assert.are.same(old,on,"ordinary no-cast priority changed")
+                assert.are.same(on,off,"interrupt toggle altered ordinary no-cast rotation")
             end)
         end
     end)
