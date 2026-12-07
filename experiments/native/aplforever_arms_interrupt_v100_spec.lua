@@ -27,7 +27,19 @@ return function(describe,it,assert)
         local character=C.character()
         character.form=case.form
         character.power.value=case.rage
-        -- The released Arms fixture omits trained Shield Bash entirely (KIT);\n        -- supplement its level-60 spellbook with the released class rank IDs.\n        -- Keep this constant across every profile/context, including no-shield controls.\n        for _,id in ipairs({72,1671,1672}) do\n            character.known[#character.known+1]=id\n        end
+        -- The released Arms fixture omits trained Shield Bash entirely (KIT);
+        -- supplement its level-60 spellbook with the released class rank IDs.
+        -- Keep this constant across every profile/context, including no-shield controls.
+        for _,id in ipairs({72,1671,1672}) do
+            character.known[#character.known+1]=id
+        end
+        for _,id in ipairs({72,1671,1672}) do
+            local present=false
+            for _,known in ipairs(character.known) do
+                if known==id then present=true;break end
+            end
+            assert.is_true(present,"fixture rank not present before boot: "..id)
+        end
         if case.shield then
             -- Released Protection weapon+shield equipment; retain Arms spells/talents.
             local equipment=C.Protection.character()
