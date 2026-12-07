@@ -7,7 +7,7 @@
     "id": "NEXT-UNDERSERVED",
     "role": "Warrior_Arms",
     "stage": "PR_OPEN",
-    "attempts": 0,
+    "attempts": 1,
     "pr": 218,
     "blocked_reason": null,
     "goal": "Restore omitted Pummel/Shield Bash recommendations with native toggle/stance/equipment/resource guards.",
@@ -16,7 +16,7 @@
       "tests/native/aplforever_progress_spec.lua"
     ],
     "done_when": "F1 full-profile comparison with real source controls positive for stance-legal interrupt, negative for unavailable/off/uninterruptible; exact-head CI; then full candidate fallback tests before packaging. No actual interrupt outcomes modelled.",
-    "next_action": "Inspect PR218 exact CI and ARMS_INTERRUPT_V100 results; diagnose any red; positive test required, no waiver. If confirmed, validate full standalone candidate before publication.",
+    "next_action": "Inspect corrected exact-head CI. First head d0a0552 run47789650023 job146528431088: 60 pass/1 fail/1 pending; 7/8 Arms contexts pass, Shield Bash positive missing even shipped. Confirmed source KIT omission; add pinned ranks72/1671/1672 to all test characters and assert trained. No APL changes or relaxed positive gate. If green verify all logs, then complete whole-profile regression before candidate packaging.",
     "on_demand": [
       "Exact Arms v1.0/v1.1/v1.2, shipped, pinned Warrior.lua/State.lua/Target.lua/Toggles.md",
       "PR115 Bloodrage evidence; no change to guard"
