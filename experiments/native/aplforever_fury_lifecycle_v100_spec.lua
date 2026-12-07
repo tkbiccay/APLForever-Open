@@ -1,6 +1,8 @@
 -- Fury v1.0.0 lifecycle: reuse the prior matched natural-Rage experiment, no threshold search.
 -- Exact shipped/current/v1.2/v1.3; one historical seed and two independent holdout seeds.
 -- Accepted driver requests, not completed casts, damage, or live proof.
+-- Explicit registration keeps Busted's injected DSL out of the Lua global environment.
+return function(describe,it,assert)
 local loop=require("Game.harness.loop")
 local gate=require("Forever.helpers.fury_gate")
 local root=assert(os.getenv("APLFOREVER_ROOT"))
@@ -191,3 +193,4 @@ describe("Fury v1.0.0 exact lifecycle comparison",function()
     end
   end)
 end)
+end
