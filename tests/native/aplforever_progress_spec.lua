@@ -477,6 +477,13 @@ describe("imported APLForever cast progression", function()
         end)
         end
     end
+    -- Bounded lifecycle experiment reuses the exact-release workflow, not the
+    -- historical pins or scheduled Current-only smoke. Keep the four exact
+    -- comparator files intact; this is not a new APL or a selection gate.
+    if os.getenv("APLFOREVER_RELEASE_AUDIT")=="1" and os.getenv("APLFOREVER_SOURCE_RELEASE")=="v1.0.0" then
+        local register = dofile(root .. "/experiments/native/aplforever_fury_lifecycle_v100_spec.lua")
+        register(describe, it, assert)
+    end
 end)
 
 describe("Guardian Roar publication comparison", function()

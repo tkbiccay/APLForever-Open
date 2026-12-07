@@ -4,24 +4,18 @@
     "sha": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
   },
   "active": {
-    "id": "LIFECYCLE-ONE",
-    "role": "Warrior_Fury",
-    "goal": "Correct current-release Fury smoke fixture before lifecycle decision.",
-    "blocked_by": [],
-    "stage": "PR_OPEN",
+    "id": "NEXT-UNDERSERVED",
+    "role": "Warlock_Affliction / Warrior_Arms",
+    "stage": "READY",
     "attempts": 0,
-    "pr": 216,
+    "pr": null,
     "blocked_reason": null,
+    "goal": "Select one evidence-backed underserved role defect from existing evidence",
     "files": [
-      "tests/native/aplforever_progress_spec.lua"
+      "catalogue/roles.json"
     ],
-    "on_demand": [
-      "PR #97 and #143 prior evidence",
-      "PR #204 release audit job 146195932934",
-      "Fury v1.2/v1.3 and shipped exact comparators"
-    ],
-    "done_when": "Exact-head release and Current regressions green with Fury pack and Bloodthirst known/Mortal Strike unlearned checks. Correct fixture identity first; do not use the old Arms-backed smoke as Fury combat evidence.",
-    "next_action": "Inspect PR216 exact-head CI and Fury logs. Diagnose any red; merge only when green. Then compare v1.2/v1.3 under correct current release for a lifecycle decision if evidence warrants."
+    "done_when": "Scoped retain/reject or causal unblocker with exact comparators",
+    "next_action": "Inspect existing role evidence before selecting a distinct hypothesis."
   },
   "queue": [],
   "parked": [
@@ -165,6 +159,29 @@
       "next_action": "Retain exact v1.8; no repeated Bite experiment or isolated blanket bleed cutoff.",
       "reason": "F0: v1.0.0 State.lua 3442–3456 confirms own-target known estimate vs longest-fight/cycled proxy and unknown3600; shipped Feral uses target.time_to_die for Rake>3/Rip>=8. Exact v1.8 L24/26/39–41 Rake also enables Faerie Fire and Major; suppressing it alone holds those downstream actions. L31–34/45–46 Rip suppression can strand five CP when Bite's other guards fail. WoWSims pinned rake.go includes direct hit, landed CP and dynamic periodic damage; released native druid_loop_world.lua L41–45/202–215 omits Rake/Rip ticks and fixed Bite damage, so cannot rank short-bleed trade-offs. Prior #196 two Bite arms remain retired. No new native run or candidate; not a disproof of guarded Rake/Rip redesign.",
       "review_trigger": "Natural matched live short-target pulls showing avoidable bleed investment, stranded CP or recovery delay, or demonstrated policy-equivalent released outcome model; independently test guard and all affected follow-ons before candidate."
+    },
+    {
+      "id": "LIFECYCLE-ONE",
+      "role": "Warrior_Fury",
+      "goal": "Resolve Fury v1.2/v1.3 lifecycle with corrected v1.0.0 kit and exact shipped/Current comparator.",
+      "blocked_by": [],
+      "stage": "RETAINED",
+      "attempts": 0,
+      "pr": 217,
+      "blocked_reason": null,
+      "files": [
+        "experiments/native/aplforever_fury_lifecycle_v100_spec.lua",
+        "tests/native/aplforever_progress_spec.lua"
+      ],
+      "on_demand": [
+        "PR #216 merged 93ff8a2, exact8a2df89 all4 green",
+        "PR #143 prior mixed reserve evidence",
+        "Fury exact catalogue comparators"
+      ],
+      "done_when": "Inspect actual 48 matched worlds and all exact-head gates; evidence-backed retain/reject, no new candidate or selection. Mixed/unexercised advantage retains both. No live or DPS claim.",
+      "next_action": "Do not repeat margin experiment.",
+      "reason": "Measured verdict (exact dbcf8794203ace5fe80ed57dbeb93d7d245ca605, release run47722074240 job146311784830; all four workflows green, actual logs inspected): 48 worlds, 12/profile. Shipped/Current/v1.2/v1.3 raw refusals 4/0/0/0, offensive driver requests 467/279/275/275, BT 75/111/104/106, WW 59/87/91/90, Movement OFF requests 6/30/0/0. Shipped four cost refusals at true Rage23.77888 in seed30417 zero-start. v1.2→v1.3 near-WW traced samples 10→1 (queue-inclusive, not paid casts), no reproduced refusal benefit over v1.2; per-seed offensive changes mixed, level24 identical among ours, readyShort/heldReady zero. No calibrated DPS or completed-cast superiority. Retain both exact existing alternatives and protected v1.0; no v1.4, no selection or archive. Reopen only with actual repeatable refusal or faithful outcome evidence. Earlier registration error resolved without changing combat assertions. Cross-role margin transfer not justified; reuse #143 screen. Ret import remains explicitly blocked.",
+      "review_trigger": "Actual repeatable refusal or faithful outcome evidence"
     }
   ],
   "phase": {
