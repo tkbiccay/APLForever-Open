@@ -9,7 +9,7 @@
     "goal": "BM v1.7 exact v1.6 + optional settings.use_summon_hawk/use_aimed_shot/use_arcane_shot (released Hunter.lua 1425–1473 true for BM); Multi-Shot remains ungated, default false upstream. Verify fresh custom pack defaults, individually/all OFF, no illegal or avoidable idle, default and AoE parity; auto attacks and intentional wait legitimate. No HHA sequence rerun.",
     "blocked_by": [],
     "stage": "PR_OPEN",
-    "attempts": 0,
+    "attempts": 1,
     "pr": 219,
     "blocked_reason": null,
     "files": [
@@ -17,8 +17,8 @@
       "experiments/native/aplforever_bm_offswitches_v100_spec.lua",
       "tests/native/aplforever_progress_spec.lua"
     ],
-    "done_when": "Actual stored v1.7 exact hash; fresh native custom defaults, matched parity, positive off-switch controls and all OFF legal fallback, AoE positive, all exact-head CI pass; no selection.",
-    "next_action": "Inspect actual CI logs for new custom settings positive/negative controls. Diagnose any fixture failure from released source; do not count unexercised positive as passed. Then merge unselected Draft; Guardian functional next."
+    "done_when": "Exact v1.7 full file, all native positive/negative gates passed and repeated at final head; v1.6 bytes archived, historical coverage and weekly bundle pass, all exact-head CI green; no selection.",
+    "next_action": "Exact 725641e release run48156867796 job147798511601: all 5/5 BM cases, 19 worlds, raw0; ST default parity, each/all OFF, manual AoE 8/8 Multi-Shot default and 15 all OFF. Static optional audit fixed; remaining old test expects v1.6 only. Preserve exact v1.6 in Archive, retarget known historical comparator paths and weekly unplayed slot to v1.7. Verify final exact-head CI and actual logs; then merge unselected Draft and proceed Guardian."
   },
   "queue": [
     {
@@ -285,8 +285,8 @@
       "sha": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
     },
     "source_main": "3cc0917a53b2724dd2a39323ea8c7ecdf843d689",
-    "import_evidence": "PR204 final6fc656f release47685484593,40 clean/1 blocked; all four chosen exact profiles included; native smoke only.",
-    "selection_notes": "No Guardian/Feral active Draft: optional Current retests, not new Drafts. BM v1.6 first actual Draft. Paladin Protection v1.1 (20 Nov 20:04:49 UTC public path introduction) oldest remaining current-release measured latest Draft. Ret v1.2 earlier historical 14 Nov but v1.0.0 unmeasured and R1 owner gate; Fury v1.2 18 Nov not latest exact-release audited, distinct v1.3 exists; don't create or promote replacements. Oldest criterion on eligible latest Draft by public path history, not fabricated author dates. Multiple pre-existing alternatives retained, no path changes.",
+    "import_evidence": "PR204 final6fc656f release47685484593,40 clean/1 blocked; all four chosen exact profiles included; native smoke only. BM v1.7: run48156867796 job147798511601 exact725641e; native 69/0/0/1, 5/5 BM targeted; final relocation CI pending.",
+    "selection_notes": "No Guardian/Feral active Draft: optional Current retests, not new Drafts. BM v1.7 replaces the previously unplayed v1.6 slot following native settings/default parity; v1.6 retained as exact archived comparator. Final publication CI required. Paladin Protection v1.1 (20 Nov 20:04:49 UTC public path introduction) oldest remaining current-release measured latest Draft. Ret v1.2 earlier historical 14 Nov but v1.0.0 unmeasured and R1 owner gate; Fury v1.2 18 Nov not latest exact-release audited, distinct v1.3 exists; don't create or promote replacements. Oldest criterion on eligible latest Draft by public path history, not fabricated author dates. Multiple pre-existing alternatives retained, no path changes.",
     "slots": [
       {
         "role": "Druid_Guardian",
@@ -342,25 +342,26 @@
       },
       {
         "role": "Hunter_BeastMastery",
-        "revision": "v1.6",
+        "revision": "v1.7",
         "kind": "draft",
-        "title": "BM v1.6 — range-guard Draft",
-        "settings": "Healthy permanent pet, trained Wing Clip and Summon Hawk where available; Major OFF for safe range test, Defensives normal, usual AoE/Require Toggle. No required specialisation setting.",
+        "title": "BM v1.7 — range guard and optional off-switches",
+        "settings": "Healthy permanent pet, learned Wing Clip/Hawk where available; Major OFF for safe range test, usual Defensives/AoE/Require Toggle. Begin with Hawk/Aimed/Arcane settings at default ON; no manual activation needed.",
         "context": "Actual level; safe solo mobs, >=12 yards then 6–8 and <=5 yards if safe, no deliberately dead pet; skip any unlearned branch.",
         "steps": [
-          "2 min: save v1.4 profile, import v1.6 separately, verify SHA/pack.",
-          "4 min: compare v1.4 and v1.6 on matched safe ranged pulls and the 6–8-yard transition.",
-          "4 min: test close learned melee, then return to range; note actual next three actions and natural low Mana if reached."
+          "2 min: save v1.4, import v1.7 separately; verify SHA and fresh default settings.",
+          "4 min: compare v1.4/v1.7 on safe ranged pulls and 6–8-yard transition; close melee only if safe.",
+          "4 min: at range, turn off each learned optional shot and observe remaining actions/Auto Shot; restore settings. Record unexercised abilities Unclear."
         ],
         "watch": [
           "At >=12yd continue real ranged attacks; do not enter melee when learned Wing Clip reports out of range.",
           "At 6–8yd legal affordable Hawk when learned, in range and below cap; justified no action if no eligible spell. No repeated refused melee.",
-          "At <=5yd retain learned melee progression; no unwanted pet-recovery repeat."
+          "At <=5yd retain learned melee progression; no unwanted pet-recovery repeat.",
+          "Disabled Hawk/Aimed/Arcane must stop recommending that action; preserve remaining legal shots and Auto Shot. All OFF is elective; pooling/auto-only windows can be legitimate."
         ],
         "snap": "Capture /hek snap while contradictory range/stuck melee icon is visible, or one representative range transition; record actual casts, pet state and distance.",
-        "compare": "Compare exact v1.4 if safe, shipped only if time allows; untested partial API-loss condition is Unclear, not a manufactured fault.",
-        "apl_file": "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.6_Draft.txt",
-        "sha256": "d4947a366840f8ab9b4157438e0cf1e0606879606eed40af0fd12885c88de003",
+        "compare": "Exact v1.4 working baseline; v1.6 archived exact comparator, use only if safe and time permits. No manufactured partial API failure.",
+        "apl_file": "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.7_Draft.txt",
+        "sha256": "29c74d9ec039bd49b83aaa6ea9a63532c33f0a2fde7e4c916d876a29e3478c40",
         "comparator": {
           "apl_file": "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt",
           "sha256": "718182dca05bbb926652a8b824127a212651bcbdf930d820c5afd726b613aae5",
