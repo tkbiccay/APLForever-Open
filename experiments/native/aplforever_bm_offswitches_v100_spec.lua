@@ -80,6 +80,15 @@ return function(describe,it,assert)
         t.cooldowns.value=false;t.cooldowns.override=false;t.cooldowns.infusion=false
         t.minor_cooldowns.value=false;t.minor_cooldowns.override=false
         t.defensives.value=false;t.interrupts.value=false;t.movement.value=false
+        -- Exercise the released manual AoE control, not an invented enemy read.
+        -- State.lua 6843-6844: Primary in aoe mode takes the spec AoE minimum.
+        if case.aoe then
+            sp.aoe=2
+            t.mode.value="aoe"
+            assert.is_true(hk.State:IsKnown("multi_shot"),"trained Multi-Shot control")
+            hk.State.reset("Primary",true)
+            assert.is_true(hk.State.active_enemies>=2,"manual AoE target observation")
+        end
         assert.are.same({},H.errors)
         local rr=loop.run(L,seed,{duration=95},{{H=H}})
         assert.are.equal(0,rr.errors);assert.are.equal(0,rr.raises)
