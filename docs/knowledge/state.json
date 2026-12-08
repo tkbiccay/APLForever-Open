@@ -16,8 +16,8 @@
       "experiments/native/aplforever_arms_interrupt_v100_spec.lua",
       "tests/native/aplforever_progress_spec.lua"
     ],
-    "done_when": "Exact stored v1.3 hash fde6d9af5b714af4046a46d8a01d39fad772b76c926841595256443bd9d6f97d; all 8 recommendation controls and 9 matched no-cast fallback worlds pass, plus existing strict exact-release and regression gates. Then record evidence and merge; no selection; preserve prior revisions until verified archival references.",
-    "next_action": "Read exact-head CI: df1bfc5 log proves Shield Bash with shield (2/3 shipped/proposed); seven cases aborted because computeKnown checks equipment first (pinned State.lua L7436–7438). Correct equipment-dependent assertion, retain preboot rank checks and all original controls; stored complete v1.3 registered and exact equality asserted; matched v1.2 vs v1.3 OFF/ON 3 seeds/no enemy casts. No third blind retry. If new red diagnose from actual logs; no waiver. After merge proceed Guardian/Feral interrupt coverage.",
+    "done_when": "All exact-head gates green including explicit historical scope; retain measured v1.3 evidence, no protected change; merge full Draft only.",
+    "next_action": "8188c01 exact v1.0.0 run47948084130 job147078698314 passed 64/0/0/1 pending; 8/8 interrupt, 9/9 ordinary worlds parity raw0. Historical portfolio run47948084189 job147078698334 failed min-release selection; fix selects protected+latest compatible on old pin with explicit NOT RUN for newer, current exact latest remains strict. Inspect new exact head all workflows before merge; no promotion. Then BM v1.7 first per Claude P0 review.",
     "on_demand": [
       "Exact Arms v1.0/v1.1/v1.2, shipped, pinned Warrior.lua/State.lua/Target.lua/Toggles.md",
       "PR115 Bloodrage evidence; no change to guard"
@@ -25,27 +25,29 @@
   },
   "queue": [
     {
-      "id": "P0-DRUID-INTERRUPTS",
-      "role": "Druid_Guardian / Druid_Feral",
-      "goal": "Verify and deliver native stance/form/range-legal feral_charge_interrupt in complete standalone Drafts using existing recommendation harness.",
-      "blocked_by": []
-    },
-    {
-      "id": "P0-GUARDIAN-SHIPPED-DELTA",
-      "role": "Druid_Guardian",
-      "goal": "Converge to pinned shipped Hybrid architecture plus verified v1.8 safety/levelling/Roar/interrupt deltas; safety and matched press-diff; no synthetic TPS/DPS.",
-      "blocked_by": []
-    },
-    {
       "id": "P0-BM-OFFSWITCHES",
       "role": "Hunter_BeastMastery",
-      "goal": "Verify optional shipped Hawk/Arcane Shot settings compatibility with standalone v1.6 defaults; deliver complete safe Draft if functional gain; no repeat HHA.",
+      "goal": "BM v1.7 exact v1.6 + optional settings.use_summon_hawk/use_aimed_shot/use_arcane_shot (released Hunter.lua 1425–1473 true for BM); Multi-Shot remains ungated, default false upstream. Verify fresh custom pack defaults, individually/all OFF, no illegal or avoidable idle, default and AoE parity; auto attacks and intentional wait legitimate. No HHA sequence rerun.",
       "blocked_by": []
+    },
+    {
+      "id": "P0-GUARDIAN-FUNCTIONAL",
+      "role": "Druid_Guardian",
+      "goal": "Guardian v1.9 v1.8 + Bear-only feral_charge_interrupt (8–25 yd, 5 Rage, 15s shared, plain true range), health-known combat defensives FR threshold and optional consumables with real bag/health/toggle checks; preserve Roar/Maul/level/stealth/AoE. Independently validate each arm and split blocked arms. Verify health guard audit and Potions off-switch; no unmodelled survival claim.",
+      "blocked_by": []
+    },
+    {
+      "id": "P0-GUARDIAN-MAUL-CONVERGENCE",
+      "role": "Druid_Guardian",
+      "goal": "Later shipped Maul reserve + verified Roar/Swipe constraints; preserve no requeue, consider existing Lacerate reserve and clearcasting guards; safety and press-diff, no native TPS claim or repeat #206 blindly.",
+      "blocked_by": [
+        "P0-GUARDIAN-FUNCTIONAL"
+      ]
     },
     {
       "id": "P1-FERAL-SHIPPED-DELTA",
       "role": "Druid_Feral",
-      "goal": "Pinned shipped plus proven v1.8 deltas, bleed immunity intent and interrupts; reuse #215 TTD downstream safety.",
+      "goal": "Feral next complete Draft: Bear-list charge interrupt only (no Cat interrupt, no forced Bear) bundled with independently justified other functional delta; prior #215 TTD findings retained, do not assume bleed_immune proven. Preserve v1.8. No isolated live slot for rare Bear interrupt.",
       "blocked_by": []
     },
     {
