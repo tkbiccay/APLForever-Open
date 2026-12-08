@@ -19,10 +19,11 @@ class APLAutonomyTests(unittest.TestCase):
         settings = [r for r in rows if r["settings"]]
         # The only existing setting-dependent files are hash-pinned
         # historical references, not evidence that they are autonomy-ready.
-        self.assertTrue(all(r["historical_setting_debt"] for r in settings))
+        self.assertTrue(all(r["historical_setting_debt"] != r["reviewed_optional_settings"] for r in settings))
+        self.assertEqual({"Hunter_BeastMastery"}, {r["role"] for r in settings if r["reviewed_optional_settings"]})
         self.assertEqual(
             {"Druid_Guardian", "Warlock_Demonology"},
-            {r["role"] for r in settings},
+            {r["role"] for r in settings if r["historical_setting_debt"]},
         )
         self.assertGreater(sum(bool(r["toggles"]) for r in rows), 15)
         self.assertIn("review, not failure", controls.summary(rows))
@@ -47,6 +48,15 @@ class APLAutonomyTests(unittest.TestCase):
         self.assertEqual([], controls.new_dependencies(path, sha, old))
         self.assertEqual(1, len(controls.new_dependencies(path, "0" * 64, old)))
         self.assertEqual(1, len(controls.new_dependencies(path, sha, changed)))
+
+    def test_reviewed_optional_settings_are_exact_hash_path_and_key_only(self):
+        path, digest = next(iter(controls.REVIEWED_OPTIONAL_SETTINGS))
+        valid = [{"line": 1, "name": "settings.use_summon_hawk"}]
+        unrelated = [{"line": 1, "name": "settings.use_multi_shot"}]
+        self.assertEqual([], controls.new_dependencies(path, digest, valid))
+        self.assertEqual(1, len(controls.new_dependencies(path, "0" * 64, valid)))
+        self.assertEqual(1, len(controls.new_dependencies(path.replace("v1.7", "v1.8"), digest, valid)))
+        self.assertEqual(1, len(controls.new_dependencies(path, digest, unrelated)))
 
     def test_toggle_is_recorded_not_mistaken_for_required_checkbox_or_cast_proof(self):
         source = ("# settings.ignore_me toggle.ignore_me\n"
