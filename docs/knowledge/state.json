@@ -4,32 +4,23 @@
     "sha": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
   },
   "active": {
-    "id": "NEXT-UNDERSERVED",
-    "role": "Warrior_Arms",
+    "id": "P0-BM-OFFSWITCHES",
+    "role": "Hunter_BeastMastery",
+    "goal": "BM v1.7 exact v1.6 + optional settings.use_summon_hawk/use_aimed_shot/use_arcane_shot (released Hunter.lua 1425–1473 true for BM); Multi-Shot remains ungated, default false upstream. Verify fresh custom pack defaults, individually/all OFF, no illegal or avoidable idle, default and AoE parity; auto attacks and intentional wait legitimate. No HHA sequence rerun.",
+    "blocked_by": [],
     "stage": "PR_OPEN",
-    "attempts": 2,
-    "pr": 218,
+    "attempts": 0,
+    "pr": 219,
     "blocked_reason": null,
-    "goal": "Deliver Arms v1.3 Draft: verified Pummel, Shield Bash if corrected positive gate passes.",
     "files": [
-      "roles/Warrior/Candidates/APL_Warrior_Arms_v1.3_Draft.txt",
-      "experiments/native/aplforever_arms_interrupt_v100_spec.lua",
+      "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.7_Draft.txt",
+      "experiments/native/aplforever_bm_offswitches_v100_spec.lua",
       "tests/native/aplforever_progress_spec.lua"
     ],
-    "done_when": "All exact-head gates green including explicit historical scope; retain measured v1.3 evidence, no protected change; merge full Draft only.",
-    "next_action": "8188c01 exact v1.0.0 run47948084130 job147078698314 passed 64/0/0/1 pending; 8/8 interrupt, 9/9 ordinary worlds parity raw0. Historical portfolio run47948084189 job147078698334 failed min-release selection; fix selects protected+latest compatible on old pin with explicit NOT RUN for newer, current exact latest remains strict. Inspect new exact head all workflows before merge; no promotion. Then BM v1.7 first per Claude P0 review.",
-    "on_demand": [
-      "Exact Arms v1.0/v1.1/v1.2, shipped, pinned Warrior.lua/State.lua/Target.lua/Toggles.md",
-      "PR115 Bloodrage evidence; no change to guard"
-    ]
+    "done_when": "Actual stored v1.7 exact hash; fresh native custom defaults, matched parity, positive off-switch controls and all OFF legal fallback, AoE positive, all exact-head CI pass; no selection.",
+    "next_action": "Inspect actual CI logs for new custom settings positive/negative controls. Diagnose any fixture failure from released source; do not count unexercised positive as passed. Then merge unselected Draft; Guardian functional next."
   },
   "queue": [
-    {
-      "id": "P0-BM-OFFSWITCHES",
-      "role": "Hunter_BeastMastery",
-      "goal": "BM v1.7 exact v1.6 + optional settings.use_summon_hawk/use_aimed_shot/use_arcane_shot (released Hunter.lua 1425–1473 true for BM); Multi-Shot remains ungated, default false upstream. Verify fresh custom pack defaults, individually/all OFF, no illegal or avoidable idle, default and AoE parity; auto attacks and intentional wait legitimate. No HHA sequence rerun.",
-      "blocked_by": []
-    },
     {
       "id": "P0-GUARDIAN-FUNCTIONAL",
       "role": "Druid_Guardian",
@@ -233,6 +224,27 @@
       "next_action": "Do not repeat margin experiment.",
       "reason": "Measured verdict (exact dbcf8794203ace5fe80ed57dbeb93d7d245ca605, release run47722074240 job146311784830; all four workflows green, actual logs inspected): 48 worlds, 12/profile. Shipped/Current/v1.2/v1.3 raw refusals 4/0/0/0, offensive driver requests 467/279/275/275, BT 75/111/104/106, WW 59/87/91/90, Movement OFF requests 6/30/0/0. Shipped four cost refusals at true Rage23.77888 in seed30417 zero-start. v1.2→v1.3 near-WW traced samples 10→1 (queue-inclusive, not paid casts), no reproduced refusal benefit over v1.2; per-seed offensive changes mixed, level24 identical among ours, readyShort/heldReady zero. No calibrated DPS or completed-cast superiority. Retain both exact existing alternatives and protected v1.0; no v1.4, no selection or archive. Reopen only with actual repeatable refusal or faithful outcome evidence. Earlier registration error resolved without changing combat assertions. Cross-role margin transfer not justified; reuse #143 screen. Ret import remains explicitly blocked.",
       "review_trigger": "Actual repeatable refusal or faithful outcome evidence"
+    },
+    {
+      "id": "NEXT-UNDERSERVED",
+      "role": "Warrior_Arms",
+      "stage": "Draft",
+      "attempts": 2,
+      "pr": 218,
+      "blocked_reason": null,
+      "goal": "Deliver Arms v1.3 Draft: verified Pummel, Shield Bash if corrected positive gate passes.",
+      "files": [
+        "roles/Warrior/Candidates/APL_Warrior_Arms_v1.3_Draft.txt",
+        "experiments/native/aplforever_arms_interrupt_v100_spec.lua",
+        "tests/native/aplforever_progress_spec.lua"
+      ],
+      "done_when": "All exact-head gates green including explicit historical scope; retain measured v1.3 evidence, no protected change; merge full Draft only.",
+      "next_action": "Scoped gameplay validation; preserve protected Current. Prior comparators retained pending archival path reconciliation.",
+      "on_demand": [
+        "Exact Arms v1.0/v1.1/v1.2, shipped, pinned Warrior.lua/State.lua/Target.lua/Toggles.md",
+        "PR115 Bloodrage evidence; no change to guard"
+      ],
+      "outcome": "Merged #218 at 1f3afc68281ac4371c21cff73bdc8fb6cce9c7b7, exact 07e8924 all 13 CI green; 8/8 interrupts, 9/9 matched parity raw0, native64 pass/1 known Ret pending. v1.3 unselected Draft. Historical v0.12.1 audits exact v1.0/v1.2 and explicit v1.3 NOT RUN."
     }
   ],
   "phase": {
@@ -487,5 +499,6 @@
     ],
     "recording_rule": "Owner may submit one slot.result object at a time with exact role/path/hash/session. Pass flags Draft for owner designation review only (not Approved); Fail parks failed Draft with snap and exact repro next task, retain all bytes; Unclear/deferred remains waiting; Current retests never imply new selection. Missing setup/evidence => Unclear. Maintain separate independent session records if repeated; no overwrite/delete historical evidence.",
     "next_week_rule": "Before each Saturday UK, review actual owner results and current pin/catalogue on demand; choose Guardian/BM then Feral if Draft exists, else optional Current retest; oldest eligible untested other-role Draft (verify exact history and native compatibility). Max4, each <=10min; never create a Draft just for testing; one waiting per role except defect. Archive previous weekly record in state history without removing evidence. If actual toon/level/ability unavailable, defer. No new schedule."
-  }
+  },
+  "main_sha_seen": "1f3afc68281ac4371c21cff73bdc8fb6cce9c7b7"
 }
