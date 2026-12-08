@@ -2194,15 +2194,26 @@
             {
               "kind": "native",
               "reference": "F1 prior head d0a0552 run47789650023: Pummel separate/inline positives and five negatives. df1bfc5 run47946253053 job147072383283: shipped/proposed Shield Bash 2/3 with shield; seven controls aborted on incorrect unconditional known assertion. Corrected stored-file comparison pending."
+            },
+            {
+              "kind": "native",
+              "reference": "Exact 8188c01d1ce6aa561f42fca64031d8ae6c54e128 release run47948084130 job147078698314: 64 successes, 0 failures/errors, 1 pending known Ret. 8/8 interrupt scenarios, 9/9 matched ordinary no-cast worlds, 0 raw refusals and v1.2 parity (14/21/16 accepted, 13/20/15 offensive) ON/OFF. 11 lists, 0 compiler errors/rejects/inactive. Generic trinket warning remains. Historical v0.12.1 audit blocked by newer min release; explicit latest-compatible historical scope corrected; final exact-head CI pending."
             }
           ],
-          "test_results": [],
+          "test_results": [
+            {
+              "kind": "source_native_v100_arms_interrupt",
+              "source": "Hekili Forever v1.0.0 0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d",
+              "reference": "https://github.com/tkbiccay/APLForever-Open/actions/runs/47948084130",
+              "result": "8/8 recommendation contexts and 9/9 matched no-cast regression worlds, raw0; recommendation only, not completed interrupts."
+            }
+          ],
           "rollback_reference": "roles/Warrior/Current/APL_Warrior_Arms_DPS_v1.0_StaticValidated.txt",
           "game_build": null,
           "talents": null,
           "gear": null,
           "settings": "Native Interrupts toggle, separate or inline; no mandatory settings or forced stance changes.",
-          "caveat": "Unselected Draft; functional addition only. Full stored-file and matched fallback tests pending. No real interrupt outcomes, HP costs, in-game or DPS claim. Prior exact candidates retained pending reviewed role-local archival."
+          "caveat": "Unselected Draft; exact native v1.0.0 recommendation and ordinary progression passed. Generic trinket warning; actual interrupt outcomes, lower-level and live evidence not established. Historical portfolio correction and final exact-head CI pending. Prior candidates retained pending reviewed archive migration."
         }
       ],
       "apl_name": "Warrior_Arms",
