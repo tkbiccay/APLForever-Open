@@ -483,6 +483,8 @@ describe("imported APLForever cast progression", function()
     if os.getenv("APLFOREVER_RELEASE_AUDIT")=="1" and os.getenv("APLFOREVER_SOURCE_RELEASE")=="v1.0.0" then
         local register = dofile(root .. "/experiments/native/aplforever_fury_lifecycle_v100_spec.lua")
         register(describe, it, assert)
+        local arms = dofile(root .. "/experiments/native/aplforever_arms_interrupt_v100_spec.lua")
+        arms(describe, it, assert)
     end
 end)
 

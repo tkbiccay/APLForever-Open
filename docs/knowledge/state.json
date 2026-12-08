@@ -5,19 +5,70 @@
   },
   "active": {
     "id": "NEXT-UNDERSERVED",
-    "role": "Warlock_Affliction / Warrior_Arms",
-    "stage": "READY",
-    "attempts": 0,
-    "pr": null,
+    "role": "Warrior_Arms",
+    "stage": "PR_OPEN",
+    "attempts": 2,
+    "pr": 218,
     "blocked_reason": null,
-    "goal": "Select one evidence-backed underserved role defect from existing evidence",
+    "goal": "Deliver Arms v1.3 Draft: verified Pummel, Shield Bash if corrected positive gate passes.",
     "files": [
-      "catalogue/roles.json"
+      "roles/Warrior/Candidates/APL_Warrior_Arms_v1.3_Draft.txt",
+      "experiments/native/aplforever_arms_interrupt_v100_spec.lua",
+      "tests/native/aplforever_progress_spec.lua"
     ],
-    "done_when": "Scoped retain/reject or causal unblocker with exact comparators",
-    "next_action": "Inspect existing role evidence before selecting a distinct hypothesis."
+    "done_when": "All exact-head gates green including explicit historical scope; retain measured v1.3 evidence, no protected change; merge full Draft only.",
+    "next_action": "8188c01 exact v1.0.0 run47948084130 job147078698314 passed 64/0/0/1 pending; 8/8 interrupt, 9/9 ordinary worlds parity raw0. Historical portfolio run47948084189 job147078698334 failed min-release selection; fix selects protected+latest compatible on old pin with explicit NOT RUN for newer, current exact latest remains strict. Inspect new exact head all workflows before merge; no promotion. Then BM v1.7 first per Claude P0 review.",
+    "on_demand": [
+      "Exact Arms v1.0/v1.1/v1.2, shipped, pinned Warrior.lua/State.lua/Target.lua/Toggles.md",
+      "PR115 Bloodrage evidence; no change to guard"
+    ]
   },
-  "queue": [],
+  "queue": [
+    {
+      "id": "P0-BM-OFFSWITCHES",
+      "role": "Hunter_BeastMastery",
+      "goal": "BM v1.7 exact v1.6 + optional settings.use_summon_hawk/use_aimed_shot/use_arcane_shot (released Hunter.lua 1425–1473 true for BM); Multi-Shot remains ungated, default false upstream. Verify fresh custom pack defaults, individually/all OFF, no illegal or avoidable idle, default and AoE parity; auto attacks and intentional wait legitimate. No HHA sequence rerun.",
+      "blocked_by": []
+    },
+    {
+      "id": "P0-GUARDIAN-FUNCTIONAL",
+      "role": "Druid_Guardian",
+      "goal": "Guardian v1.9 v1.8 + Bear-only feral_charge_interrupt (8–25 yd, 5 Rage, 15s shared, plain true range), health-known combat defensives FR threshold and optional consumables with real bag/health/toggle checks; preserve Roar/Maul/level/stealth/AoE. Independently validate each arm and split blocked arms. Verify health guard audit and Potions off-switch; no unmodelled survival claim.",
+      "blocked_by": []
+    },
+    {
+      "id": "P0-GUARDIAN-MAUL-CONVERGENCE",
+      "role": "Druid_Guardian",
+      "goal": "Later shipped Maul reserve + verified Roar/Swipe constraints; preserve no requeue, consider existing Lacerate reserve and clearcasting guards; safety and press-diff, no native TPS claim or repeat #206 blindly.",
+      "blocked_by": [
+        "P0-GUARDIAN-FUNCTIONAL"
+      ]
+    },
+    {
+      "id": "P1-FERAL-SHIPPED-DELTA",
+      "role": "Druid_Feral",
+      "goal": "Feral next complete Draft: Bear-list charge interrupt only (no Cat interrupt, no forced Bear) bundled with independently justified other functional delta; prior #215 TTD findings retained, do not assume bleed_immune proven. Preserve v1.8. No isolated live slot for rare Bear interrupt.",
+      "blocked_by": []
+    },
+    {
+      "id": "P1-OTHER-INTERRUPTS",
+      "role": "Balance / Mage / Rogue / Shaman / Shadow / Warrior_Protection",
+      "goal": "Audit exact shipped and current/latest per role for missing interrupt coverage; deliver role-local complete safety-tested Drafts where verified.",
+      "blocked_by": []
+    },
+    {
+      "id": "P1-TANK-CONVERGENCE",
+      "role": "Warrior_Protection / Paladin_Protection",
+      "goal": "Shipped-plus-proven-delta standalone complete tank Drafts, threat/mitigation safety, level fallback.",
+      "blocked_by": []
+    },
+    {
+      "id": "P2-OTHER-DPS-CONVERGENCE",
+      "role": "Supported DPS",
+      "goal": "Role-by-role shipped reference and verified deltas, priority by owner play/functional gaps; Ret replacement remains owner-gated.",
+      "blocked_by": []
+    }
+  ],
   "parked": [
     {
       "id": "RET-ROLLBACK-V100",
@@ -188,7 +239,7 @@
     "directive": "Owner next phase, 6 Dec 2026",
     "step": 6,
     "stage": "OWNER_ACCEPTED",
-    "next": "Record Step6 owner approval; live BM evidence pending, continue queued APL tasks without building new measurement infrastructure."
+    "next": "Owner-approved product-first roadmap; deliver Arms then P0 Druid interrupts, Guardian/BM/Feral shipped reference and verified deltas; BM live measurement still parked."
   },
   "run_rules": {
     "startup": [
@@ -206,13 +257,14 @@
     "new_spec_path": "experiments/native/",
     "new_per_experiment_workflow": false,
     "new_tests_doc": false,
-    "candidate_policy": "Bundle independently tested fixes; one untested Draft per role, defect exception",
+    "candidate_policy": "One active Draft per role; package independently supported functional fixes promptly; preserve older bytes/history in reviewed role-local archive migration only. Existing Current/Archive immutable.",
     "protected_paths": "Never modify, move or delete Current/Archive; no selection changes",
     "owner_review_steps": [
       4,
       6
     ],
-    "automation_id": "6b00c3284bd48191add6444c4983fb75"
+    "automation_id": "6b00c3284bd48191add6444c4983fb75",
+    "product_first": "Owner-approved 7 Dec strategic review: functional safety/positive negative + full progression; shipped convergence adds matched press-diff; novel performance needs faithful outcome evidence for gain claim. Draft is not promotion. Prefer actual standalone deliverables, no mandatory settings, no blind convergence."
   },
   "weekly_live": {
     "week_of": "2026-12-12",
