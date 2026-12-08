@@ -798,13 +798,14 @@
         },
         {
           "revision": "v1.6",
-          "apl_file": "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.6_Draft.txt",
+          "apl_file": "roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.6_Draft.txt",
           "status": "Draft",
           "sha256": "d4947a366840f8ab9b4157438e0cf1e0606879606eed40af0fd12885c88de003",
           "min_source_release": "v0.12.1",
           "evidence": [
             "#174 scoped Survival guard verified; #168 stock BM turret lacks learned melee kit; #44938679671 augmented source BM Raptor strike proof. Independent BM receiving-kit validation pending. Existing pet_out correctly excludes predicted guardians; no pet change.",
-            "Exact full stored candidate 21/21 native, 60 F3,12 F1 instances/36 samples, 11/11 workflows passed at 8496e1db47b909b85a5fdd4a169a6fe1da36c94b; https://github.com/tkbiccay/APLForever-Open/actions/runs/46275114951"
+            "Exact full stored candidate 21/21 native, 60 F3,12 F1 instances/36 samples, 11/11 workflows passed at 8496e1db47b909b85a5fdd4a169a6fe1da36c94b; https://github.com/tkbiccay/APLForever-Open/actions/runs/46275114951",
+            "8 Dec 2026: exact bytes archived in #219 following measured v1.7 default parity and optional setting coverage; remains historical range comparator, no selection change."
           ],
           "test_results": [
             {
@@ -820,7 +821,9 @@
           "talents": "Source BM turret plus learned baseline Raptor/Wing Clip test kit",
           "gear": "Source world synthetic gear",
           "settings": "Standalone; existing toggles unchanged",
-          "caveat": "Native-validated unselected Draft; scoped partial-range improvement. Full absence of observations and pre-Wing Clip range remain permissive; L12 at6yd no castable continuation in tested kit, deliberate no-action. Real pet recovery, live range and net DPS unverified. Final publication CI separate."
+          "caveat": "Native-validated unselected Draft; scoped partial-range improvement. Full absence of observations and pre-Wing Clip range remain permissive; L12 at6yd no castable continuation in tested kit, deliberate no-action. Real pet recovery, live range and net DPS unverified. Final publication CI separate.",
+          "relocated_from": "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.6_Draft.txt",
+          "relocation_history": []
         },
         {
           "revision": "v1.7",
@@ -833,15 +836,26 @@
             {
               "kind": "source",
               "reference": "Claude P0 review 8 Dec; independently verified Hekili 0f2919b Hunter.lua 1425–1473 BM defaults true; Engine/Settings.lua 25–29,31–98 per-priority store; Engine/Schema/Spec/Packs.lua 52–95 custom ID/import. Shipped BM Turret header and settings lines; exact v1.6 plus three settings gates. Multi-Shot intentionally remains ungated because shipped default false. No HHA sequence."
+            },
+            {
+              "kind": "native",
+              "reference": "Exact 725641e1a89cd08fd99bd0981b29824ecb7a0bd3 release run48156867796 job147798511601: 69 success/0 fail/0 errors/1 known Ret pending. 19 full worlds, fresh custom settings, 3 matched ST pairs + manual 2-target pair exact default parity, each/all OFF; 0 raw refusals all worlds, 53 Auto Shots ST/29 slow ranged, Serpent continuation; Aimed positive 11 vs OFF 0; Multi-Shot 8/8 default, all OFF15. No actual DPS claim."
             }
           ],
-          "test_results": [],
+          "test_results": [
+            {
+              "kind": "source_native_v100_bm_optional_controls",
+              "source": "Hekili Forever v1.0.0 0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d",
+              "reference": "https://github.com/tkbiccay/APLForever-Open/actions/runs/48156867796",
+              "result": "PASS 5/5 targeted cases, 19 worlds, 0 raw refusals, default matched ST/AoE parity and each/all optional switch OFF; native manual AoE Multi-Shot positive. No live or damage validation."
+            }
+          ],
           "rollback_reference": "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt",
           "game_build": null,
           "talents": null,
           "gear": null,
           "settings": "Hawk, Aimed Shot and Arcane Shot optional native settings default ON. Multi-Shot automatic on 2+ targets unchanged. No manual setup or shared runtime.",
-          "caveat": "Unselected Draft. Native settings, default parity, OFF, progression and live validation pending. Prior v1.6 retained as exact comparator until reviewed archive migration; protected v1.4 unchanged."
+          "caveat": "Unselected Draft; exact v1.0.0 native settings and scoped full-profile progression passed. AoE lane uses explicit native manual AoE, not proof of automatic enemy detection. Actual low-level range/pet recovery, full live and DPS unverified. Final relocation CI pending."
         }
       ],
       "apl_name": "Hunter_BeastMastery",
