@@ -10,7 +10,7 @@ return function(describe,it,assert)
     end
     local apl={
         current=read("roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt"),
-        base=read("roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.6_Draft.txt"),
+        base=read("roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.6_Draft.txt"),
         revised=read("roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.7_Draft.txt"),
     }
     local keys={"summon_hawk","aimed_shot","arcane_shot"}
