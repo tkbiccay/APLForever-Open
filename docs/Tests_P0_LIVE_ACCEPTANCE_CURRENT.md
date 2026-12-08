@@ -1,6 +1,6 @@
 # Weekly live testing — Saturday 12 December 2026
 
-Release v1.0.0 `0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d`; WoWSims `a4bb3482dff9ebdab523139459092800934b7d00`. Step5 owner directive. No Guardian/Feral active Draft: optional Current retests, not new Drafts. BM v1.6 first actual Draft. Paladin Protection v1.1 (20 Nov 20:04:49 UTC public path introduction) oldest remaining current-release measured latest Draft. Ret v1.2 earlier historical 14 Nov but v1.0.0 unmeasured and R1 owner gate; Fury v1.2 18 Nov not latest exact-release audited, distinct v1.3 exists; don't create or promote replacements. Oldest criterion on eligible latest Draft by public path history, not fabricated author dates. Multiple pre-existing alternatives retained, no path changes.
+Release v1.0.0 `0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d`; WoWSims `a4bb3482dff9ebdab523139459092800934b7d00`. Step5 owner directive. No Guardian/Feral active Draft: optional Current retests, not new Drafts. BM v1.7 replaces the unplayed v1.6 slot; v1.6 is an exact archived comparator. Final CI required. Paladin Protection v1.1 (20 Nov 20:04:49 UTC public path introduction) oldest remaining current-release measured latest Draft. Ret v1.2 earlier historical 14 Nov but v1.0.0 unmeasured and R1 owner gate; Fury v1.2 18 Nov not latest exact-release audited, distinct v1.3 exists; don't create or promote replacements. Oldest criterion on eligible latest Draft by public path history, not fabricated author dates. Multiple pre-existing alternatives retained, no path changes.
 
 **Maximum 40 minutes play**, four independent <=10-minute scripts. Common setup: download exact Raw files or build the checked weekly ZIP with `python scripts/build_testing_bundle.py --weekly --output testing-weekly.zip`. Keep existing playable profile and import each under a separate name. PowerShell `Get-FileHash -Algorithm SHA256`; verify actual game build, addon, level/talents/gear, toggles/AoE/Require Toggle, warnings. If mismatch or missing ability, defer/Unclear. Never force low health, pet death, unsafe tanking or dummies. The native compatibility audit is not gameplay approval. No required tick box. Prior profile restored if issue; protected file not necessarily proven working.
 
@@ -29,24 +29,25 @@ Comparison: Current itself; no new Candidate or superiority claim. Optional comp
 
 Result (one update to this role's `weekly_live.slots[].result`): Pass / Fail / Unclear; date, setup, notes, actual actions, comparison, tested/untested, snap text. Do not infer pass from recommendation only.
 
-## 2. BM v1.6 — range-guard Draft
+## 2. BM v1.7 — range guard and optional off-switches
 
-Import: [roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.6_Draft.txt](../roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.6_Draft.txt)
-SHA-256: `d4947a366840f8ab9b4157438e0cf1e0606879606eed40af0fd12885c88de003`
+Import: [roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.7_Draft.txt](../roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.7_Draft.txt)
+SHA-256: `29c74d9ec039bd49b83aaa6ea9a63532c33f0a2fde7e4c916d876a29e3478c40`
 Comparator: [roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt](../roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt), `718182dca05bbb926652a8b824127a212651bcbdf930d820c5afd726b613aae5`.
 
-Settings: Healthy permanent pet, trained Wing Clip and Summon Hawk where available; Major OFF for safe range test, Defensives normal, usual AoE/Require Toggle. No required specialisation setting.
+Settings: Healthy permanent pet, trained Wing Clip and Summon Hawk where available; Major OFF for safe range test, Defensives normal, usual AoE/Require Toggle. Hawk/Aimed/Arcane default ON; no manual activation needed.
 
 Where: Actual level; safe solo mobs, >=12 yards then 6–8 and <=5 yards if safe, no deliberately dead pet; skip any unlearned branch.
 
-- 2 min: save v1.4 profile, import v1.6 separately, verify SHA/pack.
-- 4 min: compare v1.4 and v1.6 on matched safe ranged pulls and the 6–8-yard transition.
-- 4 min: test close learned melee, then return to range; note actual next three actions and natural low Mana if reached.
+- 2 min: save v1.4 profile, import v1.7 separately, verify SHA/pack.
+- 4 min: compare v1.4 and v1.7 on matched safe ranged pulls and the 6–8-yard transition.
+- 4 min: at range, disable each learned optional shot, observe remaining actions/Auto Shot and restore settings. Record unexercised abilities Unclear.
 
 Watch:
 - At >=12yd continue real ranged attacks; do not enter melee when learned Wing Clip reports out of range.
 - At 6–8yd legal affordable Hawk when learned, in range and below cap; justified no action if no eligible spell. No repeated refused melee.
-- At <=5yd retain learned melee progression; no unwanted pet-recovery repeat.
+- At <=5yd retain learned melee progression if safe; no unwanted pet-recovery repeat.
+- Disabled Hawk/Aimed/Arcane must stop appearing; remaining legal shots and Auto Shot continue. Pooling/auto-only windows can be legitimate.
 
 Snapshot: Capture /hek snap while contradictory range/stuck melee icon is visible, or one representative range transition; record actual casts, pet state and distance.
 
