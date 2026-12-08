@@ -217,6 +217,30 @@ class NativeManifestTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "protected Current requires newer source"):
             manifest.build_manifest(ROOT, source_release="v0.8.2", current_only=True)
 
+    def test_exact_compat_historical_scope_keeps_prior_and_current_requires_latest(self) -> None:
+        from build_exact_compat_manifest import select_exact_revisions
+        role = {
+            "apl_name": "Warrior_Arms",
+            "protected_rollback_apl": "roles/Warrior/Current/a.txt",
+            "latest_revision": "v1.3",
+            "revisions": [
+                {"revision": "v1.0", "apl_file": "roles/Warrior/Current/a.txt"},
+                {"revision": "v1.2", "apl_file": "roles/Warrior/Candidates/b.txt",
+                 "min_source_release": "v0.12.1"},
+                {"revision": "v1.3", "apl_file": "roles/Warrior/Candidates/c.txt",
+                 "min_source_release": "v1.0.0"},
+            ],
+        }
+        self.assertEqual(["v1.0", "v1.2"], [v["revision"] for v in
+                         select_exact_revisions(role, "v0.12.1", "v1.0.0")])
+        self.assertEqual(["v1.0", "v1.3"], [v["revision"] for v in
+                         select_exact_revisions(role, "v1.0.0", "v1.0.0")])
+        with self.assertRaisesRegex(ValueError, "newer release requirement"):
+            select_exact_revisions(role, "v0.12.1", "v0.12.1")
+        role["revisions"][0]["min_source_release"] = "v1.0.0"
+        with self.assertRaisesRegex(ValueError, "newer release requirement"):
+            select_exact_revisions(role, "v0.12.1", "v1.0.0")
+
     def test_manifest_is_valid_lua_and_contains_exact_hashes(self) -> None:
         entries, _ = manifest.build_manifest(ROOT)
         with tempfile.TemporaryDirectory() as directory:
