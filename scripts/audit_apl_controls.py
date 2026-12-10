@@ -37,6 +37,18 @@ HISTORICAL_SETTINGS = {
 }
 
 
+# Reviewed native default-ON off-switches are distinct from historical debt.
+# Exact path/hash/key only; no global settings prefix or future-revision waiver.
+# BM v1.7: released Hunter.lua 1425–1473, v1.0.0 pin 0f2919b.
+# Native run 48126605010 job 147691182918 established fresh custom defaults,
+# three matched default-parity worlds, each OFF and all OFF with legal fallback.
+REVIEWED_OPTIONAL_SETTINGS = {
+    ("roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.7_Draft.txt",
+     "29c74d9ec039bd49b83aaa6ea9a63532c33f0a2fde7e4c916d876a29e3478c40"):
+        {"settings.use_summon_hawk", "settings.use_aimed_shot", "settings.use_arcane_shot"},
+}
+
+
 def references(source: str) -> tuple[list[dict], list[dict]]:
     """Report exact source refs without treating toggle OFF as an APL bug."""
     settings, toggles = [], []
@@ -52,7 +64,8 @@ def references(source: str) -> tuple[list[dict], list[dict]]:
 
 def new_dependencies(path: str, digest: str, settings: list[dict]) -> list[str]:
     """Constrain legacy exemptions by both content hash and exact source key."""
-    allowed = HISTORICAL_SETTINGS.get((path, digest), set())
+    allowed = (HISTORICAL_SETTINGS.get((path, digest), set())
+               | REVIEWED_OPTIONAL_SETTINGS.get((path, digest), set()))
     return [f"{path}:{r['line']}: new required setting dependency {r['name']}"
             for r in settings if r["name"] not in allowed]
 
@@ -82,8 +95,10 @@ def analyse(root: Path = ROOT) -> tuple[list[dict], list[str]]:
                 "sha256": digest,
                 "selected": role.get("preferred_apl") == path,
                 "settings": settings, "toggles": toggles,
-                "historical_setting_debt": bool(settings)
-                    and not new_dependencies(path, digest, settings),
+                "historical_setting_debt": bool(settings) and all(
+                    r["name"] in HISTORICAL_SETTINGS.get((path, digest), set()) for r in settings),
+                "reviewed_optional_settings": bool(settings) and all(
+                    r["name"] in REVIEWED_OPTIONAL_SETTINGS.get((path, digest), set()) for r in settings),
             })
     return rows, errors
 
@@ -97,7 +112,8 @@ def summary(rows: list[dict]) -> str:
         "gameplay gates remain separate.",
         "",
         f"Revisions inspected: **{len(rows)}**. "
-        f"Settings-bearing: **{sum(bool(x['settings']) for x in rows)}**. "
+        f"Historical setting debt: **{sum(x['historical_setting_debt'] for x in rows)}**. "
+        f"Reviewed optional settings: **{sum(x['reviewed_optional_settings'] for x in rows)}**. "
         f"Toggle-bearing: **{sum(bool(x['toggles']) for x in rows)}**.",
         "",
         "| Role / revision | Selected? | Per-spec setting refs | Toggle refs (review, not failure) |",
@@ -127,7 +143,8 @@ def main() -> int:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(report, encoding="utf-8")
     print(f"APL control audit: {len(rows)} revisions; "
-          f"{sum(bool(r['settings']) for r in rows)} exact historical settings-bearing; "
+          f"{sum(r['historical_setting_debt'] for r in rows)} historical setting debt; "
+          f"{sum(r['reviewed_optional_settings'] for r in rows)} reviewed optional settings; "
           f"{sum(bool(r['toggles']) for r in rows)} toggle-bearing (review only)")
     for err in errors:
         print("FAIL: " + err)

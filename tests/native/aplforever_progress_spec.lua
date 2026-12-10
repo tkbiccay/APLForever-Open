@@ -485,6 +485,8 @@ describe("imported APLForever cast progression", function()
         register(describe, it, assert)
         local arms = dofile(root .. "/experiments/native/aplforever_arms_interrupt_v100_spec.lua")
         arms(describe, it, assert)
+        local bm = dofile(root .. "/experiments/native/aplforever_bm_offswitches_v100_spec.lua")
+        bm(describe, it, assert)
     end
 end)
 

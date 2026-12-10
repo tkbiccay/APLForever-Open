@@ -7,7 +7,7 @@ local function read(path)
 end
 local apl={
  current=read("roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt"),
- candidate=read("roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.6_Draft.txt")
+ candidate=read("roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.6_Draft.txt")
 }
 -- Preserve the whole v1.6 pack except the Hawk/Arcane ordering. Keep the
 -- original direct Hawk and Arcane fallbacks for unknown kit and non-ranged lanes.

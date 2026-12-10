@@ -90,12 +90,14 @@ class RepositoryValidationTests(unittest.TestCase):
         self.assertEqual(hunter["preferred_apl"], current["apl_file"])
         self.assertEqual(hunter["last_working_apl"], current["apl_file"])
         self.assertIsNone(hunter["last_approved_apl"])
-        # Lifecycle after retirement: exactly one active candidate, with v1.5
-        # archived byte-for-byte. Do not confuse latest with preferred.
+        # Exactly one active candidate; v1.5 and v1.6 archived byte-for-byte.
+        # Do not confuse latest with preferred.
         candidates = [item for item in hunter["revisions"] if "/Candidates/" in item["apl_file"]]
-        self.assertEqual(["v1.6"], [item["revision"] for item in candidates])
+        self.assertEqual(["v1.7"], [item["revision"] for item in candidates])
         candidate = candidates[0]
-        self.assertEqual("d4947a366840f8ab9b4157438e0cf1e0606879606eed40af0fd12885c88de003", candidate["sha256"])
+        self.assertEqual("29c74d9ec039bd49b83aaa6ea9a63532c33f0a2fde7e4c916d876a29e3478c40", candidate["sha256"])
+        archived_v16 = next(item for item in hunter["revisions"] if item["revision"] == "v1.6")
+        self.assertEqual("d4947a366840f8ab9b4157438e0cf1e0606879606eed40af0fd12885c88de003", archived_v16["sha256"])
         retired = next(item for item in hunter["revisions"] if item["revision"] == "v1.5")
         self.assertEqual("159677553ab25e86c2aaab0e8ae75bb88c32254cc44ff472d741e6771e0118b6", retired["sha256"])
 
@@ -103,7 +105,7 @@ class RepositoryValidationTests(unittest.TestCase):
         self.assertEqual("Candidates", validator._lifecycle_folder(hunter, candidate))
         self.assertEqual("Draft", candidate["status"])
         self.assertEqual("Candidates", Path(candidate["apl_file"]).parent.name)
-        for version in ("v1.0", "v1.1", "v1.2", "v1.3", "v1.5"):
+        for version in ("v1.0", "v1.1", "v1.2", "v1.3", "v1.5", "v1.6"):
             archived = [item for item in hunter["revisions"] if item["revision"] == version]
             self.assertEqual(1, len(archived), version)
             self.assertEqual("Archive", validator._lifecycle_folder(hunter, archived[0]))
