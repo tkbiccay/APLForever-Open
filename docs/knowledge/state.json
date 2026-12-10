@@ -4,29 +4,23 @@
     "sha": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
   },
   "active": {
-    "id": "P0-BM-OFFSWITCHES",
-    "role": "Hunter_BeastMastery",
-    "goal": "BM v1.7 exact v1.6 + optional settings.use_summon_hawk/use_aimed_shot/use_arcane_shot (released Hunter.lua 1425–1473 true for BM); Multi-Shot remains ungated, default false upstream. Verify fresh custom pack defaults, individually/all OFF, no illegal or avoidable idle, default and AoE parity; auto attacks and intentional wait legitimate. No HHA sequence rerun.",
+    "id": "P0-GUARDIAN-FUNCTIONAL",
+    "role": "Druid_Guardian",
+    "goal": "Guardian v1.9 v1.8 + Bear-only feral_charge_interrupt (8–25 yd, 5 Rage, 15s shared, plain true range), health-known combat defensives FR threshold and optional consumables with real bag/health/toggle checks; preserve Roar/Maul/level/stealth/AoE. Independently validate each arm and split blocked arms. Verify health guard audit and Potions off-switch; no unmodelled survival claim.",
     "blocked_by": [],
     "stage": "PR_OPEN",
-    "attempts": 1,
-    "pr": 219,
+    "attempts": 0,
+    "pr": 220,
     "blocked_reason": null,
     "files": [
-      "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.7_Draft.txt",
-      "experiments/native/aplforever_bm_offswitches_v100_spec.lua",
+      "roles/Druid/Candidates/APL_Druid_Guardian_v1.9_Draft.txt",
+      "experiments/native/aplforever_guardian_functional_v100_spec.lua",
       "tests/native/aplforever_progress_spec.lua"
     ],
-    "done_when": "Exact v1.7 full file, all native positive/negative gates passed and repeated at final head; v1.6 bytes archived, historical coverage and weekly bundle pass, all exact-head CI green; no selection.",
-    "next_action": "Exact 725641e release run48156867796 job147798511601: all 5/5 BM cases, 19 worlds, raw0; ST default parity, each/all OFF, manual AoE 8/8 Multi-Shot default and 15 all OFF. Static optional audit fixed; remaining old test expects v1.6 only. Preserve exact v1.6 in Archive, retarget known historical comparator paths and weekly unplayed slot to v1.7. Verify final exact-head CI and actual logs; then merge unselected Draft and proceed Guardian."
+    "done_when": "Exact stored v1.9 source; positive/negative charge, FR, healthstone/potion observations and matched fallback parity; no raw refusals; exact-head all gates green. Split blocked independent arms if necessary; no promotion.",
+    "next_action": "Inspect actual release CI; charge native timing, real observed health, consumables bag/usability/CD and Defensives display; validate each positive, not just absent actions. Fixed shipped default thresholds, health consumables under Defensives, Potions OFF native default. Compare against shipped and exact v1.8. Update Saturday only after green; keep v1.8 protected."
   },
   "queue": [
-    {
-      "id": "P0-GUARDIAN-FUNCTIONAL",
-      "role": "Druid_Guardian",
-      "goal": "Guardian v1.9 v1.8 + Bear-only feral_charge_interrupt (8–25 yd, 5 Rage, 15s shared, plain true range), health-known combat defensives FR threshold and optional consumables with real bag/health/toggle checks; preserve Roar/Maul/level/stealth/AoE. Independently validate each arm and split blocked arms. Verify health guard audit and Potions off-switch; no unmodelled survival claim.",
-      "blocked_by": []
-    },
     {
       "id": "P0-GUARDIAN-MAUL-CONVERGENCE",
       "role": "Druid_Guardian",
@@ -245,6 +239,24 @@
         "PR115 Bloodrage evidence; no change to guard"
       ],
       "outcome": "Merged #218 at 1f3afc68281ac4371c21cff73bdc8fb6cce9c7b7, exact 07e8924 all 13 CI green; 8/8 interrupts, 9/9 matched parity raw0, native64 pass/1 known Ret pending. v1.3 unselected Draft. Historical v0.12.1 audits exact v1.0/v1.2 and explicit v1.3 NOT RUN."
+    },
+    {
+      "id": "P0-BM-OFFSWITCHES",
+      "role": "Hunter_BeastMastery",
+      "goal": "BM v1.7 exact v1.6 + optional settings.use_summon_hawk/use_aimed_shot/use_arcane_shot (released Hunter.lua 1425–1473 true for BM); Multi-Shot remains ungated, default false upstream. Verify fresh custom pack defaults, individually/all OFF, no illegal or avoidable idle, default and AoE parity; auto attacks and intentional wait legitimate. No HHA sequence rerun.",
+      "blocked_by": [],
+      "stage": "Draft",
+      "attempts": 1,
+      "pr": 219,
+      "blocked_reason": null,
+      "files": [
+        "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.7_Draft.txt",
+        "experiments/native/aplforever_bm_offswitches_v100_spec.lua",
+        "tests/native/aplforever_progress_spec.lua"
+      ],
+      "done_when": "Exact v1.7 full file, all native positive/negative gates passed and repeated at final head; v1.6 bytes archived, historical coverage and weekly bundle pass, all exact-head CI green; no selection.",
+      "next_action": "Saturday scoped gameplay; no promotion or automatic target count/DPS claim.",
+      "outcome": "Merged #219 01fc0febcff07979148ee6531e8b3aa6bf53aab5; final efc2404 15/15 workflows green; exact-release 48445427532 job148807660728 69/0/0/1 known Ret pending; 5/5 BM cases, 19 worlds raw0; range 21/21 and HHA 9/9 historical archive hash verified. Sole unselected v1.7 Draft; v1.4 protected; v1.6 exact Archive."
     }
   ],
   "phase": {
@@ -285,7 +297,7 @@
       "sha": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
     },
     "source_main": "3cc0917a53b2724dd2a39323ea8c7ecdf843d689",
-    "import_evidence": "PR204 final6fc656f release47685484593,40 clean/1 blocked; all four chosen exact profiles included; native smoke only. BM v1.7: run48156867796 job147798511601 exact725641e; native 69/0/0/1, 5/5 BM targeted; final relocation CI pending.",
+    "import_evidence": "PR204 final6fc656f release47685484593,40 clean/1 blocked; all four chosen exact profiles included; native smoke only. BM v1.7: run48156867796 job147798511601 exact725641e; native 69/0/0/1, 5/5 BM targeted; final efc2404 15/15 green and merged #219.",
     "selection_notes": "No Guardian/Feral active Draft: optional Current retests, not new Drafts. BM v1.7 replaces the previously unplayed v1.6 slot following native settings/default parity; v1.6 retained as exact archived comparator. Final publication CI required. Paladin Protection v1.1 (20 Nov 20:04:49 UTC public path introduction) oldest remaining current-release measured latest Draft. Ret v1.2 earlier historical 14 Nov but v1.0.0 unmeasured and R1 owner gate; Fury v1.2 18 Nov not latest exact-release audited, distinct v1.3 exists; don't create or promote replacements. Oldest criterion on eligible latest Draft by public path history, not fabricated author dates. Multiple pre-existing alternatives retained, no path changes.",
     "slots": [
       {
@@ -501,5 +513,5 @@
     "recording_rule": "Owner may submit one slot.result object at a time with exact role/path/hash/session. Pass flags Draft for owner designation review only (not Approved); Fail parks failed Draft with snap and exact repro next task, retain all bytes; Unclear/deferred remains waiting; Current retests never imply new selection. Missing setup/evidence => Unclear. Maintain separate independent session records if repeated; no overwrite/delete historical evidence.",
     "next_week_rule": "Before each Saturday UK, review actual owner results and current pin/catalogue on demand; choose Guardian/BM then Feral if Draft exists, else optional Current retest; oldest eligible untested other-role Draft (verify exact history and native compatibility). Max4, each <=10min; never create a Draft just for testing; one waiting per role except defect. Archive previous weekly record in state history without removing evidence. If actual toon/level/ability unavailable, defer. No new schedule."
   },
-  "main_sha_seen": "1f3afc68281ac4371c21cff73bdc8fb6cce9c7b7"
+  "main_sha_seen": "01fc0febcff07979148ee6531e8b3aa6bf53aab5"
 }
