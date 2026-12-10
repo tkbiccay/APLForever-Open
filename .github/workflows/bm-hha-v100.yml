@@ -5,7 +5,7 @@ on:
       - ".github/workflows/bm-hha-v100.yml"
       - "experiments/native/aplforever_bm_hha_v100_spec.lua"
       - "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt"
-      - "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.6_Draft.txt"
+      - "roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.6_Draft.txt"
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,7 +29,7 @@ jobs:
           test "$(git -C upstream/hekili rev-parse HEAD)" = "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
           python project/scripts/validate_repository.py
           echo "718182dca05bbb926652a8b824127a212651bcbdf930d820c5afd726b613aae5  project/roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt" | sha256sum -c -
-          echo "d4947a366840f8ab9b4157438e0cf1e0606879606eed40af0fd12885c88de003  project/roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.6_Draft.txt" | sha256sum -c -
+          echo "d4947a366840f8ab9b4157438e0cf1e0606879606eed40af0fd12885c88de003  project/roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.6_Draft.txt" | sha256sum -c -
       - name: Bootstrap released source
         working-directory: upstream/hekili
         run: make bootstrap
