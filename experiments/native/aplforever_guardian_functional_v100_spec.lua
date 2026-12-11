@@ -12,6 +12,21 @@ return function(describe,it,assert)
         current=read("roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt"),
         candidate=read("roles/Druid/Candidates/APL_Druid_Guardian_v1.9_Draft.txt"),
     }
+    -- Reconstruct the exact rejected full proposal (f285b84, SHA b4f7c6fc...).
+    -- It is a diagnostic comparator only, not the delivered Candidate.
+    local anchor="actions+=/call_action_list,name=interrupts,if=toggle.interrupts&buff.bear_form.up&combat>0"
+    local expected,n=profiles.current:gsub(
+        "actions%+=/call_action_list,name=cooldowns,if=!",anchor.."\nactions+=/call_action_list,name=cooldowns,if=!")
+    assert.are.equal(1,n)
+    expected=expected.."actions.interrupts=feral_charge_interrupt,use_off_gcd=1,if=action.feral_charge_interrupt.known&toggle.interrupts&buff.bear_form.up&target.casting&rage.lo>=action.feral_charge_interrupt.cost\n"
+    assert.are.equal(expected,profiles.candidate,"only charge delta may remain")
+    local before="actions.interrupts=feral_charge_interrupt"
+    profiles.rejected=profiles.candidate:gsub(anchor:gsub("([%%%+%-%.%?%*%(%)%[%]%^%$])","%%%1"),
+        "actions+=/call_action_list,name=emergency_defensives,if=toggle.defensives&buff.bear_form.up&combat>0&health.known\n"..anchor)
+    profiles.rejected=profiles.rejected:gsub(before,
+        "actions.emergency_defensives=healthstone,use_off_gcd=1,if=health.known&health.pct<=30\n"..
+        "actions.emergency_defensives+=/healing_potion,use_off_gcd=1,if=health.known&health.pct<=25\n"..
+        "actions.emergency_defensives+=/frenzied_regeneration,if=action.frenzied_regeneration.known&health.known&health.pct<=28&!buff.frenzied_regeneration.up\n"..before)
     local function install(H,profile)
         assert.are.same({},H.loadErrors)
         assert.are.same({},H.Hekili.Class.loadErrors or {})
@@ -21,7 +36,7 @@ return function(describe,it,assert)
             assert.is_falsy((warnings or ""):find("Unsupported action",1,true))
             assert.is_falsy((warnings or ""):find("Unknown key",1,true))
             if profile=="candidate" then
-                assert.is_table(lists.interrupts);assert.is_table(lists.emergency_defensives)
+                assert.is_table(lists.interrupts);assert.is_nil(lists.emergency_defensives)
             end
             H.Hekili.DB.profile.packs[C.PACK].lists=lists
             H.Hekili:LoadScripts();H.Hekili:ReviewPacks()
@@ -40,7 +55,7 @@ return function(describe,it,assert)
         return false
     end
     local additions={"feral_charge_interrupt","frenzied_regeneration","healthstone","healing_potion"}
-    local function trial(profile,case)
+    local function trial(profile,case,diagnostic)
         local char=C.character()
         char.power={type=1,token="RAGE",max=100,value=case.rage or 60}
         -- The released Hybrid world does not carry Feral Charge; use its pinned
@@ -81,10 +96,21 @@ return function(describe,it,assert)
         end
         local result={Primary={},Interrupts={},Defensives={}}
         for _,name in ipairs({"Primary","Interrupts","Defensives"}) do
-            assert.is_true(H.Hekili.Engine.Subscribe(name,function() end))
+            assert.is_true(H.Hekili.Engine.Subscribe(name,function()
+                if diagnostic and name=="Defensives" then
+                    local S=H.Hekili.State
+                    local b=H.ns.VirtualState.Health("player",H.ctl.now)
+                    local out=H.Hekili.Engine.Output.Defensives
+                    print("GUARDIAN_HEALTH_CACHE",profile,case.name,diagnostic,
+                        H.ctl.now,b.est,S.health.actual,S.health.max,S.health.pct,
+                        S.health.known,out.count>0 and out.recs[1].actionName or "NO_ACTION")
+                end
+            end))
         end
         local start=H.ctl.now
         for i=1,6 do
+            -- Full reset is a TEST-ONLY counterfactual, never a runtime change.
+            if diagnostic=="full-reset" then H.Hekili.State.fullNext=true end
             local ok,err=headless.cycle(H,start+i*0.4)
             assert.is_true(ok,tostring(err));assert.are.same({},H.errors)
             for _,name in ipairs({"Primary","Interrupts","Defensives"}) do
@@ -135,20 +161,38 @@ return function(describe,it,assert)
             it(case.name,function()
                 local old=trial("current",case)
                 local new=trial("candidate",case)
+                -- Emergency arm was rejected after actual above-threshold failures.
+                -- Preserve all those controls: no emergency feature is delivered.
+                local expected=case.expected=="feral_charge_interrupt" and case.expected or nil
                 for _,key in ipairs(additions) do
                     for _,display in ipairs({"Primary","Interrupts","Defensives"}) do
                         assert.is_false(contains(old[display],key),"old profile unexpectedly contains addition")
-                        if key~=case.expected or display~=case.display then
+                        if key~=expected or display~=case.display then
                             assert.is_false(contains(new[display],key),"unexpected new recommendation "..key.." in "..display)
                         end
                     end
                 end
-                if case.expected then
-                    assert.is_true(contains(new[case.display],case.expected),"candidate positive opportunity not exercised")
+                if expected then
+                    assert.is_true(contains(new[case.display],expected),"candidate positive opportunity not exercised")
                     if case.shipped then
                         local default=trial("shipped",case)
                         assert.is_true(contains(default[case.display],case.expected),"shipped positive opportunity not exercised")
                     end
+                end
+            end)
+        end
+    end)
+    describe("Rejected emergency arm: above-threshold reset diagnosis only",function()
+        for _,case in ipairs({
+            {name="FR above threshold",defensive=true,health=290},
+            {name="healthstone above threshold",defensive=true,health=310,nofr=true,item=5509},
+        }) do
+            it(case.name,function()
+                -- Record the genuine output even if it fails the emergency rule;
+                -- this arm is NOT a passing emergency candidate or a CI waiver.
+                for _,profile in ipairs({"rejected","shipped"}) do
+                    trial(profile,case,"normal")
+                    trial(profile,case,"full-reset")
                 end
             end)
         end
