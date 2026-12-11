@@ -130,11 +130,11 @@ return function(describe,it,assert)
   local v={builders=0,capBuilders=0,capSamples=0,raw=0,trace={}}
   local installed=false
   local r=loop.run(L,seed,{duration=75,on=function(w,_,time)
-   if time>=loop.PULL and hk.State.combo_points.current>=5 then v.capSamples=v.capSamples+1 end
+   if time>=loop.PULL and w.W.res(w.us,4)>=5 then v.capSamples=v.capSamples+1 end
    if installed then return end;installed=true
    local press=w.W.press
    w.W.press=function(e,key,p)
-    local cp=hk.State.combo_points.current -- observed Belief before press, never fed back
+    local cp=w.W.res(e,4) -- true pool after selection, used only for scoring
     local good,why=press(e,key,p)
     if e==w.us and w.W.t>=loop.PULL then
      if good then
