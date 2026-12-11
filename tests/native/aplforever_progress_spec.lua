@@ -489,6 +489,8 @@ describe("imported APLForever cast progression", function()
         bm(describe, it, assert)
         local guardian = dofile(root .. "/experiments/native/aplforever_guardian_functional_v100_spec.lua")
         guardian(describe, it, assert)
+        local maul = dofile(root .. "/experiments/native/aplforever_guardian_maul_reserve_v100_spec.lua")
+        maul(describe, it, assert)
     end
 end)
 
