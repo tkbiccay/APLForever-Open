@@ -4,28 +4,19 @@
     "sha": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
   },
   "active": {
-    "id": "P0-GUARDIAN-MAUL-CONVERGENCE",
-    "role": "Druid_Guardian",
-    "goal": "Later shipped Maul reserve + verified Roar/Swipe constraints; preserve no requeue, consider existing Lacerate reserve and clearcasting guards; safety and press-diff, no native TPS claim or repeat #206 blindly.",
+    "id": "P1-FERAL-SHIPPED-DELTA",
+    "role": "Druid_Feral",
+    "goal": "Feral next complete Draft: Bear-list charge interrupt only (no Cat interrupt, no forced Bear) bundled with independently justified other functional delta; prior #215 TTD findings retained, do not assume bleed_immune proven. Preserve v1.8. No isolated live slot for rare Bear interrupt.",
     "blocked_by": [],
-    "stage": "PR_OPEN",
+    "stage": "READY",
     "attempts": 0,
-    "pr": 222,
+    "pr": null,
     "blocked_reason": null,
-    "files": [
-      "experiments/native/aplforever_guardian_maul_reserve_v100_spec.lua",
-      "tests/native/aplforever_progress_spec.lua"
-    ],
-    "done_when": "Measured 3 seeds x5 lanes x4 profiles, actual paid Maul vs queued/cancelled, no added refusals/short/early Roar loss, compare shipped/working/sole v1.9. Inert/unsafe retain; meaningful safe delta can become full v1.10 only after reviewed exact v1.9 archival and fresh CI.",
-    "next_action": "Inspect exact release CI logs. Confirm talent and group/manual AoE observations; no fake casts, no TPS/DPS claim. If no meaningful press/paid difference, retain v1.9. No new stored revision yet."
+    "files": [],
+    "done_when": "Source-verified full standalone Feral Draft with meaningful functional delta, separate positive/negative arms, matched shipped and exact v1.8 comparison, no protected changes, exact CI.",
+    "next_action": "Audit shipped Feral vs exact v1.8; confirm Bear-only interrupt and find independently justified other delta. Preserve health-cache limitation and #215 TTD negative evidence."
   },
   "queue": [
-    {
-      "id": "P1-FERAL-SHIPPED-DELTA",
-      "role": "Druid_Feral",
-      "goal": "Feral next complete Draft: Bear-list charge interrupt only (no Cat interrupt, no forced Bear) bundled with independently justified other functional delta; prior #215 TTD findings retained, do not assume bleed_immune proven. Preserve v1.8. No isolated live slot for rare Bear interrupt.",
-      "blocked_by": []
-    },
     {
       "id": "P1-OTHER-INTERRUPTS",
       "role": "Balance / Mage / Rogue / Shaman / Shadow / Warrior_Protection",
@@ -281,6 +272,25 @@
       "done_when": "Exact stored 680d11e3 charge-only; 11 interrupt controls, 14 emergency absence controls, 3 matched ordinary pairs and all CI pass; no health waiver; diagnostic results explicitly separated. Preserve v1.8 and exact original proposal in git; no promotion.",
       "next_action": "Scoped Saturday gameplay; no promotion.",
       "outcome": "Merged #220 1a263d35782c9410a4595e16ec6af669523d9762; exact dd3e07e 13/13 workflows green, release 48750731187 job149865533489 100/0/0/1 known Ret pending, 11/11 charge and 14 emergency absence controls, 3/3 matched pairs raw0. Sole v1.9 charge-only Draft; v1.8 protected."
+    },
+    {
+      "id": "P0-GUARDIAN-MAUL-CONVERGENCE",
+      "role": "Druid_Guardian",
+      "goal": "Later shipped Maul reserve + verified Roar/Swipe constraints; preserve no requeue, consider existing Lacerate reserve and clearcasting guards; safety and press-diff, no native TPS claim or repeat #206 blindly.",
+      "blocked_by": [],
+      "stage": "RETAINED",
+      "attempts": 0,
+      "pr": 222,
+      "blocked_reason": null,
+      "files": [
+        "experiments/native/aplforever_guardian_maul_reserve_v100_spec.lua",
+        "tests/native/aplforever_progress_spec.lua"
+      ],
+      "done_when": "Measured 3 seeds x5 lanes x4 profiles, actual paid Maul vs queued/cancelled, no added refusals/short/early Roar loss, compare shipped/working/sole v1.9. Inert/unsafe retain; meaningful safe delta can become full v1.10 only after reviewed exact v1.9 archival and fresh CI.",
+      "next_action": "Do not rerun unchanged hypothesis.",
+      "outcome": "Exact 0d6f1e1 12/12 green; release48772164468 job149938796981 115/0/0/1. 60 worlds; paid28→25, cancelled2→2, core301→299, raw/short0, early Roar76.4→76.6. 12 ordinary sets same logged metrics; all 3 Bite-only/no-Ferocity paid one fewer. Retain v1.9, no v1.10.",
+      "reason": "Safe measured proposal does not improve rotation; no performance justification. Shipped Roar default OFF, comparison not mitigation-equivalent.",
+      "review_trigger": "New faithful outcome evidence or distinct source-confirmed improvement, not another arbitrary reserve adjustment."
     }
   ],
   "phase": {
@@ -322,7 +332,7 @@
     },
     "source_main": "3cc0917a53b2724dd2a39323ea8c7ecdf843d689",
     "import_evidence": "PR204 final6fc656f release47685484593,40 clean/1 blocked; all four chosen exact profiles included; native smoke only. BM v1.7: run48156867796 job147798511601 exact725641e; native 69/0/0/1, 5/5 BM targeted; final efc2404 15/15 green and merged #219. Guardian v1.9 exact dd3e07e release48750731187 job149865533489 100/0/0/1; 13/13 workflows green; merged #220.",
-    "selection_notes": "Guardian v1.9 native-tested charge-only Draft; Feral remains optional Current retest. BM v1.7 replaces the previously unplayed v1.6 slot following native settings/default parity; v1.6 retained as exact archived comparator. Final publication CI required. Paladin Protection v1.1 (20 Nov 20:04:49 UTC public path introduction) oldest remaining current-release measured latest Draft. Ret v1.2 earlier historical 14 Nov but v1.0.0 unmeasured and R1 owner gate; Fury v1.2 18 Nov not latest exact-release audited, distinct v1.3 exists; don't create or promote replacements. Oldest criterion on eligible latest Draft by public path history, not fabricated author dates. Multiple pre-existing alternatives retained, no path changes.",
+    "selection_notes": "Guardian v1.9 native-tested charge-only Draft; Feral remains optional Current retest. BM v1.7 replaces the previously unplayed v1.6 slot following native settings/default parity; v1.6 retained as exact archived comparator. BM final CI passed and merged #219. Paladin Protection v1.1 (20 Nov 20:04:49 UTC public path introduction) oldest remaining current-release measured latest Draft. Ret v1.2 earlier historical 14 Nov but v1.0.0 unmeasured and R1 owner gate; Fury v1.2 18 Nov not latest exact-release audited, distinct v1.3 exists; don't create or promote replacements. Oldest criterion on eligible latest Draft by public path history, not fabricated author dates. Multiple pre-existing alternatives retained, no path changes.",
     "slots": [
       {
         "role": "Druid_Guardian",
