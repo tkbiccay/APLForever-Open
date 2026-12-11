@@ -308,7 +308,7 @@
       "last_working_apl": "roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt",
       "last_approved_apl": null,
       "shipped_default_apl": null,
-      "latest_revision": "v1.8",
+      "latest_revision": "v1.9",
       "limitations": [
         "Guardian v1.5 aggro-driven Roar can under-maintain debuff when threat is hidden. Source-native tests control the client aggro response; no real threat, output, in-game or high-Rage Maul proof.",
         "21 Nov 2026 v0.11 source-native long-fight verified Guardian v1.5 landed Roar 30s expiry and safe resist retry, but source kit omits Barkskin so Defensives ON behaviour and real mitigation remain untested. Roar accepted presses may resist and are not equal to debuff auras; prior false-positive red checks preserved. No promotion.",
@@ -575,6 +575,38 @@
             "date": "2026-11-29",
             "basis": "Owner reports latest Feral and Guardian work well and explicitly requests both promoted to Current; exact bytes unchanged. https://github.com/tkbiccay/APLForever-Open/issues/183"
           }
+        },
+        {
+          "revision": "v1.9",
+          "apl_file": "roles/Druid/Candidates/APL_Druid_Guardian_v1.9_Draft.txt",
+          "status": "Draft",
+          "sha256": "680d11e32f464392e0904810a9c36a41c8099985e1dde7596fac276f4832495b",
+          "min_source_release": "v1.0.0",
+          "addon_version": "v1.0.0",
+          "evidence": [
+            {
+              "kind": "source",
+              "reference": "Hekili v1.0.0 0f2919b, Druid.lua 1334–1361 charge Bear-only 5 Rage shared cooldown and plain true range, 1409–1427 FR, 2460–2465 threshold 28; Shared/Consumables.lua 93–196 bag availability/client usable/health and Defensives registration thresholds 30/25; shipped Guardian (wowsims.com).simc and WoWSims pin a4bb3482dff9. Exact v1.8 plus emergency and interrupt lists. Fixed thresholds from shipped defaults, healthstones then potion then FR, no required settings; health consumables follow upstream Defensives (Potions defaults OFF, resource/buff consumables only)."
+            },
+            {
+              "kind": "native",
+              "reference": "Initial unmerged full proposal exact f285b84f8629743497c7553457420342721310bd SHA b4f7c6fcc69f13e29d4a6b327f04384a0198509c151d5e0334595eb817cab2e5; https://github.com/tkbiccay/APLForever-Open/actions/runs/48526449754 job149082330579: 96/2/0/1 known Ret pending; 11/11 interrupt observations and 3/3 matched ordinary pairs pass (27/30/32 requests; 25/28/30 offensive; raw0); 12/14 emergency observations pass, but first-cycle FR at 29% and stone at31% are failures, not waived. Static observability audit run48526449643 job149082371793 also fails. Preserve original exact bytes via commit; split independently tested charge-only delta before main. Suspected upstream separate-display partial-reset stale health (State.lua 6800–6866,6968–6978, Core.lua 2140–2185 order). Counterfactual diagnostic not yet run; no new health audit exception."
+            }
+          ],
+          "test_results": [
+            {
+              "kind": "native_initial_full_proposal",
+              "source": "Hekili Forever v1.0.0 0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d",
+              "reference": "https://github.com/tkbiccay/APLForever-Open/actions/runs/48526449754",
+              "result": "Initial full proposal: charge 11/11, ordinary 3/3 pairs raw0; emergency 12/14, FAILED above threshold. Revised exact charge-only bytes require fresh CI; initial evidence not final-head certification."
+            }
+          ],
+          "rollback_reference": "roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt",
+          "game_build": null,
+          "talents": null,
+          "gear": null,
+          "settings": "Native Interrupts toggle, separate or inline. No additional health thresholds or mandatory settings. Existing v1.8 Barkskin/mitigation untouched.",
+          "caveat": "Unselected charge-only Draft. Full initial unmerged proposal rejected for transient above-threshold emergency recommendations; exact original preserved at f285b84. Health arms parked, no new observability waiver. Revised hash final CI and live pending. Actual interrupt outcome, no TPS/survival/DPS claim."
         }
       ],
       "notes": [
