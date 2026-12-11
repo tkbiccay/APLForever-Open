@@ -6,10 +6,10 @@
   "active": {
     "id": "P0-GUARDIAN-FUNCTIONAL",
     "role": "Druid_Guardian",
-    "goal": "Guardian v1.9 v1.8 + Bear-only feral_charge_interrupt (8–25 yd, 5 Rage, 15s shared, plain true range), health-known combat defensives FR threshold and optional consumables with real bag/health/toggle checks; preserve Roar/Maul/level/stealth/AoE. Independently validate each arm and split blocked arms. Verify health guard audit and Potions off-switch; no unmodelled survival claim.",
+    "goal": "Deliver Guardian v1.9 exact v1.8 plus independently verified Bear-only charge interrupt; emergency arm rejected before merge and parked for source diagnosis.",
     "blocked_by": [],
     "stage": "PR_OPEN",
-    "attempts": 0,
+    "attempts": 1,
     "pr": 220,
     "blocked_reason": null,
     "files": [
@@ -17,8 +17,8 @@
       "experiments/native/aplforever_guardian_functional_v100_spec.lua",
       "tests/native/aplforever_progress_spec.lua"
     ],
-    "done_when": "Exact stored v1.9 source; positive/negative charge, FR, healthstone/potion observations and matched fallback parity; no raw refusals; exact-head all gates green. Split blocked independent arms if necessary; no promotion.",
-    "next_action": "Inspect actual release CI; charge native timing, real observed health, consumables bag/usability/CD and Defensives display; validate each positive, not just absent actions. Fixed shipped default thresholds, health consumables under Defensives, Potions OFF native default. Compare against shipped and exact v1.8. Update Saturday only after green; keep v1.8 protected."
+    "done_when": "Exact stored 680d11e3 charge-only; 11 interrupt controls, 14 emergency absence controls, 3 matched ordinary pairs and all CI pass; no health waiver; diagnostic results explicitly separated. Preserve v1.8 and exact original proposal in git; no promotion.",
+    "next_action": "Inspect final exact release logs and static gates. Initial f285b84 run48526449754 job149082330579: 96/2/0/1 known Ret pending; 11/11 charge and 3/3 ordinary parity raw0, 12/14 emergency, FR29% and stone31% first-update failed. Candidate now charge-only 680d11e3. Diagnostic replay original/shipped normal vs test-only full reset; if confirmed upstream stale cache report minimal repro read-only, no upstream edit. Merge independent charge only if all gates pass; then Maul convergence. Update Saturday exact file only after pass."
   },
   "queue": [
     {
@@ -257,6 +257,21 @@
       "done_when": "Exact v1.7 full file, all native positive/negative gates passed and repeated at final head; v1.6 bytes archived, historical coverage and weekly bundle pass, all exact-head CI green; no selection.",
       "next_action": "Saturday scoped gameplay; no promotion or automatic target count/DPS claim.",
       "outcome": "Merged #219 01fc0febcff07979148ee6531e8b3aa6bf53aab5; final efc2404 15/15 workflows green; exact-release 48445427532 job148807660728 69/0/0/1 known Ret pending; 5/5 BM cases, 19 worlds raw0; range 21/21 and HHA 9/9 historical archive hash verified. Sole unselected v1.7 Draft; v1.4 protected; v1.6 exact Archive."
+    },
+    {
+      "id": "P0-GUARDIAN-EMERGENCY",
+      "role": "Druid_Guardian",
+      "stage": "PARKED",
+      "attempts": 1,
+      "pr": 220,
+      "blocked_reason": "needs_review",
+      "goal": "Resolve unsafe above-threshold first-update health recommendations before any Guardian emergency Draft.",
+      "reason": "Initial full exact f285b84, b4f7c6fc, run48526449754 job149082330579: FR at29% vs28 threshold and stone31% vs30 threshold appear first sample, later absent; unknown-health and bag/CD controls passed. Separate display partial reset before Primary health refresh plausible; not established until counterfactual. Static audit flagged new health lines, no exemption granted.",
+      "review_trigger": "Inspect actual normal/full-reset counterfactual and source cache values; demonstrate safe normal engine threshold transitions and unknown-health guard before release. If engine limitation, upstream issue/reproducer, no change upstream. Do not rerun unchanged health proposal.",
+      "files": [
+        "experiments/native/aplforever_guardian_functional_v100_spec.lua"
+      ],
+      "next_action": "After diagnostic, keep parked if upstream limitation. Reopen only with verified source fix or safe autonomous APL solution."
     }
   ],
   "phase": {
