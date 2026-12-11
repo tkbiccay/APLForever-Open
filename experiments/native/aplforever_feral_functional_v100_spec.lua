@@ -39,6 +39,10 @@ return function(describe,it,assert)
   local char=stock.character()
   if not case.cat then
    char.form=1 -- released druid_loop_world FORMS: bear=1, cat=3
+   -- The Feral fixture starts in Cat with a 1.0s weapon. A Bear probe must
+   -- carry the actual Bear period (Druid.lua BEAR_SWING=2.5; stock Guardian).
+   -- Keep the original mixed-form fixture as a separate diagnostic control.
+   if not case.originalSpeed then char.speed={2.5} end
    char.power={type=1,token="RAGE",max=100,value=case.rage or 60}
   end
   if not case.untrained then
@@ -63,10 +67,18 @@ return function(describe,it,assert)
   for _,name in ipairs({"Primary","Interrupts"}) do assert.is_true(hk.Engine.Subscribe(name,function() end)) end
   local start=H.ctl.now
   for i=1,6 do
+   if case.fullReset then hk.State.fullNext=true end -- diagnostic only
    local ok,err=headless.cycle(H,start+i*0.4);assert.is_true(ok,tostring(err));assert.are.same({},H.errors)
    for _,name in ipairs({"Primary","Interrupts"}) do
     local o=hk.Engine.Output[name]
     out[name][i]=o and o.count>0 and o.recs[1].actionName or "NO_ACTION"
+    if case.rage==0 then
+     local rec=o and o.count>0 and o.recs[1]
+     print("FERAL_CHARGE_RAGE_PICK",profile,case.name,i,name,out[name][i],
+      rec and rec.delay or "none",rec and rec.cost or "none",
+      rec and rec.floors and rec.floors.rage or "none",
+      rec and rec.resources and rec.resources.rage or "none")
+    end
    end
    hk.State.reset("Primary",true)
    local S=hk.State
@@ -75,7 +87,10 @@ return function(describe,it,assert)
    assert.are.equal(case.cat==true,S.buff.cat_form.up,"actual Cat form")
    assert.are.equal(not case.nocast,S.debuff.casting.up,"actual cast observation")
    if case.uninterruptible then assert.are.equal(1,S.debuff.casting.v2) end
-   if case.rage==0 then assert.is_true(S.rage.lo<5) end
+   if case.rage==0 then
+    print("FERAL_CHARGE_RAGE_OBS",profile,case.name,i,H.ctl.power[1],S.rage.actual,S.rage.lo,S.mainhand_speed,S.swing.mh.remains,S.debuff.casting.remains)
+    assert.is_true(S.rage.lo<5)
+   end
    if case.untrained then assert.is_false(S.action.feral_charge_interrupt.known) end
   end
   print("FERAL_CHARGE",profile,case.name,table.concat(out.Primary,","),table.concat(out.Interrupts,","))
@@ -106,6 +121,20 @@ return function(describe,it,assert)
     end
    end)
   end
+ end)
+ -- The original fixture combined Cat weapon speed with Bear Form. Record
+ -- counterfactuals, without counting diagnostic observations as safety passes.
+ describe("Feral low-Rage charge diagnosis",function()
+  it("original versus Bear-speed and full-reset observations",function()
+   for _,case in ipairs({
+    {name="original Cat speed",rage=0,originalSpeed=true},
+    {name="original Cat speed full reset",rage=0,originalSpeed=true,fullReset=true},
+    {name="Bear speed",rage=0},
+    {name="Bear speed full reset",rage=0,fullReset=true},
+   }) do
+    charge("candidate",case);charge("shipped",case)
+   end
+  end)
  end)
  local function progression(profile,seed,lane)
   local C=setmetatable({
