@@ -9,16 +9,16 @@
     "goal": "Feral next complete Draft: Bear-list charge interrupt only (no Cat interrupt, no forced Bear) bundled with independently justified other functional delta; prior #215 TTD findings retained, do not assume bleed_immune proven. Preserve v1.8. No isolated live slot for rare Bear interrupt.",
     "blocked_by": [],
     "stage": "PR_OPEN",
-    "attempts": 0,
+    "attempts": 1,
     "pr": 223,
-    "blocked_reason": null,
+    "blocked_reason": "ci_red",
     "files": [
       "roles/Druid/Candidates/APL_Druid_Feral_v1.9_Draft.txt",
       "experiments/native/aplforever_feral_functional_v100_spec.lua",
       "tests/native/aplforever_progress_spec.lua"
     ],
     "done_when": "Exact full stored 9adeed43, 11 Bear interrupt controls, 3 matched seeds each no-finisher/Bite-only/normal with shipped and exact working; positive accepted capped fallback and no known-finisher regression, raw0; all exact CI; split blocked arm; no promotion.",
-    "next_action": "Inspect actual CI logs; verify actual cap observation and no forced Bear, Feral spec and legal range, ordinary parity. If safe, merge unselected Draft and update live slot only after validation. Keep protected v1.8. Next other verified interrupts."
+    "next_action": "Initial exact 6b821c3825464863fa0a1d30fc25d665e4ed0aa9 release48827444428 job150132433418: 135/1/0/1 known Ret pending, 14 active lists compiler/reject/inactive0. All 9 matched progression cases pass, 27 worlds raw0; missing-both builders11→70, capped0→59, 6 known-finisher pairs exact parity; charge10/11, low-Rage negative fails. Fixture had Cat 1.0s weapon while forcing Bear; correct to stock Bear 2.5s; preserve original mixed fixture diagnostic, compare normal/fullNext and record pick delay/floor/cost and observed Rage/swing. Cause not yet confirmed. Strict low-Rage negative remains. If corrected fixture still fails, isolate source timing or split independently proven fallback and park charge. No waiver, no upstream edits. Check final exact-head CI."
   },
   "queue": [
     {
