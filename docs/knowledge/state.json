@@ -8,13 +8,17 @@
     "role": "Druid_Feral",
     "goal": "Feral next complete Draft: Bear-list charge interrupt only (no Cat interrupt, no forced Bear) bundled with independently justified other functional delta; prior #215 TTD findings retained, do not assume bleed_immune proven. Preserve v1.8. No isolated live slot for rare Bear interrupt.",
     "blocked_by": [],
-    "stage": "READY",
+    "stage": "PR_OPEN",
     "attempts": 0,
-    "pr": null,
+    "pr": 223,
     "blocked_reason": null,
-    "files": [],
-    "done_when": "Source-verified full standalone Feral Draft with meaningful functional delta, separate positive/negative arms, matched shipped and exact v1.8 comparison, no protected changes, exact CI.",
-    "next_action": "Audit shipped Feral vs exact v1.8; confirm Bear-only interrupt and find independently justified other delta. Preserve health-cache limitation and #215 TTD negative evidence."
+    "files": [
+      "roles/Druid/Candidates/APL_Druid_Feral_v1.9_Draft.txt",
+      "experiments/native/aplforever_feral_functional_v100_spec.lua",
+      "tests/native/aplforever_progress_spec.lua"
+    ],
+    "done_when": "Exact full stored 9adeed43, 11 Bear interrupt controls, 3 matched seeds each no-finisher/Bite-only/normal with shipped and exact working; positive accepted capped fallback and no known-finisher regression, raw0; all exact CI; split blocked arm; no promotion.",
+    "next_action": "Inspect actual CI logs; verify actual cap observation and no forced Bear, Feral spec and legal range, ordinary parity. If safe, merge unselected Draft and update live slot only after validation. Keep protected v1.8. Next other verified interrupts."
   },
   "queue": [
     {
@@ -548,5 +552,5 @@
     "recording_rule": "Owner may submit one slot.result object at a time with exact role/path/hash/session. Pass flags Draft for owner designation review only (not Approved); Fail parks failed Draft with snap and exact repro next task, retain all bytes; Unclear/deferred remains waiting; Current retests never imply new selection. Missing setup/evidence => Unclear. Maintain separate independent session records if repeated; no overwrite/delete historical evidence.",
     "next_week_rule": "Before each Saturday UK, review actual owner results and current pin/catalogue on demand; choose Guardian/BM then Feral if Draft exists, else optional Current retest; oldest eligible untested other-role Draft (verify exact history and native compatibility). Max4, each <=10min; never create a Draft just for testing; one waiting per role except defect. Archive previous weekly record in state history without removing evidence. If actual toon/level/ability unavailable, defer. No new schedule."
   },
-  "main_sha_seen": "1a263d35782c9410a4595e16ec6af669523d9762"
+  "main_sha_seen": "835705d700dcf7b791f546ca0311cf75455d2f11"
 }
