@@ -591,6 +591,10 @@
             {
               "kind": "native",
               "reference": "Initial unmerged full proposal exact f285b84f8629743497c7553457420342721310bd SHA b4f7c6fcc69f13e29d4a6b327f04384a0198509c151d5e0334595eb817cab2e5; https://github.com/tkbiccay/APLForever-Open/actions/runs/48526449754 job149082330579: 96/2/0/1 known Ret pending; 11/11 interrupt observations and 3/3 matched ordinary pairs pass (27/30/32 requests; 25/28/30 offensive; raw0); 12/14 emergency observations pass, but first-cycle FR at 29% and stone at31% are failures, not waived. Static observability audit run48526449643 job149082371793 also fails. Preserve original exact bytes via commit; split independently tested charge-only delta before main. Suspected upstream separate-display partial-reset stale health (State.lua 6800–6866,6968–6978, Core.lua 2140–2185 order). Counterfactual diagnostic not yet run; no new health audit exception."
+            },
+            {
+              "kind": "native",
+              "reference": "Final dd3e07e0c4dd705e495a3eec90b85f6ca96feb89 13/13 CI; https://github.com/tkbiccay/APLForever-Open/actions/runs/48750731187 job149865533489: 11 active lists, zero compiler/reject/inactive; 100/0/0/1 known Ret pending. Charge 11/11, emergency absence 14/14, ordinary parity 3/3 pairs raw0; diagnostic confirms rejected/shipped stale health at first separate publish (observed .29/.31, cached10%), full-reset corrects. Merged #220 1a263d3. Live incidence and interrupt outcome not proven."
             }
           ],
           "test_results": [
@@ -599,6 +603,12 @@
               "source": "Hekili Forever v1.0.0 0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d",
               "reference": "https://github.com/tkbiccay/APLForever-Open/actions/runs/48526449754",
               "result": "Initial full proposal: charge 11/11, ordinary 3/3 pairs raw0; emergency 12/14, FAILED above threshold. Revised exact charge-only bytes require fresh CI; initial evidence not final-head certification."
+            },
+            {
+              "kind": "source_native_v100_guardian_charge",
+              "source": "Hekili Forever v1.0.0 0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d",
+              "reference": "https://github.com/tkbiccay/APLForever-Open/actions/runs/48750731187",
+              "result": "PASS exact charge-only hash, scoped recommendation controls and ordinary progression; emergency arm excluded. Live pending."
             }
           ],
           "rollback_reference": "roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt",
@@ -606,7 +616,7 @@
           "talents": null,
           "gear": null,
           "settings": "Native Interrupts toggle, separate or inline. No additional health thresholds or mandatory settings. Existing v1.8 Barkskin/mitigation untouched.",
-          "caveat": "Unselected charge-only Draft. Full initial unmerged proposal rejected for transient above-threshold emergency recommendations; exact original preserved at f285b84. Health arms parked, no new observability waiver. Revised hash final CI and live pending. Actual interrupt outcome, no TPS/survival/DPS claim."
+          "caveat": "Unselected native-tested charge-only Draft; original emergency proposal rejected and preserved at f285b84. Confirmed stale health cache in source-native separate display diagnostic, no live incidence proof. No health waiver or actual interrupt/survival/TPS/DPS claim. Gameplay pending."
         }
       ],
       "notes": [

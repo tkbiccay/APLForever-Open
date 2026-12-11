@@ -4,37 +4,19 @@
     "sha": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
   },
   "active": {
-    "id": "P0-GUARDIAN-FUNCTIONAL",
-    "role": "Druid_Guardian",
-    "goal": "Deliver Guardian v1.9 exact v1.8 plus independently verified Bear-only charge interrupt; emergency arm rejected before merge and parked for source diagnosis.",
+    "id": "P1-FERAL-SHIPPED-DELTA",
+    "role": "Druid_Feral",
+    "goal": "Feral next complete Draft: Bear-list charge interrupt only (no Cat interrupt, no forced Bear) bundled with independently justified other functional delta; prior #215 TTD findings retained, do not assume bleed_immune proven. Preserve v1.8. No isolated live slot for rare Bear interrupt.",
     "blocked_by": [],
-    "stage": "PR_OPEN",
-    "attempts": 1,
-    "pr": 220,
+    "stage": "READY",
+    "attempts": 0,
+    "pr": null,
     "blocked_reason": null,
-    "files": [
-      "roles/Druid/Candidates/APL_Druid_Guardian_v1.9_Draft.txt",
-      "experiments/native/aplforever_guardian_functional_v100_spec.lua",
-      "tests/native/aplforever_progress_spec.lua"
-    ],
-    "done_when": "Exact stored 680d11e3 charge-only; 11 interrupt controls, 14 emergency absence controls, 3 matched ordinary pairs and all CI pass; no health waiver; diagnostic results explicitly separated. Preserve v1.8 and exact original proposal in git; no promotion.",
-    "next_action": "Inspect final exact release logs and static gates. Initial f285b84 run48526449754 job149082330579: 96/2/0/1 known Ret pending; 11/11 charge and 3/3 ordinary parity raw0, 12/14 emergency, FR29% and stone31% first-update failed. Candidate now charge-only 680d11e3. Diagnostic replay original/shipped normal vs test-only full reset; if confirmed upstream stale cache report minimal repro read-only, no upstream edit. Merge independent charge only if all gates pass; then Maul convergence. Update Saturday exact file only after pass."
+    "files": [],
+    "done_when": "Source-verified full standalone Feral Draft with meaningful functional delta, separate positive/negative arms, matched shipped and exact v1.8 comparison, no protected changes, exact CI.",
+    "next_action": "Audit shipped Feral vs exact v1.8; confirm Bear-only interrupt and find independently justified other delta. Preserve health-cache limitation and #215 TTD negative evidence."
   },
   "queue": [
-    {
-      "id": "P0-GUARDIAN-MAUL-CONVERGENCE",
-      "role": "Druid_Guardian",
-      "goal": "Later shipped Maul reserve + verified Roar/Swipe constraints; preserve no requeue, consider existing Lacerate reserve and clearcasting guards; safety and press-diff, no native TPS claim or repeat #206 blindly.",
-      "blocked_by": [
-        "P0-GUARDIAN-FUNCTIONAL"
-      ]
-    },
-    {
-      "id": "P1-FERAL-SHIPPED-DELTA",
-      "role": "Druid_Feral",
-      "goal": "Feral next complete Draft: Bear-list charge interrupt only (no Cat interrupt, no forced Bear) bundled with independently justified other functional delta; prior #215 TTD findings retained, do not assume bleed_immune proven. Preserve v1.8. No isolated live slot for rare Bear interrupt.",
-      "blocked_by": []
-    },
     {
       "id": "P1-OTHER-INTERRUPTS",
       "role": "Balance / Mage / Rogue / Shaman / Shadow / Warrior_Protection",
@@ -266,12 +248,49 @@
       "pr": 220,
       "blocked_reason": "needs_review",
       "goal": "Resolve unsafe above-threshold first-update health recommendations before any Guardian emergency Draft.",
-      "reason": "Initial full exact f285b84, b4f7c6fc, run48526449754 job149082330579: FR at29% vs28 threshold and stone31% vs30 threshold appear first sample, later absent; unknown-health and bag/CD controls passed. Separate display partial reset before Primary health refresh plausible; not established until counterfactual. Static audit flagged new health lines, no exemption granted.",
-      "review_trigger": "Inspect actual normal/full-reset counterfactual and source cache values; demonstrate safe normal engine threshold transitions and unknown-health guard before release. If engine limitation, upstream issue/reproducer, no change upstream. Do not rerun unchanged health proposal.",
+      "reason": "Initial full exact f285b84, b4f7c6fc, run48526449754 job149082330579: FR at29% vs28 threshold and stone31% vs30 threshold appear first sample, later absent; unknown-health and bag/CD controls passed. Separate display partial reset before Primary health refresh plausible; not established until counterfactual. Static audit flagged new health lines, no exemption granted. Confirmed native cause exact dd3e07e run48750731187 job149865533489: both rejected and shipped .29/.31 Belief but State.health.actual100/max1000=10% first separate publish; fullNext test-only refresh corrects all four first publishes. No live incidence proof; upstream read-only.",
+      "review_trigger": "Verified upstream refresh fix or independently safe normal-engine autonomous solution; repeat threshold, unknown-health, bag and toggle controls.",
       "files": [
         "experiments/native/aplforever_guardian_functional_v100_spec.lua"
       ],
-      "next_action": "After diagnostic, keep parked if upstream limitation. Reopen only with verified source fix or safe autonomous APL solution."
+      "next_action": "Park. Preserve reproducible diagnostic in #220; no upstream edit or health audit exemption."
+    },
+    {
+      "id": "P0-GUARDIAN-FUNCTIONAL",
+      "role": "Druid_Guardian",
+      "goal": "Deliver Guardian v1.9 exact v1.8 plus independently verified Bear-only charge interrupt; emergency arm rejected before merge and parked for source diagnosis.",
+      "blocked_by": [],
+      "stage": "Draft",
+      "attempts": 1,
+      "pr": 220,
+      "blocked_reason": null,
+      "files": [
+        "roles/Druid/Candidates/APL_Druid_Guardian_v1.9_Draft.txt",
+        "experiments/native/aplforever_guardian_functional_v100_spec.lua",
+        "tests/native/aplforever_progress_spec.lua"
+      ],
+      "done_when": "Exact stored 680d11e3 charge-only; 11 interrupt controls, 14 emergency absence controls, 3 matched ordinary pairs and all CI pass; no health waiver; diagnostic results explicitly separated. Preserve v1.8 and exact original proposal in git; no promotion.",
+      "next_action": "Scoped Saturday gameplay; no promotion.",
+      "outcome": "Merged #220 1a263d35782c9410a4595e16ec6af669523d9762; exact dd3e07e 13/13 workflows green, release 48750731187 job149865533489 100/0/0/1 known Ret pending, 11/11 charge and 14 emergency absence controls, 3/3 matched pairs raw0. Sole v1.9 charge-only Draft; v1.8 protected."
+    },
+    {
+      "id": "P0-GUARDIAN-MAUL-CONVERGENCE",
+      "role": "Druid_Guardian",
+      "goal": "Later shipped Maul reserve + verified Roar/Swipe constraints; preserve no requeue, consider existing Lacerate reserve and clearcasting guards; safety and press-diff, no native TPS claim or repeat #206 blindly.",
+      "blocked_by": [],
+      "stage": "RETAINED",
+      "attempts": 0,
+      "pr": 222,
+      "blocked_reason": null,
+      "files": [
+        "experiments/native/aplforever_guardian_maul_reserve_v100_spec.lua",
+        "tests/native/aplforever_progress_spec.lua"
+      ],
+      "done_when": "Measured 3 seeds x5 lanes x4 profiles, actual paid Maul vs queued/cancelled, no added refusals/short/early Roar loss, compare shipped/working/sole v1.9. Inert/unsafe retain; meaningful safe delta can become full v1.10 only after reviewed exact v1.9 archival and fresh CI.",
+      "next_action": "Do not rerun unchanged hypothesis.",
+      "outcome": "Exact 0d6f1e1 12/12 green; release48772164468 job149938796981 115/0/0/1. 60 worlds; paid28→25, cancelled2→2, core301→299, raw/short0, early Roar76.4→76.6. 12 ordinary sets same logged metrics; all 3 Bite-only/no-Ferocity paid one fewer. Retain v1.9, no v1.10.",
+      "reason": "Safe measured proposal does not improve rotation; no performance justification. Shipped Roar default OFF, comparison not mitigation-equivalent.",
+      "review_trigger": "New faithful outcome evidence or distinct source-confirmed improvement, not another arbitrary reserve adjustment."
     }
   ],
   "phase": {
@@ -312,30 +331,31 @@
       "sha": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
     },
     "source_main": "3cc0917a53b2724dd2a39323ea8c7ecdf843d689",
-    "import_evidence": "PR204 final6fc656f release47685484593,40 clean/1 blocked; all four chosen exact profiles included; native smoke only. BM v1.7: run48156867796 job147798511601 exact725641e; native 69/0/0/1, 5/5 BM targeted; final efc2404 15/15 green and merged #219.",
-    "selection_notes": "No Guardian/Feral active Draft: optional Current retests, not new Drafts. BM v1.7 replaces the previously unplayed v1.6 slot following native settings/default parity; v1.6 retained as exact archived comparator. Final publication CI required. Paladin Protection v1.1 (20 Nov 20:04:49 UTC public path introduction) oldest remaining current-release measured latest Draft. Ret v1.2 earlier historical 14 Nov but v1.0.0 unmeasured and R1 owner gate; Fury v1.2 18 Nov not latest exact-release audited, distinct v1.3 exists; don't create or promote replacements. Oldest criterion on eligible latest Draft by public path history, not fabricated author dates. Multiple pre-existing alternatives retained, no path changes.",
+    "import_evidence": "PR204 final6fc656f release47685484593,40 clean/1 blocked; all four chosen exact profiles included; native smoke only. BM v1.7: run48156867796 job147798511601 exact725641e; native 69/0/0/1, 5/5 BM targeted; final efc2404 15/15 green and merged #219. Guardian v1.9 exact dd3e07e release48750731187 job149865533489 100/0/0/1; 13/13 workflows green; merged #220.",
+    "selection_notes": "Guardian v1.9 native-tested charge-only Draft; Feral remains optional Current retest. BM v1.7 replaces the previously unplayed v1.6 slot following native settings/default parity; v1.6 retained as exact archived comparator. BM final CI passed and merged #219. Paladin Protection v1.1 (20 Nov 20:04:49 UTC public path introduction) oldest remaining current-release measured latest Draft. Ret v1.2 earlier historical 14 Nov but v1.0.0 unmeasured and R1 owner gate; Fury v1.2 18 Nov not latest exact-release audited, distinct v1.3 exists; don't create or promote replacements. Oldest criterion on eligible latest Draft by public path history, not fabricated author dates. Multiple pre-existing alternatives retained, no path changes.",
     "slots": [
       {
         "role": "Druid_Guardian",
-        "revision": "v1.8",
-        "kind": "current_retest",
-        "title": "Guardian v1.8 — Current retest (no active Draft)",
-        "settings": "Bear Form trained; native Defensives ON, normal AoE mode; bleed_immune OFF; keep usual Major/Minor/Require Toggle settings.",
+        "revision": "v1.9",
+        "kind": "draft",
+        "title": "Guardian v1.9 — Bear interrupt and ordinary rotation",
+        "settings": "Bear Form trained; native Interrupts ON, Defensives ON, normal AoE and usual Major/Minor/Require Toggle. Feral Charge if learned; no required extra setting.",
         "context": "Your actual level; safe same-level solo Bear mobs, then a natural group of 3+ only if Roar and Swipe trained and safe; no forced threat or low health.",
         "steps": [
-          "2 min: confirm exact import and settings; safe solo low-Rage pull.",
-          "4 min: observe legal Primal Bite/Lacerate/Maul and the next three actual actions; pooling is allowed.",
-          "4 min: if naturally eligible, observe early Roar and follow-on Swipe in group; otherwise record Unclear for this branch."
+          "2 min: save v1.8, import v1.9 separately and confirm SHA/settings.",
+          "4 min: compare ordinary safe Bear pulls, Rage spend/paid Maul and Roar continuation if naturally eligible.",
+          "4 min: if a safe interruptible caster and legal 8–25 yd range arise, observe charge recommendation, actual interrupt and next actions; test Interrupts OFF only if safe; otherwise Unclear."
         ],
         "watch": [
           "No repeated unusable spender or form loop; actual next-swing Maul, not just queued icon.",
           "Early Roar only with observed eligibility and reserve; actual debuff and legal continuation.",
-          "Barkskin only when trained/eligible; do not turn off needed protection."
+          "Barkskin only when trained/eligible; do not turn off needed protection.",
+          "Charge only when learned, interruptible cast, valid range and enough Rage; no repeat without eligibility. Emergency arm excluded; no deliberate low-health tests."
         ],
         "snap": "Capture /hek snap at refused/stuck spender, missing eligible Roar or unexpected repeat, or one representative eligible pull if successful.",
-        "compare": "Current itself; no new Candidate or superiority claim. Optional comparable shipped pull only if time/safe.",
-        "apl_file": "roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt",
-        "sha256": "c318d2cdc2e63efd505735ed6cdc22b6fbdc88e6637c55a29c7f87248ee407ad",
+        "compare": "Exact protected v1.8 comparator; optional shipped pull only if safe. No superiority claim.",
+        "apl_file": "roles/Druid/Candidates/APL_Druid_Guardian_v1.9_Draft.txt",
+        "sha256": "680d11e32f464392e0904810a9c36a41c8099985e1dde7596fac276f4832495b",
         "comparator": {
           "apl_file": "roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt",
           "sha256": "c318d2cdc2e63efd505735ed6cdc22b6fbdc88e6637c55a29c7f87248ee407ad",
@@ -528,5 +548,5 @@
     "recording_rule": "Owner may submit one slot.result object at a time with exact role/path/hash/session. Pass flags Draft for owner designation review only (not Approved); Fail parks failed Draft with snap and exact repro next task, retain all bytes; Unclear/deferred remains waiting; Current retests never imply new selection. Missing setup/evidence => Unclear. Maintain separate independent session records if repeated; no overwrite/delete historical evidence.",
     "next_week_rule": "Before each Saturday UK, review actual owner results and current pin/catalogue on demand; choose Guardian/BM then Feral if Draft exists, else optional Current retest; oldest eligible untested other-role Draft (verify exact history and native compatibility). Max4, each <=10min; never create a Draft just for testing; one waiting per role except defect. Archive previous weekly record in state history without removing evidence. If actual toon/level/ability unavailable, defer. No new schedule."
   },
-  "main_sha_seen": "01fc0febcff07979148ee6531e8b3aa6bf53aab5"
+  "main_sha_seen": "1a263d35782c9410a4595e16ec6af669523d9762"
 }

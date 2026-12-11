@@ -1,31 +1,32 @@
 # Weekly live testing — Saturday 12 December 2026
 
-Release v1.0.0 `0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d`; WoWSims `a4bb3482dff9ebdab523139459092800934b7d00`. Step5 owner directive. No Guardian/Feral active Draft: optional Current retests, not new Drafts. BM v1.7 replaces the unplayed v1.6 slot; v1.6 is an exact archived comparator. Final CI required. Paladin Protection v1.1 (20 Nov 20:04:49 UTC public path introduction) oldest remaining current-release measured latest Draft. Ret v1.2 earlier historical 14 Nov but v1.0.0 unmeasured and R1 owner gate; Fury v1.2 18 Nov not latest exact-release audited, distinct v1.3 exists; don't create or promote replacements. Oldest criterion on eligible latest Draft by public path history, not fabricated author dates. Multiple pre-existing alternatives retained, no path changes.
+Release v1.0.0 `0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d`; WoWSims `a4bb3482dff9ebdab523139459092800934b7d00`. Step5 owner directive. Guardian v1.9 native-tested charge-only Draft; Feral optional Current retest. BM v1.7 replaces the unplayed v1.6 slot; v1.6 is an exact archived comparator. BM final CI passed and merged #219. Paladin Protection v1.1 (20 Nov 20:04:49 UTC public path introduction) oldest remaining current-release measured latest Draft. Ret v1.2 earlier historical 14 Nov but v1.0.0 unmeasured and R1 owner gate; Fury v1.2 18 Nov not latest exact-release audited, distinct v1.3 exists; don't create or promote replacements. Oldest criterion on eligible latest Draft by public path history, not fabricated author dates. Multiple pre-existing alternatives retained, no path changes.
 
 **Maximum 40 minutes play**, four independent <=10-minute scripts. Common setup: download exact Raw files or build the checked weekly ZIP with `python scripts/build_testing_bundle.py --weekly --output testing-weekly.zip`. Keep existing playable profile and import each under a separate name. PowerShell `Get-FileHash -Algorithm SHA256`; verify actual game build, addon, level/talents/gear, toggles/AoE/Require Toggle, warnings. If mismatch or missing ability, defer/Unclear. Never force low health, pet death, unsafe tanking or dummies. The native compatibility audit is not gameplay approval. No required tick box. Prior profile restored if issue; protected file not necessarily proven working.
 
-## 1. Guardian v1.8 — Current retest (no active Draft)
+## 1. Guardian v1.9 — Bear interrupt and ordinary rotation
 
-Import: [roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt](../roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt)
-SHA-256: `c318d2cdc2e63efd505735ed6cdc22b6fbdc88e6637c55a29c7f87248ee407ad`
+Import: [roles/Druid/Candidates/APL_Druid_Guardian_v1.9_Draft.txt](../roles/Druid/Candidates/APL_Druid_Guardian_v1.9_Draft.txt)
+SHA-256: `680d11e32f464392e0904810a9c36a41c8099985e1dde7596fac276f4832495b`
 Comparator: [roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt](../roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt), `c318d2cdc2e63efd505735ed6cdc22b6fbdc88e6637c55a29c7f87248ee407ad`.
 
-Settings: Bear Form trained; native Defensives ON, normal AoE mode; bleed_immune OFF; keep usual Major/Minor/Require Toggle settings.
+Settings: Bear Form trained; native Interrupts ON, Defensives ON, normal AoE and usual Major/Minor/Require Toggle. Feral Charge if learned; no required extra setting.
 
-Where: Your actual level; safe same-level solo Bear mobs, then a natural group of 3+ only if Roar and Swipe trained and safe; no forced threat or low health.
+Where: Actual level; safe solo mobs and naturally eligible caster, group only if safe. No forced threat, low health or unsafe pull.
 
-- 2 min: confirm exact import and settings; safe solo low-Rage pull.
-- 4 min: observe legal Primal Bite/Lacerate/Maul and the next three actual actions; pooling is allowed.
-- 4 min: if naturally eligible, observe early Roar and follow-on Swipe in group; otherwise record Unclear for this branch.
+- 2 min: save v1.8, import v1.9 separately and confirm SHA/settings.
+- 4 min: compare ordinary safe Bear pulls, Rage spend/paid Maul and Roar continuation if naturally eligible.
+- 4 min: if a safe interruptible caster and legal 8–25 yd range arise, observe charge recommendation, actual interrupt and next actions; test Interrupts OFF only if safe; otherwise Unclear.
 
 Watch:
 - No repeated unusable spender or form loop; actual next-swing Maul, not just queued icon.
 - Early Roar only with observed eligibility and reserve; actual debuff and legal continuation.
-- Barkskin only when trained/eligible; do not turn off needed protection.
+- Charge only when learned, interruptible cast, valid range and enough Rage; no repeat without eligibility.
+- Emergency arm excluded; no deliberate low-health tests. Keep needed protection ON.
 
-Snapshot: Capture /hek snap at refused/stuck spender, missing eligible Roar or unexpected repeat, or one representative eligible pull if successful.
+Snapshot: /hek snap at missing eligible charge, refused/stuck spender, unexpected repeat or representative successful pull.
 
-Comparison: Current itself; no new Candidate or superiority claim. Optional comparable shipped pull only if time/safe.
+Comparison: Exact protected v1.8; optional comparable shipped pull only if safe. No superiority claim.
 
 Result (one update to this role's `weekly_live.slots[].result`): Pass / Fail / Unclear; date, setup, notes, actual actions, comparison, tested/untested, snap text. Do not infer pass from recommendation only.
 
