@@ -491,6 +491,8 @@ describe("imported APLForever cast progression", function()
         guardian(describe, it, assert)
         local maul = dofile(root .. "/experiments/native/aplforever_guardian_maul_reserve_v100_spec.lua")
         maul(describe, it, assert)
+        local feral = dofile(root .. "/experiments/native/aplforever_feral_functional_v100_spec.lua")
+        feral(describe, it, assert)
     end
 end)
 

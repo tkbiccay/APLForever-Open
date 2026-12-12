@@ -50,7 +50,7 @@
       "last_working_apl": "roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorking.txt",
       "last_approved_apl": null,
       "shipped_default_apl": null,
-      "latest_revision": "v1.8",
+      "latest_revision": "v1.9",
       "limitations": [
         "Archived Cat/Bear/caster branches require evidence-based review: distinguish legitimate pre-unlock and defensive shifts from sustained off-role rotation. Preserve original APL unchanged.",
         "Unpromoted Feral DPS v1.1 Candidate must prove Shred/Claw castability by position and resolve combo-point and Shifting Power observability. Current v1.0 remains a Draft, not proven working.",
@@ -288,6 +288,27 @@
             "date": "2026-11-29",
             "basis": "Owner reports latest Feral and Guardian work well and explicitly requests both promoted to Current; exact bytes unchanged. https://github.com/tkbiccay/APLForever-Open/issues/183"
           }
+        },
+        {
+          "revision": "v1.9",
+          "apl_file": "roles/Druid/Candidates/APL_Druid_Feral_v1.9_Draft.txt",
+          "status": "Draft",
+          "sha256": "9adeed431a63c24e723bc02c929a48b65f05a96843d8aebca11e830f74c9dbb0",
+          "min_source_release": "v1.0.0",
+          "addon_version": "v1.0.0",
+          "evidence": [
+            {
+              "kind": "source",
+              "reference": "Released Hekili v1.0.0 0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d: Druid.lua 1334–1361 Bear-only charge native interrupt, plain range, 5 Rage; 1364–1407 Bite; 2027–2052 Shred; Feral (wowsims.com).simc WoWSims a4bb3482dff9. Exact v1.8 builders all CP<5; if both finishers untrained, CP cap blocks offensive continuation. Add only cap fallback with both unknown, learned affordable builders and existing rear proxy. No TTD/bleed immunity/health change. Native positive/negative evidence pending."
+            }
+          ],
+          "test_results": [],
+          "rollback_reference": "roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorking.txt",
+          "game_build": null,
+          "talents": null,
+          "gear": null,
+          "settings": "Native Interrupts toggle; no extra setting or forced Bear shift. Cat fallback only when both finishers untrained; preserve existing finisher and health guards.",
+          "caveat": "Unselected Draft; native and live validation pending. Missing-finisher spellbook probe is not proof of level-specific training schedule. No DPS claim."
         }
       ],
       "apl_name": "Druid_Feral",

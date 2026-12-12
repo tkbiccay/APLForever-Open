@@ -8,13 +8,17 @@
     "role": "Druid_Feral",
     "goal": "Feral next complete Draft: Bear-list charge interrupt only (no Cat interrupt, no forced Bear) bundled with independently justified other functional delta; prior #215 TTD findings retained, do not assume bleed_immune proven. Preserve v1.8. No isolated live slot for rare Bear interrupt.",
     "blocked_by": [],
-    "stage": "READY",
-    "attempts": 0,
-    "pr": null,
-    "blocked_reason": null,
-    "files": [],
-    "done_when": "Source-verified full standalone Feral Draft with meaningful functional delta, separate positive/negative arms, matched shipped and exact v1.8 comparison, no protected changes, exact CI.",
-    "next_action": "Audit shipped Feral vs exact v1.8; confirm Bear-only interrupt and find independently justified other delta. Preserve health-cache limitation and #215 TTD negative evidence."
+    "stage": "PR_OPEN",
+    "attempts": 1,
+    "pr": 223,
+    "blocked_reason": "ci_red",
+    "files": [
+      "roles/Druid/Candidates/APL_Druid_Feral_v1.9_Draft.txt",
+      "experiments/native/aplforever_feral_functional_v100_spec.lua",
+      "tests/native/aplforever_progress_spec.lua"
+    ],
+    "done_when": "Exact full stored 9adeed43, 11 Bear interrupt controls, 3 matched seeds each no-finisher/Bite-only/normal with shipped and exact working; positive accepted capped fallback and no known-finisher regression, raw0; all exact CI; split blocked arm; no promotion.",
+    "next_action": "Initial exact 6b821c3825464863fa0a1d30fc25d665e4ed0aa9 release48827444428 job150132433418: 135/1/0/1 known Ret pending, 14 active lists compiler/reject/inactive0. All 9 matched progression cases pass, 27 worlds raw0; missing-both builders11→70, capped0→59, 6 known-finisher pairs exact parity; charge10/11, low-Rage negative fails. Fixture had Cat 1.0s weapon while forcing Bear; correct to stock Bear 2.5s; preserve original mixed fixture diagnostic, compare normal/fullNext and record pick delay/floor/cost and observed Rage/swing. Cause not yet confirmed. Strict low-Rage negative remains. If corrected fixture still fails, isolate source timing or split independently proven fallback and park charge. No waiver, no upstream edits. Check final exact-head CI."
   },
   "queue": [
     {
@@ -548,5 +552,5 @@
     "recording_rule": "Owner may submit one slot.result object at a time with exact role/path/hash/session. Pass flags Draft for owner designation review only (not Approved); Fail parks failed Draft with snap and exact repro next task, retain all bytes; Unclear/deferred remains waiting; Current retests never imply new selection. Missing setup/evidence => Unclear. Maintain separate independent session records if repeated; no overwrite/delete historical evidence.",
     "next_week_rule": "Before each Saturday UK, review actual owner results and current pin/catalogue on demand; choose Guardian/BM then Feral if Draft exists, else optional Current retest; oldest eligible untested other-role Draft (verify exact history and native compatibility). Max4, each <=10min; never create a Draft just for testing; one waiting per role except defect. Archive previous weekly record in state history without removing evidence. If actual toon/level/ability unavailable, defer. No new schedule."
   },
-  "main_sha_seen": "1a263d35782c9410a4595e16ec6af669523d9762"
+  "main_sha_seen": "835705d700dcf7b791f546ca0311cf75455d2f11"
 }
