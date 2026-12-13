@@ -9,16 +9,16 @@
     "goal": "Deliver full v1.1 Counterspell-only functional delta vs shipped and exact protected v1.0, no reported working Frost available.",
     "blocked_by": [],
     "stage": "PR_OPEN",
-    "attempts": 0,
+    "attempts": 1,
     "pr": 225,
-    "blocked_reason": null,
+    "blocked_reason": "ci_red",
     "files": [
       "roles/Mage/Candidates/APL_Mage_Frost_v1.1_Draft.txt",
       "experiments/native/aplforever_frost_interrupt_v100_spec.lua",
       "tests/native/aplforever_progress_spec.lua"
     ],
     "done_when": "Exact stored 7e1e5ae0 import; 8 controls and 6 matched pairs/18 worlds; positive reachable, negative suppress, custom raw0, exact ordinary trace/Mana parity; exact-head CI; no selection.",
-    "next_action": "Inspect actual CI and observations. Native unknown-range permissive; do not claim hidden-range safety. Lockout/CD and late forecast not yet exercised, test if source-supported. Verify no-cast AoE observation. Preserve v1.0. Next audit other interrupt roles."
+    "next_action": "Initial exact 3bf2a610561a118c129639344e1f8b904eee5762 release49120999251 job151102044720: 149/3/0/1 known Ret pending, 11/12 CI; exact Frost 7e1e5ae0 import8 active lists, compile/reject/inactive0. Charge controls 7/8; zero-Mana first separate publish Counterspell delay1.35, floor150.9775 cost100, after Primary observation actual/floor0; later no picks. Suspected partial-reset resource/forecast cache or regen, not confirmed. ST3/3 parity, manual AoE seed30503 parity raw0; protected comparator raw1 seeds30417/30509 aborted candidate and shipped runs before comparison. Added normal/fullNext test-only diagnostics candidate/shipped, cached actual/floor/regen and pick timing; AoE score both custom and shipped before enforcing unchanged raw0 assertions, capture refusal key/reason/true Mana/cost/forecast. No APL changes, no waiver. Check exact CI; fix responsible in-scope layer or park after second unresolved attempt and bounded Claude review. Keep v1.0 protected."
   },
   "queue": [
     {
