@@ -56,9 +56,22 @@ return function(describe,it,assert)
    H.Fire(case.uninterruptible and "UNIT_SPELLCAST_NOT_INTERRUPTIBLE" or "UNIT_SPELLCAST_INTERRUPTIBLE","target")
   end
   local out={Primary={},Interrupts={}}
-  for _,name in ipairs({"Primary","Interrupts"}) do assert.is_true(hk.Engine.Subscribe(name,function() end)) end
+  for _,name in ipairs({"Primary","Interrupts"}) do
+   assert.is_true(hk.Engine.Subscribe(name,function()
+    if case.diagnostic and name=="Interrupts" then
+     local S=hk.State
+     local o=hk.Engine.Output[name]
+     local rec=o and o.count>0 and o.recs[1]
+     print("FROST_MANA_CACHE",profile,case.name,H.ctl.now,H.ctl.power[0],
+      S.mana.actual,S.mana.actual_lo,S.mana.lo,S.mana.active_regen,S.mana.inactive_regen,
+      rec and rec.actionName or "NO_ACTION",rec and rec.delay or "none",
+      rec and rec.floors and rec.floors.mana or "none")
+    end
+   end))
+  end
   local start=H.ctl.now
   for i=1,6 do
+   if case.fullReset then hk.State.fullNext=true end -- test-only causal counterfactual
    local ok,err=headless.cycle(H,start+i*0.4);assert.is_true(ok,tostring(err));assert.are.same({},H.errors)
    for _,name in ipairs({"Primary","Interrupts"}) do
     local o=hk.Engine.Output[name]
@@ -106,6 +119,16 @@ return function(describe,it,assert)
    end)
   end
  end)
+ -- Preserve the strict zero-Mana negative above. These diagnostics compare
+ -- the actual released engine with a test-only full refresh, not a workaround.
+ describe("Frost first-publish Mana diagnostic",function()
+  it("candidate and shipped normal versus full refresh",function()
+   for _,profile in ipairs({"candidate","shipped"}) do
+    trial(profile,{name="zero Mana normal diagnostic",mana=0,diagnostic=true})
+    trial(profile,{name="zero Mana full refresh diagnostic",mana=0,diagnostic=true,fullReset=true})
+   end
+  end)
+ end)
  local function progression(profile,seed,lane)
   local C=setmetatable({SCENARIO="game",WORLD=setmetatable({power=lane.mana,attackers=lane.mobs,distance=lane.distance,mobHealth=1e9},{__index=stock.WORLD})},{__index=stock})
   local L=loop.new(C);local H=L.us;local hk=H.Hekili;local t=install(H,profile)
@@ -119,8 +142,19 @@ return function(describe,it,assert)
    if installed then return end;installed=true
    local press=w.W.press
    w.W.press=function(e,key,p)
+    local actual=e.power
+    local rec=hk.Engine.Output.Primary.recs[1]
+    local delay=rec and rec.delay
+    local floor=rec and rec.floors and rec.floors.mana
+    local selected=rec and rec.actionName
     local good,why=press(e,key,p)
-    if e==w.us and good and w.W.t>=loop.PULL then trace[#trace+1]=key end
+    if e==w.us and w.W.t>=loop.PULL then
+     if good then trace[#trace+1]=key
+     else
+      print("FROST_AOE_REFUSAL",profile,seed,lane.name,w.W.t,key,tostring(why),actual,p.cost,
+       tostring(selected),tostring(delay),tostring(floor),hk.State.mana.actual,hk.State.mana.lo)
+     end
+    end
     return good,why
    end
   end},{{H=H}})
@@ -129,7 +163,7 @@ return function(describe,it,assert)
   local p=r.pressedBy or {};local offensive=(p.frostbolt or 0)+(p.fireball or 0)+(p.ice_lance or 0)+(p.blizzard or 0)+(p.cone_of_cold or 0)
   print("FROST_INTERRUPT_PROGRESS",profile,seed,lane.name,r.presses,offensive,raw,r.us.power)
   assert.are.equal(0,p.counterspell or 0)
-  if profile~="shipped" then assert.are.equal(0,raw);assert.is_true(offensive>0,"ordinary fallback exercised") end
+  if profile~="shipped" then assert.is_true(offensive>0,"ordinary fallback exercised") end
   return {trace=trace,counts=p,mana=r.us.power,raw=raw}
  end
  describe("Frost no-cast matched ordinary progression",function()
@@ -141,7 +175,9 @@ return function(describe,it,assert)
     it(seed.." "..lane.name,function()
      local a,b=progression("current",seed,lane),progression("candidate",seed,lane)
      progression("shipped",seed,lane)
-     assert.are.same(a,b,"unchanged ordinary priority")
+     assert.are.same(a,b,"unchanged ordinary priority including raw refusals")
+     assert.are.equal(0,a.raw,"protected baseline raw refusal")
+     assert.are.equal(0,b.raw,"candidate raw refusal")
     end)
    end
   end
