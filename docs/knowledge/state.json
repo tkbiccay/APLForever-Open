@@ -4,27 +4,23 @@
     "sha": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
   },
   "active": {
-    "id": "P1-FERAL-SHIPPED-DELTA",
-    "role": "Druid_Feral",
-    "goal": "Feral next complete Draft: Bear-list charge interrupt only (no Cat interrupt, no forced Bear) bundled with independently justified other functional delta; prior #215 TTD findings retained, do not assume bleed_immune proven. Preserve v1.8. No isolated live slot for rare Bear interrupt.",
+    "id": "P1-PROT-WARRIOR-INTERRUPT",
+    "role": "Warrior_Protection",
+    "goal": "Evaluate shipped Shield Bash and Pummel against exact protected v1.0 and latest v1.1 Draft; preserve stance/equipment, survival and Rage reserves; no forced stance for interrupt, verify shared resource-cache risk before new full revision.",
     "blocked_by": [],
-    "stage": "PR_OPEN",
-    "attempts": 1,
-    "pr": 223,
-    "blocked_reason": "ci_red",
-    "files": [
-      "roles/Druid/Candidates/APL_Druid_Feral_v1.9_Draft.txt",
-      "experiments/native/aplforever_feral_functional_v100_spec.lua",
-      "tests/native/aplforever_progress_spec.lua"
-    ],
-    "done_when": "Exact full stored 9adeed43, 11 Bear interrupt controls, 3 matched seeds each no-finisher/Bite-only/normal with shipped and exact working; positive accepted capped fallback and no known-finisher regression, raw0; all exact CI; split blocked arm; no promotion.",
-    "next_action": "Initial exact 6b821c3825464863fa0a1d30fc25d665e4ed0aa9 release48827444428 job150132433418: 135/1/0/1 known Ret pending, 14 active lists compiler/reject/inactive0. All 9 matched progression cases pass, 27 worlds raw0; missing-both builders11→70, capped0→59, 6 known-finisher pairs exact parity; charge10/11, low-Rage negative fails. Fixture had Cat 1.0s weapon while forcing Bear; correct to stock Bear 2.5s; preserve original mixed fixture diagnostic, compare normal/fullNext and record pick delay/floor/cost and observed Rage/swing. Cause not yet confirmed. Strict low-Rage negative remains. If corrected fixture still fails, isolate source timing or split independently proven fallback and park charge. No waiver, no upstream edits. Check final exact-head CI."
+    "stage": "READY",
+    "attempts": 0,
+    "pr": null,
+    "blocked_reason": null,
+    "files": [],
+    "done_when": "Verified stance/shield/learned/GCD/native timing and affordability, positive and negative controls including low-Rage first publish, matched shipped/protected/latest ordinary progression and no critical refusal; one active Draft via reviewed archival migration if delivering. Otherwise retain/park evidence.",
+    "next_action": "Read released Warrior.lua L1802–1821 and L1949–1981, shipped Protection, exact v1.0/v1.1 and Arms #218; test native eligible opportunities before design, screen Frost first-publish resource cache. No blanket port."
   },
   "queue": [
     {
       "id": "P1-OTHER-INTERRUPTS",
       "role": "Balance / Mage / Rogue / Shaman / Shadow / Warrior_Protection",
-      "goal": "Audit exact shipped and current/latest per role for missing interrupt coverage; deliver role-local complete safety-tested Drafts where verified.",
+      "goal": "Remaining source audit after Protection Warrior: Balance, Arcane/Fire Mage, Rogue Assassination/Combat/Subtlety, Elemental/Enhancement Shaman and Shadow Priest have no explicit interrupt lines in protected/latest as of a3d78e7 (F0). Frost parked #225. Independently verify kit/shipped, resource refresh, cast eligibility and role safety before full Draft; no blanket port.",
       "blocked_by": []
     },
     {
@@ -295,6 +291,44 @@
       "outcome": "Exact 0d6f1e1 12/12 green; release48772164468 job149938796981 115/0/0/1. 60 worlds; paid28→25, cancelled2→2, core301→299, raw/short0, early Roar76.4→76.6. 12 ordinary sets same logged metrics; all 3 Bite-only/no-Ferocity paid one fewer. Retain v1.9, no v1.10.",
       "reason": "Safe measured proposal does not improve rotation; no performance justification. Shipped Roar default OFF, comparison not mitigation-equivalent.",
       "review_trigger": "New faithful outcome evidence or distinct source-confirmed improvement, not another arbitrary reserve adjustment."
+    },
+    {
+      "id": "P1-FERAL-SHIPPED-DELTA",
+      "role": "Druid_Feral",
+      "goal": "Feral next complete Draft: Bear-list charge interrupt only (no Cat interrupt, no forced Bear) bundled with independently justified other functional delta; prior #215 TTD findings retained, do not assume bleed_immune proven. Preserve v1.8. No isolated live slot for rare Bear interrupt.",
+      "blocked_by": [],
+      "stage": "Draft",
+      "attempts": 1,
+      "pr": 223,
+      "blocked_reason": null,
+      "files": [
+        "roles/Druid/Candidates/APL_Druid_Feral_v1.9_Draft.txt",
+        "experiments/native/aplforever_feral_functional_v100_spec.lua",
+        "tests/native/aplforever_progress_spec.lua"
+      ],
+      "done_when": "Exact full stored 9adeed43, 11 Bear interrupt controls, 3 matched seeds each no-finisher/Bite-only/normal with shipped and exact working; positive accepted capped fallback and no known-finisher regression, raw0; all exact CI; split blocked arm; no promotion.",
+      "next_action": "Next live window, no retrospective result or approval; actual levelling and late-swing forecast unverified.",
+      "outcome": "Merged #223 a3d78e77f6a162cf47be852c62f95ab232a8557c; final 1ba53e1 12/12 CI; release48894427628 job150369109117 137/0/0/1, charge11/11, matched9/9 27 worlds raw0, missing-finisher builders11→70 cap0→59, six known-finisher pairs parity. Corrected Bear speed2.5 vs Cat1.0 resolves original failed fixture. v1.9 sole unselected Draft; v1.8 protected."
+    },
+    {
+      "id": "P1-FROST-INTERRUPT",
+      "role": "Mage_Frost",
+      "goal": "Deliver full v1.1 Counterspell-only functional delta vs shipped and exact protected v1.0, no reported working Frost available.",
+      "blocked_by": [],
+      "stage": "PARKED",
+      "attempts": 2,
+      "pr": 225,
+      "blocked_reason": "needs_review",
+      "files": [
+        "roles/Mage/Candidates/APL_Mage_Frost_v1.1_Draft.txt",
+        "experiments/native/aplforever_frost_interrupt_v100_spec.lua",
+        "tests/native/aplforever_progress_spec.lua"
+      ],
+      "done_when": "Exact stored 7e1e5ae0 import; 8 controls and 6 matched pairs/18 worlds; positive reachable, negative suppress, custom raw0, exact ordinary trace/Mana parity; exact-head CI; no selection.",
+      "next_action": "Park; inspect released channel-to-cast/queue semantics and first separate resource refresh only when actionable new evidence arrives.",
+      "outcome": "PR #225 closed unmerged, exact e89a7fce6fc85264c338ecd08dd43d2ab3fc0248 retained on feat/frost-v11-counterspell. Release49181243972 job151294403372 150/3/0/1 known Ret pending; 11/12 CI; all six ordinary matched pairs exact parity including raw refusals. No Frost v1.1 published; protected v1.0 intact. First separate publish observed Mana0/cache100, forecast150.9775 candidate/296.6275 shipped, cost100 delay1.35, fullNext corrects. AoE current/candidate identical t37.4 Frostbolt 'casting' refusal actual1039.4055 cost247 delay0 seeds30417/30509; shipped t36.4 'casting' all3 seeds, actual852.253 cost247. No waiver.",
+      "reason": "First-publish resource refresh confirmed in native harness; independent casting-state refusal cause unresolved. Two attempts completed. Candidate no better than protected on refusals; do not release.",
+      "review_trigger": "New source-confirmed engine fix or independently safe APL-only solution; Claude bounded review comment #7693057180. Preserve branch; not retired or approved for deletion."
     }
   ],
   "phase": {
@@ -335,7 +369,7 @@
       "sha": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
     },
     "source_main": "3cc0917a53b2724dd2a39323ea8c7ecdf843d689",
-    "import_evidence": "PR204 final6fc656f release47685484593,40 clean/1 blocked; all four chosen exact profiles included; native smoke only. BM v1.7: run48156867796 job147798511601 exact725641e; native 69/0/0/1, 5/5 BM targeted; final efc2404 15/15 green and merged #219. Guardian v1.9 exact dd3e07e release48750731187 job149865533489 100/0/0/1; 13/13 workflows green; merged #220.",
+    "import_evidence": "PR204 final6fc656f release47685484593,40 clean/1 blocked; all four chosen exact profiles included; native smoke only. BM v1.7: run48156867796 job147798511601 exact725641e; native 69/0/0/1, 5/5 BM targeted; final efc2404 15/15 green and merged #219. Guardian v1.9 exact dd3e07e release48750731187 job149865533489 100/0/0/1; 13/13 workflows green; merged #220. Feral v1.9 merged after 12 Dec window; exact 1ba53e1 release48894427628 job150369109117 137/0/0/1. Existing 12 Dec slots/results unchanged; choose v1.9 at next weekly review.",
     "selection_notes": "Guardian v1.9 native-tested charge-only Draft; Feral remains optional Current retest. BM v1.7 replaces the previously unplayed v1.6 slot following native settings/default parity; v1.6 retained as exact archived comparator. BM final CI passed and merged #219. Paladin Protection v1.1 (20 Nov 20:04:49 UTC public path introduction) oldest remaining current-release measured latest Draft. Ret v1.2 earlier historical 14 Nov but v1.0.0 unmeasured and R1 owner gate; Fury v1.2 18 Nov not latest exact-release audited, distinct v1.3 exists; don't create or promote replacements. Oldest criterion on eligible latest Draft by public path history, not fabricated author dates. Multiple pre-existing alternatives retained, no path changes.",
     "slots": [
       {
@@ -552,5 +586,5 @@
     "recording_rule": "Owner may submit one slot.result object at a time with exact role/path/hash/session. Pass flags Draft for owner designation review only (not Approved); Fail parks failed Draft with snap and exact repro next task, retain all bytes; Unclear/deferred remains waiting; Current retests never imply new selection. Missing setup/evidence => Unclear. Maintain separate independent session records if repeated; no overwrite/delete historical evidence.",
     "next_week_rule": "Before each Saturday UK, review actual owner results and current pin/catalogue on demand; choose Guardian/BM then Feral if Draft exists, else optional Current retest; oldest eligible untested other-role Draft (verify exact history and native compatibility). Max4, each <=10min; never create a Draft just for testing; one waiting per role except defect. Archive previous weekly record in state history without removing evidence. If actual toon/level/ability unavailable, defer. No new schedule."
   },
-  "main_sha_seen": "835705d700dcf7b791f546ca0311cf75455d2f11"
+  "main_sha_seen": "a3d78e77f6a162cf47be852c62f95ab232a8557c"
 }
