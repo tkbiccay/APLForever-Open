@@ -53,12 +53,18 @@ return function(describe,it,assert)
    assert.is_true(hk.Engine.Subscribe(name,function()
     local S=hk.State;local o=hk.Engine.Output[name]
     local rec=o and o.count>0 and o.recs[1]
+    -- State.lua L516 exports the same native UnitPower facade that the
+    -- full reset reads at L6914. Read-only diagnostic, not an APL expression.
+    -- Output callbacks may run after simulated resource changes; cache alone
+    -- is NOT the observed pool. Do not reset or feed this value into selection.
+    local observed,observedLo=S.UnitPower("player",0)
     local row={phase=phase,display=name,power=H.ctl.power[0],cached=S.mana.actual,
+     observed=observed,observedLo=observedLo or observed,
      floor=S.mana.actual_lo,key=rec and rec.actionName or "NO_ACTION",
      delay=rec and rec.delay or -1,cost=rec and rec.cost or -1,
      pickFloor=rec and rec.floors and rec.floors.mana or -1}
     observations[#observations+1]=row
-    print("FROST_T1",profile,mode,row.phase,row.display,row.power,row.cached,row.floor,row.key,row.delay,row.cost,row.pickFloor)
+    print("FROST_T1",profile,mode,row.phase,row.display,row.power,row.cached,row.floor,row.key,row.delay,row.cost,row.pickFloor,row.observed,row.observedLo)
    end))
   end
   local start=H.ctl.now
@@ -77,8 +83,8 @@ return function(describe,it,assert)
   end
   local warm,zeroPrimary,first,late=0,0,0,0
   for _,row in ipairs(observations) do
-   if row.display=="Primary" and row.phase<=2 and row.cached>=100 then warm=warm+1 end
-   if row.display=="Primary" and row.phase>=3 and row.cached==0 then zeroPrimary=zeroPrimary+1 end
+   if row.display=="Primary" and row.phase<=2 and row.observedLo>=100 then warm=warm+1 end
+   if row.display=="Primary" and row.phase>=3 and row.observed==0 and row.observedLo==0 then zeroPrimary=zeroPrimary+1 end
    if row.phase>=3 and row.key=="counterspell" then
     if row.phase==3 then first=first+1 else late=late+1 end
     print("FROST_T1_CASTABILITY_FAILED",profile,mode,row.phase,row.display,row.power,row.cached,row.delay,row.pickFloor)
@@ -95,11 +101,9 @@ return function(describe,it,assert)
  end
  describe("Frost T1 diagnostic only: recurring resource refresh",function()
   for _,profile in ipairs({"candidate","shipped"}) do
-   it(profile.." normal/full-refresh/inline",function()
-    transition(profile,"normal")
-    transition(profile,"full-refresh")
-    transition(profile,"inline")
-   end)
+   for _,mode in ipairs({"normal","full-refresh","inline"}) do
+    it(profile.." "..mode,function() transition(profile,mode) end)
+   end
   end
  end)
  -- T2: identical world seeds, only the Blizzard channeling predicate removed
