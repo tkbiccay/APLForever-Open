@@ -493,6 +493,8 @@ describe("imported APLForever cast progression", function()
         maul(describe, it, assert)
         local feral = dofile(root .. "/experiments/native/aplforever_feral_functional_v100_spec.lua")
         feral(describe, it, assert)
+        local frost_boundary = dofile(root .. "/experiments/native/aplforever_frost_boundary_diagnostic_v100_spec.lua")
+        frost_boundary(describe, it, assert)
     end
 end)
 

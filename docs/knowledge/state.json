@@ -14,7 +14,7 @@
     "blocked_reason": null,
     "files": [],
     "done_when": "Verified stance/shield/learned/GCD/native timing and affordability, positive and negative controls including low-Rage first publish, matched shipped/protected/latest ordinary progression and no critical refusal; one active Draft via reviewed archival migration if delivering. Otherwise retain/park evidence.",
-    "next_action": "Read released Warrior.lua L1802–1821 and L1949–1981, shipped Protection, exact v1.0/v1.1 and Arms #218; test native eligible opportunities before design, screen Frost first-publish resource cache. No blanket port."
+    "next_action": "Read released Warrior.lua L1802–1821 and L1949–1981, shipped Protection, exact v1.0/v1.1 and Arms #218; test native eligible opportunities before design, screen Frost first-publish resource cache. No blanket port. Frost #227: warm resource transition clean but cold cache failure remains; verify both first-publish and warm Rage controls without changing display settings. Retain shield/stance/GCD requirements."
   },
   "queue": [
     {
@@ -325,10 +325,29 @@
         "tests/native/aplforever_progress_spec.lua"
       ],
       "done_when": "Exact stored 7e1e5ae0 import; 8 controls and 6 matched pairs/18 worlds; positive reachable, negative suppress, custom raw0, exact ordinary trace/Mana parity; exact-head CI; no selection.",
-      "next_action": "Park; inspect released channel-to-cast/queue semantics and first separate resource refresh only when actionable new evidence arrives.",
-      "outcome": "PR #225 closed unmerged, exact e89a7fce6fc85264c338ecd08dd43d2ab3fc0248 retained on feat/frost-v11-counterspell. Release49181243972 job151294403372 150/3/0/1 known Ret pending; 11/12 CI; all six ordinary matched pairs exact parity including raw refusals. No Frost v1.1 published; protected v1.0 intact. First separate publish observed Mana0/cache100, forecast150.9775 candidate/296.6275 shipped, cost100 delay1.35, fullNext corrects. AoE current/candidate identical t37.4 Frostbolt 'casting' refusal actual1039.4055 cost247 delay0 seeds30417/30509; shipped t36.4 'casting' all3 seeds, actual852.253 cost247. No waiver.",
-      "reason": "First-publish resource refresh confirmed in native harness; independent casting-state refusal cause unresolved. Two attempts completed. Candidate no better than protected on refusals; do not release.",
-      "review_trigger": "New source-confirmed engine fix or independently safe APL-only solution; Claude bounded review comment #7693057180. Preserve branch; not retired or approved for deletion."
+      "next_action": "Keep exact failed branch; no publication, no upstream modification, no deletion before reviewed archival.",
+      "outcome": "PR #225 closed unmerged, exact e89a7fce6fc85264c338ecd08dd43d2ab3fc0248 retained on feat/frost-v11-counterspell. Release49181243972 job151294403372 150/3/0/1 known Ret pending; 11/12 CI; all six ordinary matched pairs exact parity including raw refusals. No Frost v1.1 published; protected v1.0 intact. First separate publish observed Mana0/cache100, forecast150.9775 candidate/296.6275 shipped, cost100 delay1.35, fullNext corrects. AoE current/candidate identical t37.4 Frostbolt 'casting' refusal actual1039.4055 cost247 delay0 seeds30417/30509; shipped t36.4 'casting' all3 seeds, actual852.253 cost247. No waiver. Follow-up #227 Exact 8356a18e79bc29c09f07b26bdcc7989529b792c9: 4/4 workflows green, release49341180428 job151836567411 146/0/0/1 known Ret pending. T1 six warm transition arms completed, native facade observed0, separate cached0, zero false Counterspell picks candidate/shipped normal/full-refresh/inline. Does not negate cold first-publish failure #225. T2 nine worlds repeat current/unguarded raw2/2, shipped3; 12 Blizzard each, same custom Mana/counts by seed. All five Frostbolt casting refusals with channel/hardSpell nil and castUntil-now7.105427357601e-15, delay0 and affordable. Source W.stopChannel sets castUntil to W.t, W.press strict t<castUntil. Settled floating boundary strongly supported, no independent upstream counterfactual or live confirmation; guard removal inert. Retain v1.0; no Frost v1.1, no waiver, no APL bytes changed.",
+      "reason": "Independent review and T1/T2 completed. Original first-publish engine cache remains confirmed; warm transition did not reproduce. Shared harness settled floating boundary strongly supported, no APL repair from guard removal. No castability waiver.",
+      "review_trigger": "Verified released engine fix or independently safe APL solution, with original strict #225 positive/negative and raw-refusal gates. No repeated unchanged tests."
+    },
+    {
+      "id": "P1-FROST-BOUNDARY-DIAGNOSTIC",
+      "role": "Mage_Frost",
+      "goal": "One bounded evidence-driven T1/T2 follow-up to Claude review; determine warm resource refresh and channel guard responsibility without waiving failed product tests.",
+      "blocked_by": [],
+      "stage": "RETAINED",
+      "attempts": 1,
+      "pr": 227,
+      "blocked_reason": null,
+      "files": [
+        "experiments/native/aplforever_frost_boundary_diagnostic_v100_spec.lua",
+        "tests/native/aplforever_progress_spec.lua"
+      ],
+      "done_when": "Execute six T1 arms (candidate/shipped × normal/full-refresh/inline), nine T2 worlds (current/unguarded/shipped ×3 seeds); capture exact refusal/transition signatures and classify tested/failed/uncertain; no false safety pass, no Frost APL publication; next resume Protection Warrior.",
+      "next_action": "Resume Protection Warrior. Preserve diagnostic and original failure; no new Frost revision.",
+      "outcome": "Exact 8356a18e79bc29c09f07b26bdcc7989529b792c9: 4/4 workflows green, release49341180428 job151836567411 146/0/0/1 known Ret pending. T1 six warm transition arms completed, native facade observed0, separate cached0, zero false Counterspell picks candidate/shipped normal/full-refresh/inline. Does not negate cold first-publish failure #225. T2 nine worlds repeat current/unguarded raw2/2, shipped3; 12 Blizzard each, same custom Mana/counts by seed. All five Frostbolt casting refusals with channel/hardSpell nil and castUntil-now7.105427357601e-15, delay0 and affordable. Source W.stopChannel sets castUntil to W.t, W.press strict t<castUntil. Settled floating boundary strongly supported, no independent upstream counterfactual or live confirmation; guard removal inert. Retain v1.0; no Frost v1.1, no waiver, no APL bytes changed.",
+      "reason": "Bounded independent review tests completed; neither proposes a safe beneficial standalone correction. No repeat unchanged experiment.",
+      "review_trigger": "New released engine resource-refresh change, verified live evidence, or independently safe new APL hypothesis."
     }
   ],
   "phase": {
@@ -586,5 +605,5 @@
     "recording_rule": "Owner may submit one slot.result object at a time with exact role/path/hash/session. Pass flags Draft for owner designation review only (not Approved); Fail parks failed Draft with snap and exact repro next task, retain all bytes; Unclear/deferred remains waiting; Current retests never imply new selection. Missing setup/evidence => Unclear. Maintain separate independent session records if repeated; no overwrite/delete historical evidence.",
     "next_week_rule": "Before each Saturday UK, review actual owner results and current pin/catalogue on demand; choose Guardian/BM then Feral if Draft exists, else optional Current retest; oldest eligible untested other-role Draft (verify exact history and native compatibility). Max4, each <=10min; never create a Draft just for testing; one waiting per role except defect. Archive previous weekly record in state history without removing evidence. If actual toon/level/ability unavailable, defer. No new schedule."
   },
-  "main_sha_seen": "a3d78e77f6a162cf47be852c62f95ab232a8557c"
+  "main_sha_seen": "230e1dfdf8aad8168163f3dfe1ae10477685a6c4"
 }
