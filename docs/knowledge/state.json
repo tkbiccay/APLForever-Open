@@ -8,13 +8,16 @@
     "role": "Warrior_Protection",
     "goal": "Evaluate shipped Shield Bash and Pummel against exact protected v1.0 and latest v1.1 Draft; preserve stance/equipment, survival and Rage reserves; no forced stance for interrupt, verify shared resource-cache risk before new full revision.",
     "blocked_by": [],
-    "stage": "READY",
+    "stage": "PR_OPEN",
     "attempts": 0,
-    "pr": null,
+    "pr": 229,
     "blocked_reason": null,
-    "files": [],
-    "done_when": "Verified stance/shield/learned/GCD/native timing and affordability, positive and negative controls including low-Rage first publish, matched shipped/protected/latest ordinary progression and no critical refusal; one active Draft via reviewed archival migration if delivering. Otherwise retain/park evidence.",
-    "next_action": "Read released Warrior.lua L1802–1821 and L1949–1981, shipped Protection, exact v1.0/v1.1 and Arms #218; test native eligible opportunities before design, screen Frost first-publish resource cache. No blanket port. Frost #227: warm resource transition clean but cold cache failure remains; verify both first-publish and warm Rage controls without changing display settings. Retain shield/stance/GCD requirements."
+    "files": [
+      "experiments/native/aplforever_protection_interrupt_v100_spec.lua",
+      "tests/native/aplforever_progress_spec.lua"
+    ],
+    "done_when": "14 F1 cases ×4 profiles; positive legal Shield Bash/Pummel, negatives including cold/warm Rage, 9 matched lanes ×4 profiles with proposed raw0 and exact latest/proposed trace/count/Rage/form parity; measure no new stance shift; exact CI. If safe, full v1.2 and reviewed archive migration of v1.1 with stored-file retest; otherwise retain/park. No TPS/live claim.",
+    "next_action": "Inspect exact-head release job. Verify source protection_gate actual spec100013, equipped shield, learned ranks, range and target cast observations. Check cold/warm separate/inline resource cache. Inline Pummel may be pre-empted by existing defensive stance priority; do not force Berserker. Compare all 36 worlds, no raw waiver. GCD and cooldown boundary/native interrupt outcome not yet directly exercised. No stored candidate until scoped functional safety evidence. Frost #227 final b122851 4/4 green release49367784575 job151932086773 146/0/0/1, merged 65d0d32."
   },
   "queue": [
     {
@@ -605,5 +608,5 @@
     "recording_rule": "Owner may submit one slot.result object at a time with exact role/path/hash/session. Pass flags Draft for owner designation review only (not Approved); Fail parks failed Draft with snap and exact repro next task, retain all bytes; Unclear/deferred remains waiting; Current retests never imply new selection. Missing setup/evidence => Unclear. Maintain separate independent session records if repeated; no overwrite/delete historical evidence.",
     "next_week_rule": "Before each Saturday UK, review actual owner results and current pin/catalogue on demand; choose Guardian/BM then Feral if Draft exists, else optional Current retest; oldest eligible untested other-role Draft (verify exact history and native compatibility). Max4, each <=10min; never create a Draft just for testing; one waiting per role except defect. Archive previous weekly record in state history without removing evidence. If actual toon/level/ability unavailable, defer. No new schedule."
   },
-  "main_sha_seen": "230e1dfdf8aad8168163f3dfe1ae10477685a6c4"
+  "main_sha_seen": "65d0d32a956812d8732a4bb84e1526284fc6387a"
 }
