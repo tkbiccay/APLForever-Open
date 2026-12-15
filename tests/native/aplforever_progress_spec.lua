@@ -495,6 +495,8 @@ describe("imported APLForever cast progression", function()
         feral(describe, it, assert)
         local frost_boundary = dofile(root .. "/experiments/native/aplforever_frost_boundary_diagnostic_v100_spec.lua")
         frost_boundary(describe, it, assert)
+        local prot_interrupt = dofile(root .. "/experiments/native/aplforever_protection_interrupt_v100_spec.lua")
+        prot_interrupt(describe, it, assert)
     end
 end)
 
