@@ -99,6 +99,10 @@ return function(describe,it,assert)
   assert.are.equal(char.form==1,S.buff.battle_stance.up)
   assert.are.equal(not case.nocast,S.debuff.casting.up,"actual target-cast observation")
   if case.uninterruptible then assert.are.equal(1,S.debuff.casting.v2) end
+  if profile=="proposed" and case.expected then
+   assert.is_true(S.action[case.expected].known,"positive trained interrupt")
+   assert.is_true(S.target.within5,"positive melee observation")
+  end
   if profile~="shipped" then
    if case.untrained then assert.is_false(S.action.shield_bash.known);assert.is_false(S.action.pummel.known) end
    if case.noShield then assert.is_false(S.action.shield_bash.known) end
@@ -129,6 +133,8 @@ return function(describe,it,assert)
    {name="untrained",untrained=true},
    {name="cold zero Rage",rage=0},
    {name="warm zero Rage",warm=true},
+   {name="cold zero Rage inline",rage=0,inline=true},
+   {name="warm zero Rage inline",warm=true,inline=true},
   }) do
    it(case.name,function()
     local a=trial("current",case)
