@@ -1,18 +1,20 @@
 {
   "schema_version": 1,
   "upstream_repository": "zmsl/hekili",
-  "release_tag": "v1.0.0",
-  "release_commit": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d",
-  "published_at_utc": "2026-12-05T23:08:35Z",
-  "recorded_on": "2026-12-06",
-  "compatibility_status": "Partial: 40/41 protected/latest imports clean at v1.0.0; Ret v1.0 BLOCKED, no replacement designated; native smoke is not gameplay or live validation",
-  "compatibility_notes": "Published #204, merge e377dc072157e2276fb53b915706e1d0a54f14ab. Exact reviewed final head 6fc656f4146d9beae9e147c89e3baca3420b28b5: all29 workflows successful; Claude static implementation APPROVED, no P1/P2. Release audit 47685484593 job146195932934: 40 CLEAN/1 BLOCKED,40 successes/0 failures/0 errors/1 pending. Exact Current47685484466 portfolio146195933057:22 CLEAN/1 BLOCKED,22 successes/0 failures/0 errors/1 pending. All eligible 25s seed30417 smoke rows rawRefused/errors/raises0. BM200/200, Guardian16/16, Feral10/10 dedicated native regressions. Validator47685484451. Ret exact v1.0 SHA dcbfa7e6c9ba4d34d40c3d464652917c47b240c4743ace3f2ba89595f693a3aa unsupported blessing_of_might, compiler2/reject1/inactive0; progression NOT RUN, R1 retained, shipped manual alternative. Earlier red2cf10e0 and corrected green a0f8b267 evidence separately retained in v100-release-review.md. Strict raw refusal default; explicit v0.9.0 diagnostic and v0.12.1 rollback-pin parity allowlist only. BLOCKED-RESOLVED visible if exact old Ret becomes clean; this branch unexercised. 71 APL blobs and catalogue selections unchanged. Generic trinket warnings and one health guard review retained. WoWSims default data a4bb3482dff9ebdab523139459092800934b7d00. Actual game client build, settings migration, full default comparison, levelling, mitigation, damage and live proof unverified. 23 catalogue Supported roles, 5 Blocked healers, 0 Approved. Postmerge validator47687757708 and cleanup47687757598 green; Current47687757649 in progress at record preparation.",
+  "release_tag": "v1.1.1",
+  "release_commit": "d8605e6f0f34d61222406846742f5572ee78c23b",
+  "published_at_utc": "2026-12-18T19:10:57Z",
+  "recorded_on": "2026-12-19",
+  "compatibility_status": "PROVISIONAL REVIEW BRANCH ONLY — NOT RUN; do not merge before exact-head review",
+  "compatibility_notes": "Issues #228/#231: published v1.1.0 and v1.1.1, source tag independently resolved. Existing Current regression workflow is the first review gate: Guardian/BM/Feral exact historical comparators and 23 protected Current portfolio. New rank keys, resource/queued-strike timing, changed defaults and consumable/item gates require risk review. Prior v1.0.0 protected evidence retained in historical_evidence_pins. Ret known debt is not allowlisted for this new release; fail closed. No APL changes, selection or compatibility claims. Latest candidate audit and live proof not run.",
   "latest_passing_historical_native_release": {
     "tag": "v0.9.0",
     "commit": "8f95f2ea0a45428554c1e938ed7357b870030514",
     "scope": "bounded source-native tests, not real gameplay"
   },
   "tracking_issue_numbers": [
+    231,
+    228,
     203,
     112,
     26,
@@ -20,7 +22,7 @@
     15
   ],
   "draft_compatibility_pr": null,
-  "source_release_url": "https://github.com/zmsl/hekili/releases/tag/v1.0.0",
+  "source_release_url": "https://github.com/zmsl/hekili/releases/tag/v1.1.1",
   "historical_evidence_pins": [
     {
       "release_tag": "v0.10.0",
@@ -36,6 +38,11 @@
       "release_tag": "v0.12.1",
       "release_commit": "a4ca044512d7aacfdebca85cef617b1127115962",
       "scope": "Historical exact Current 22 clean / Ret v1.0 blocked; #202 postmerge Current 47631070935 PASS under old scoped contract, not v1.0.0 evidence."
+    },
+    {
+      "release_tag": "v1.0.0",
+      "release_commit": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d",
+      "scope": "Partial: 40/41 protected/latest imports clean at v1.0.0; Ret v1.0 BLOCKED, no replacement designated; native smoke is not gameplay or live validation; Published #204, merge e377dc072157e2276fb53b915706e1d0a54f14ab. Exact reviewed final head 6fc656f4146d9beae9e147c89e3baca3420b28b5: all29 workflows successful; Claude static implementation APPROVED, no P1/P2. Release audit 47685484593 job146195932934: 40 CLEAN/1 BLOCKED,40 successes/0 failures/0 errors/1 pending. Exact Current47685484466 portfolio146195933057:22 CLEAN/1 BLOCKED,22 successes/0 failures/0 errors/1 pending. All eligible 25s seed30417 smoke rows rawRefused/errors/raises0. BM200/200, Guardian16/16, Feral10/10 dedicated native regressions. Validator47685484451. Ret exact v1.0 SHA dcbfa7e6c9ba4d34d40c3d464652917c47b240c4743ace3f2ba89595f693a3aa unsupported blessing_of_might, compiler2/reject1/inactive0; progression NOT RUN, R1 retained, shipped manual alternative. Earlier red2cf10e0 and corrected green a0f8b267 evidence separately retained in v100-release-review.md. Strict raw refusal default; explicit v0.9.0 diagnostic and v0.12.1 rollback-pin parity allowlist only. BLOCKED-RESOLVED visible if exact old Ret becomes clean; this branch unexercised. 71 APL blobs and catalogue selections unchanged. Generic trinket warnings and one health guard review retained. WoWSims default data a4bb3482dff9ebdab523139459092800934b7d00. Actual game client build, settings migration, full default comparison, levelling, mitigation, damage and live proof unverified. 23 catalogue Supported roles, 5 Blocked healers, 0 Approved. Postmerge validator47687757708 and cleanup47687757598 green; Current47687757649 in progress at record preparation."
     }
   ]
 }
