@@ -390,7 +390,8 @@ describe("imported APLForever cast progression", function()
             assert.are.equal(entry.sha256,row.sha)
             if row.result=="BLOCKED" then
                 local release=os.getenv("APLFOREVER_SOURCE_RELEASE")
-                assert.is_true(release=="v0.12.1" or release=="v1.0.0","unverified blocked release")
+                assert.is_true(release=="v0.12.1" or release=="v1.0.0"
+                    or (release=="v1.3.0" and os.getenv("APLFOREVER_CURRENT_ONLY")=="1"),"unverified blocked release")
                 assert.are.equal("roles/Paladin/Current/APL_Paladin_Retribution_DPS_v1.0_Draft.txt",entry.apl_file)
                 assert.are.equal("Paladin_Retribution",entry.apl_name)
                 assert.are.equal("dcbfa7e6c9ba4d34d40c3d464652917c47b240c4743ace3f2ba89595f693a3aa",entry.sha256)

@@ -5,8 +5,8 @@
   "release_commit": "e53b077a6a4b5f095c00c16618ab9b115d7f947f",
   "published_at_utc": "2026-12-26T02:23Z",
   "recorded_on": "2026-12-26",
-  "compatibility_status": "PROVISIONAL REVIEW BRANCH ONLY — NOT RUN; do not merge",
-  "compatibility_notes": "GitHub release page published time recorded at minute precision. Targeted source-backed repair of BM historical comparator and refusal accounting before latest-pin regression: v1.2.2 loop L1422/v1.3.0 L1452 excludes terminal out-of-combat poll; v1.0.0 L1397 includes it. Preserve independent all-post-pull trace/custom zero-refusal safety; new shipped pack same blob c1821b14 in v1.2.2/v1.3.0, both observed v1.2.2 12yd seeds capped with no early replacement; require actual v1.3.0 proof. Ret fail closed; weekly plan stays historical pending review. No APL changes/promotion.",
+  "compatibility_status": "PARTIAL — P0/Feral source-native and 22 Current imports verified; Ret exact Current blocked; final eligible progression gate PR232; latest Draft/live unverified",
+  "compatibility_notes": "PR232 exact 07c997b run51937044275: BM200/200, Guardian16/16, Feral10/10 PASS; 22/23 Current clean, exact Ret v1.0 compiler2/reject1/inactive0 with blessing_of_might signature (job160578873194), progression NOT RUN on red-first head. All nine historical workflows green; validator159/160 stale weekly plan. Five terminal accounting corrections and new shipped comparator verified. Final gate classifies only freshly reproduced exact Ret BLOCKED and requires eligible progression raw/errors/raises0. Weekly old scope archived; new protected Current retest only. No source edits, APL changes, selection, gameplay or latest-Draft compatibility claim. Publication time minute precision; negative evidence retained.",
   "latest_passing_historical_native_release": {
     "tag": "v0.9.0",
     "commit": "8f95f2ea0a45428554c1e938ed7357b870030514",

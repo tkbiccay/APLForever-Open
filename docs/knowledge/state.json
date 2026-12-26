@@ -1,22 +1,43 @@
 {
   "release_pin": {
-    "tag": "v1.0.0",
-    "sha": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
+    "tag": "v1.3.0",
+    "sha": "e53b077a6a4b5f095c00c16618ab9b115d7f947f"
   },
   "active": {
-    "id": "P1-PROT-WARRIOR-LEVELLING-FALLBACK",
-    "role": "Warrior_Protection",
-    "goal": "Find a meaningful standalone levelling/final-fallback improvement to v1.1 without interrupt or emergency-health cache dependencies. Audit early spellbook before Revenge, repeat upkeep and exhausted cheap actions; quantify genuine avoidable idle vs intentional autoattack/Rage pooling.",
+    "id": "P0-BM-AIMED-RANK1-FALLBACK-V130",
+    "role": "Hunter_BeastMastery",
+    "goal": "Evaluate Aimed Shot rank1 low-Mana fallback in full BM v1.7, preserving range/cast clipping, off-switch, Hawk and shared-recovery safety.",
     "blocked_by": [],
     "stage": "READY",
     "attempts": 0,
     "pr": null,
     "blocked_reason": null,
-    "files": [],
-    "done_when": "Source-verified exact rank/unlock and Rage/next-swing mechanics, protected/latest/shipped comparison; matched low-level actual spellbooks and accepted/paid actions, reserve/queue/refusal/ordinary parity. Deliver full new Draft only if evidence supports benefit and no safety regression; reviewed archive migration and fresh CI. No fake TPS/DPS.",
-    "next_action": "Read pinned protection_gate, warrior_world, wowsims learn data and Warrior.lua for Heroic Strike, Rend, Sunder, Thunder Clap, Revenge and stance unlock; review prior levelling/Shield Block tests. Examine early single-target post-upkeep fallback (threshold40 HS, Sunder absent-only) and post-Revenge branches. Distinguish intended pool from repeat idle; no arbitrary threshold sweep. Do not change routine Shield Block semantics or native Defensives intent without evidence."
+    "files": [
+      "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.7_Draft.txt"
+    ],
+    "on_demand": [
+      "zmsl/hekili@e53b077a6a4b5f095c00c16618ab9b115d7f947f:src/Hekili_Hunter/Hunter.lua#L989-L1026",
+      "BM shipped pack, released hunter_world and content resolver",
+      "catalogue/roles.json (BM only)",
+      "PR232 v1.3.0 exact CI"
+    ],
+    "done_when": "Source-confirm rank availability/cost, shared cooldown, cast clipping, range and setting semantics; matched protected1.4/latest1.7/shipped/new arm at low Mana, early ranks, ordinary, disabled, deadzone and Hawk refill. No DPS inference; safe additional valid cast opportunity required for full Draft, otherwise retain. Archive prior Candidate exact bytes only after reviewed success.",
+    "next_action": "After PR232 merge: exact v1.7 import and positive/negative rank1 cooldown/range/setting controls, compare low-Mana fallback opportunity vs shipped and working. Use released-native validation, no arbitrary threshold, no new simulator."
   },
   "queue": [
+    {
+      "id": "P1-PROT-WARRIOR-LEVELLING-FALLBACK",
+      "role": "Warrior_Protection",
+      "goal": "Find a meaningful standalone levelling/final-fallback improvement to v1.1 without interrupt or emergency-health cache dependencies. Audit early spellbook before Revenge, repeat upkeep and exhausted cheap actions; quantify genuine avoidable idle vs intentional autoattack/Rage pooling.",
+      "blocked_by": [],
+      "stage": "READY",
+      "attempts": 0,
+      "pr": null,
+      "blocked_reason": null,
+      "files": [],
+      "done_when": "Source-verified exact rank/unlock and Rage/next-swing mechanics, protected/latest/shipped comparison; matched low-level actual spellbooks and accepted/paid actions, reserve/queue/refusal/ordinary parity. Deliver full new Draft only if evidence supports benefit and no safety regression; reviewed archive migration and fresh CI. No fake TPS/DPS.",
+      "next_action": "Read pinned protection_gate, warrior_world, wowsims learn data and Warrior.lua for Heroic Strike, Rend, Sunder, Thunder Clap, Revenge and stance unlock; review prior levelling/Shield Block tests. Examine early single-target post-upkeep fallback (threshold40 HS, Sunder absent-only) and post-Revenge branches. Distinguish intended pool from repeat idle; no arbitrary threshold sweep. Do not change routine Shield Block semantics or native Defensives intent without evidence."
+    },
     {
       "id": "P1-OTHER-INTERRUPTS",
       "role": "Balance / Mage / Rogue / Shaman / Shadow / Warrior_Protection",
@@ -401,37 +422,36 @@
     "product_first": "Owner-approved 7 Dec strategic review: functional safety/positive negative + full progression; shipped convergence adds matched press-diff; novel performance needs faithful outcome evidence for gain claim. Draft is not promotion. Prefer actual standalone deliverables, no mandatory settings, no blind convergence."
   },
   "weekly_live": {
-    "week_of": "2026-12-12",
+    "week_of": "2026-12-26",
     "release_pin": {
-      "tag": "v1.0.0",
-      "sha": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
+      "tag": "v1.3.0",
+      "sha": "e53b077a6a4b5f095c00c16618ab9b115d7f947f"
     },
-    "source_main": "3cc0917a53b2724dd2a39323ea8c7ecdf843d689",
-    "import_evidence": "PR204 final6fc656f release47685484593,40 clean/1 blocked; all four chosen exact profiles included; native smoke only. BM v1.7: run48156867796 job147798511601 exact725641e; native 69/0/0/1, 5/5 BM targeted; final efc2404 15/15 green and merged #219. Guardian v1.9 exact dd3e07e release48750731187 job149865533489 100/0/0/1; 13/13 workflows green; merged #220. Feral v1.9 merged after 12 Dec window; exact 1ba53e1 release48894427628 job150369109117 137/0/0/1. Existing 12 Dec slots/results unchanged; choose v1.9 at next weekly review.",
-    "selection_notes": "Guardian v1.9 native-tested charge-only Draft; Feral remains optional Current retest. BM v1.7 replaces the previously unplayed v1.6 slot following native settings/default parity; v1.6 retained as exact archived comparator. BM final CI passed and merged #219. Paladin Protection v1.1 (20 Nov 20:04:49 UTC public path introduction) oldest remaining current-release measured latest Draft. Ret v1.2 earlier historical 14 Nov but v1.0.0 unmeasured and R1 owner gate; Fury v1.2 18 Nov not latest exact-release audited, distinct v1.3 exists; don't create or promote replacements. Oldest criterion on eligible latest Draft by public path history, not fabricated author dates. Multiple pre-existing alternatives retained, no path changes.",
+    "source_main": "49e433cc312df5ca2c48aea89df2b4518d63bf18",
+    "import_evidence": "PR232 exact 07c997b run51937044275: 22 clean Current imports including these profiles; BM200/200, Guardian16/16, Feral10/10. Ret exact protected v1.0 blocked; eligible portfolio progression pending final gate. Latest Drafts on v1.3.0 NOT RUN. Prior v1.0.0 plan/evidence preserved in weekly_live_history. Use after release-review merge; no live results inferred.",
+    "selection_notes": "Three protected Current retests verified at v1.3.0. Guardian v1.9, BM v1.7, Feral v1.9 and Protection Paladin v1.1 remain unselected Drafts; restore Draft live slots after exact v1.3.0 native verification. No fourth slot for a quota. Ret v1.0 incompatible; no replacement designation.",
     "slots": [
       {
         "role": "Druid_Guardian",
-        "revision": "v1.9",
-        "kind": "draft",
-        "title": "Guardian v1.9 — Bear interrupt and ordinary rotation",
-        "settings": "Bear Form trained; native Interrupts ON, Defensives ON, normal AoE and usual Major/Minor/Require Toggle. Feral Charge if learned; no required extra setting.",
-        "context": "Your actual level; safe same-level solo Bear mobs, then a natural group of 3+ only if Roar and Swipe trained and safe; no forced threat or low health.",
+        "revision": "v1.8",
+        "kind": "current_retest",
+        "title": "Guardian v1.8 — release-change Current retest",
+        "settings": "Bear Form if trained; normal recorded Major/Minor/Defensives/AoE/Require Toggle. Keep needed protection ON.",
+        "context": "Safe solo mobs; natural grouped pack only if safe and trained. No forced low Rage, aggro or health.",
         "steps": [
-          "2 min: save v1.8, import v1.9 separately and confirm SHA/settings.",
-          "4 min: compare ordinary safe Bear pulls, Rage spend/paid Maul and Roar continuation if naturally eligible.",
-          "4 min: if a safe interruptible caster and legal 8–25 yd range arise, observe charge recommendation, actual interrupt and next actions; test Interrupts OFF only if safe; otherwise Unclear."
+          "2 min: verify exact v1.8 file, installed v1.3.0, Bear and settings.",
+          "4 min: ordinary safe Bear pulls; observe spenders and actual paid Maul.",
+          "4 min: naturally eligible Roar/Swipe and follow-ons; otherwise defer."
         ],
         "watch": [
-          "No repeated unusable spender or form loop; actual next-swing Maul, not just queued icon.",
-          "Early Roar only with observed eligibility and reserve; actual debuff and legal continuation.",
-          "Barkskin only when trained/eligible; do not turn off needed protection.",
-          "Charge only when learned, interruptible cast, valid range and enough Rage; no repeat without eligibility. Emergency arm excluded; no deliberate low-health tests."
+          "Legal form and spenders; no repeatedly unusable icon.",
+          "Roar with real eligibility and reserve; actual debuff and legal follow-ons.",
+          "Intentional Rage pooling is not failure; no inferred TPS/mitigation."
         ],
-        "snap": "Capture /hek snap at refused/stuck spender, missing eligible Roar or unexpected repeat, or one representative eligible pull if successful.",
-        "compare": "Exact protected v1.8 comparator; optional shipped pull only if safe. No superiority claim.",
-        "apl_file": "roles/Druid/Candidates/APL_Druid_Guardian_v1.9_Draft.txt",
-        "sha256": "680d11e32f464392e0904810a9c36a41c8099985e1dde7596fac276f4832495b",
+        "snap": "/hek snap at stuck spender, repeat Roar/form or representative legal progression.",
+        "compare": "Current retest after release; compare earlier same-file observations or comparable shipped if safe. No new interrupt/emergency implementation.",
+        "apl_file": "roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt",
+        "sha256": "c318d2cdc2e63efd505735ed6cdc22b6fbdc88e6637c55a29c7f87248ee407ad",
         "comparator": {
           "apl_file": "roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt",
           "sha256": "c318d2cdc2e63efd505735ed6cdc22b6fbdc88e6637c55a29c7f87248ee407ad",
@@ -465,26 +485,25 @@
       },
       {
         "role": "Hunter_BeastMastery",
-        "revision": "v1.7",
-        "kind": "draft",
-        "title": "BM v1.7 — range guard and optional off-switches",
-        "settings": "Healthy permanent pet, learned Wing Clip/Hawk where available; Major OFF for safe range test, usual Defensives/AoE/Require Toggle. Begin with Hawk/Aimed/Arcane settings at default ON; no manual activation needed.",
-        "context": "Actual level; safe solo mobs, >=12 yards then 6–8 and <=5 yards if safe, no deliberately dead pet; skip any unlearned branch.",
+        "revision": "v1.4",
+        "kind": "current_retest",
+        "title": "BM v1.4 — release-change Current retest",
+        "settings": "Healthy permanent pet; usual settings, Major OFF for safe range check, learned Hawk if available. No v1.7 optional setting check.",
+        "context": "Safe solo ranged pulls >=12yd; 6–8yd then <=5yd only if safe. Never manufacture pet death or low Mana.",
         "steps": [
-          "2 min: save v1.4, import v1.7 separately; verify SHA and fresh default settings.",
-          "4 min: compare v1.4/v1.7 on safe ranged pulls and 6–8-yard transition; close melee only if safe.",
-          "4 min: at range, turn off each learned optional shot and observe remaining actions/Auto Shot; restore settings. Record unexercised abilities Unclear."
+          "2 min: verify exact v1.4 file, v1.3.0, pet, talents/settings.",
+          "4 min: ordinary ranged progression and naturally low Mana; actual casts/Hawk where learned.",
+          "4 min: safe range transition and follow-ons; record distances/pet, defer unlearned."
         ],
         "watch": [
-          "At >=12yd continue real ranged attacks; do not enter melee when learned Wing Clip reports out of range.",
-          "At 6–8yd legal affordable Hawk when learned, in range and below cap; justified no action if no eligible spell. No repeated refused melee.",
-          "At <=5yd retain learned melee progression; no unwanted pet-recovery repeat.",
-          "Disabled Hawk/Aimed/Arcane must stop recommending that action; preserve remaining legal shots and Auto Shot. All OFF is elective; pooling/auto-only windows can be legitimate."
+          "Legal ranged attacks; no repeated uncastable/short-Mana icon.",
+          "At 6–8yd affordable trained in-range Hawk below cap when eligible; justified wait if none.",
+          "Natural pet recovery only if applicable; no early Hawk replacement where observable. No damage inference."
         ],
-        "snap": "Capture /hek snap while contradictory range/stuck melee icon is visible, or one representative range transition; record actual casts, pet state and distance.",
-        "compare": "Exact v1.4 working baseline; v1.6 archived exact comparator, use only if safe and time permits. No manufactured partial API failure.",
-        "apl_file": "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.7_Draft.txt",
-        "sha256": "29c74d9ec039bd49b83aaa6ea9a63532c33f0a2fde7e4c916d876a29e3478c40",
+        "snap": "/hek snap during repeated range/short-Mana/pet failure or representative transition; record actual actions.",
+        "compare": "Current retest; prior exact v1.4 or matched safe shipped. v1.7 off-switch testing deferred.",
+        "apl_file": "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt",
+        "sha256": "718182dca05bbb926652a8b824127a212651bcbdf930d820c5afd726b613aae5",
         "comparator": {
           "apl_file": "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt",
           "sha256": "718182dca05bbb926652a8b824127a212651bcbdf930d820c5afd726b613aae5",
@@ -520,7 +539,7 @@
         "role": "Druid_Feral",
         "revision": "v1.8",
         "kind": "current_retest",
-        "title": "Feral v1.8 — Current retest (no active Draft)",
+        "title": "Feral v1.8 — release-change Current retest",
         "settings": "Cat Form if trained, ordinary levelling talents; Defensives ON, normal Major/Minor/AoE and Require Toggle settings; bleed_immune OFF.",
         "context": "Actual level; safe same-level solo mobs in Cat, natural Prowl if trained. No forced low HP or hard-to-reach rear position.",
         "steps": [
@@ -534,7 +553,7 @@
           "Safe Barkskin when trained and eligible; defer low-health or group branch if not naturally observed."
         ],
         "snap": "/hek snap when opener, energy, CP or finisher is repeatedly unusable; otherwise capture representative pull and actual actions.",
-        "compare": "Current retest; no new Candidate, no short-target TTD hypothesis presented as implemented.",
+        "compare": "Current retest; v1.9 Draft exists but exact v1.3.0 latest-Draft native compatibility NOT RUN. No TTD hypothesis implemented.",
         "apl_file": "roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorking.txt",
         "sha256": "1b2bbc4ac66458d3ff6b5667dab02d25c2177c49e89c285862521f44876429db",
         "comparator": {
@@ -567,62 +586,236 @@
           "session_date": null
         },
         "status": "WAITING_FOR_OWNER"
-      },
-      {
-        "role": "Paladin_Protection",
-        "revision": "v1.1",
-        "kind": "draft",
-        "title": "Protection Paladin v1.1 — Holy Shield upkeep Draft",
-        "settings": "Trained Holy Shield, shield equipped; usual seals, talents, native toggles and Require Toggle. Only on safe ordinary mobs, optionally compare Defensives OFF; keep needed protection ON for difficult fights.",
-        "context": "Actual level with Holy Shield learned; safe solo long pull (>=10s) or naturally grouped/2+ mobs if safe. Do not force a dangerous encounter.",
-        "steps": [
-          "2 min: save prior playable profile, import Draft and verify shield/talents/settings.",
-          "4 min: matched safe pulls with prior profile or exact Current if safe; observe Holy Shield eligibility and actual aura.",
-          "4 min: repeat on Draft with normal toggles; safe optional Defensives OFF comparison only if needed; record follow-ons and Mana."
-        ],
-        "watch": [
-          "Routine Holy Shield on eligible threat/aggro, missing aura, affordable cost and group/2+/boss/10s guard; no duplicate while active.",
-          "Legal Holy Strike/Judgement/filler progression and no repeated unaffordable Holy Shield.",
-          "If Shield Specialisation rank2 and actual blocks observed, record Mana trend without asserting damage, TPS or survival gain."
-        ],
-        "snap": "/hek snap when Holy Shield is eligible but missing, repeats while active, or obstructs affordable follow-ons; capture actual block/aura if visible.",
-        "compare": "Exact Current v1.0 is development reference, not proven rollback. Prior playable profile/shipped safer if uncertain; compare only matched safe pulls.",
-        "apl_file": "roles/Paladin/Candidates/APL_Paladin_Protection_v1.1_Draft.txt",
-        "sha256": "4d6e30ad15f9c2a51b0722988f893ae7d1e3724035526348b5765c56b27a873d",
-        "comparator": {
-          "apl_file": "roles/Paladin/Current/APL_Paladin_Protection_Tank_v1.0_Draft.txt",
-          "sha256": "8f1ba35a46634b615ce42d3983a6ace740da499bd96cb91b5470a850159a9690",
-          "reported_working": false
-        },
-        "minutes": 10,
-        "result": {
-          "verdict": null,
-          "setup": {
-            "game_build": null,
-            "addon_version": null,
-            "actual_file_sha256": null,
-            "import_name": null,
-            "level": null,
-            "talents": null,
-            "gear": null,
-            "toggles": null,
-            "aoe": null,
-            "require_toggle": null,
-            "import_warnings": null
-          },
-          "notes": "",
-          "actual_actions": "",
-          "comparison": "",
-          "tested": [],
-          "untested": [],
-          "snap": "",
-          "session_date": null
-        },
-        "status": "WAITING_FOR_OWNER"
       }
     ],
     "recording_rule": "Owner may submit one slot.result object at a time with exact role/path/hash/session. Pass flags Draft for owner designation review only (not Approved); Fail parks failed Draft with snap and exact repro next task, retain all bytes; Unclear/deferred remains waiting; Current retests never imply new selection. Missing setup/evidence => Unclear. Maintain separate independent session records if repeated; no overwrite/delete historical evidence.",
     "next_week_rule": "Before each Saturday UK, review actual owner results and current pin/catalogue on demand; choose Guardian/BM then Feral if Draft exists, else optional Current retest; oldest eligible untested other-role Draft (verify exact history and native compatibility). Max4, each <=10min; never create a Draft just for testing; one waiting per role except defect. Archive previous weekly record in state history without removing evidence. If actual toon/level/ability unavailable, defer. No new schedule."
   },
-  "main_sha_seen": "65d0d32a956812d8732a4bb84e1526284fc6387a"
+  "main_sha_seen": "49e433cc312df5ca2c48aea89df2b4518d63bf18",
+  "weekly_live_history": [
+    {
+      "week_of": "2026-12-12",
+      "release_pin": {
+        "tag": "v1.0.0",
+        "sha": "0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d"
+      },
+      "source_main": "3cc0917a53b2724dd2a39323ea8c7ecdf843d689",
+      "import_evidence": "PR204 final6fc656f release47685484593,40 clean/1 blocked; all four chosen exact profiles included; native smoke only. BM v1.7: run48156867796 job147798511601 exact725641e; native 69/0/0/1, 5/5 BM targeted; final efc2404 15/15 green and merged #219. Guardian v1.9 exact dd3e07e release48750731187 job149865533489 100/0/0/1; 13/13 workflows green; merged #220. Feral v1.9 merged after 12 Dec window; exact 1ba53e1 release48894427628 job150369109117 137/0/0/1. Existing 12 Dec slots/results unchanged; choose v1.9 at next weekly review.",
+      "selection_notes": "Guardian v1.9 native-tested charge-only Draft; Feral remains optional Current retest. BM v1.7 replaces the previously unplayed v1.6 slot following native settings/default parity; v1.6 retained as exact archived comparator. BM final CI passed and merged #219. Paladin Protection v1.1 (20 Nov 20:04:49 UTC public path introduction) oldest remaining current-release measured latest Draft. Ret v1.2 earlier historical 14 Nov but v1.0.0 unmeasured and R1 owner gate; Fury v1.2 18 Nov not latest exact-release audited, distinct v1.3 exists; don't create or promote replacements. Oldest criterion on eligible latest Draft by public path history, not fabricated author dates. Multiple pre-existing alternatives retained, no path changes.",
+      "slots": [
+        {
+          "role": "Druid_Guardian",
+          "revision": "v1.9",
+          "kind": "draft",
+          "title": "Guardian v1.9 — Bear interrupt and ordinary rotation",
+          "settings": "Bear Form trained; native Interrupts ON, Defensives ON, normal AoE and usual Major/Minor/Require Toggle. Feral Charge if learned; no required extra setting.",
+          "context": "Your actual level; safe same-level solo Bear mobs, then a natural group of 3+ only if Roar and Swipe trained and safe; no forced threat or low health.",
+          "steps": [
+            "2 min: save v1.8, import v1.9 separately and confirm SHA/settings.",
+            "4 min: compare ordinary safe Bear pulls, Rage spend/paid Maul and Roar continuation if naturally eligible.",
+            "4 min: if a safe interruptible caster and legal 8–25 yd range arise, observe charge recommendation, actual interrupt and next actions; test Interrupts OFF only if safe; otherwise Unclear."
+          ],
+          "watch": [
+            "No repeated unusable spender or form loop; actual next-swing Maul, not just queued icon.",
+            "Early Roar only with observed eligibility and reserve; actual debuff and legal continuation.",
+            "Barkskin only when trained/eligible; do not turn off needed protection.",
+            "Charge only when learned, interruptible cast, valid range and enough Rage; no repeat without eligibility. Emergency arm excluded; no deliberate low-health tests."
+          ],
+          "snap": "Capture /hek snap at refused/stuck spender, missing eligible Roar or unexpected repeat, or one representative eligible pull if successful.",
+          "compare": "Exact protected v1.8 comparator; optional shipped pull only if safe. No superiority claim.",
+          "apl_file": "roles/Druid/Candidates/APL_Druid_Guardian_v1.9_Draft.txt",
+          "sha256": "680d11e32f464392e0904810a9c36a41c8099985e1dde7596fac276f4832495b",
+          "comparator": {
+            "apl_file": "roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt",
+            "sha256": "c318d2cdc2e63efd505735ed6cdc22b6fbdc88e6637c55a29c7f87248ee407ad",
+            "reported_working": true
+          },
+          "minutes": 10,
+          "result": {
+            "verdict": null,
+            "setup": {
+              "game_build": null,
+              "addon_version": null,
+              "actual_file_sha256": null,
+              "import_name": null,
+              "level": null,
+              "talents": null,
+              "gear": null,
+              "toggles": null,
+              "aoe": null,
+              "require_toggle": null,
+              "import_warnings": null
+            },
+            "notes": "",
+            "actual_actions": "",
+            "comparison": "",
+            "tested": [],
+            "untested": [],
+            "snap": "",
+            "session_date": null
+          },
+          "status": "WAITING_FOR_OWNER"
+        },
+        {
+          "role": "Hunter_BeastMastery",
+          "revision": "v1.7",
+          "kind": "draft",
+          "title": "BM v1.7 — range guard and optional off-switches",
+          "settings": "Healthy permanent pet, learned Wing Clip/Hawk where available; Major OFF for safe range test, usual Defensives/AoE/Require Toggle. Begin with Hawk/Aimed/Arcane settings at default ON; no manual activation needed.",
+          "context": "Actual level; safe solo mobs, >=12 yards then 6–8 and <=5 yards if safe, no deliberately dead pet; skip any unlearned branch.",
+          "steps": [
+            "2 min: save v1.4, import v1.7 separately; verify SHA and fresh default settings.",
+            "4 min: compare v1.4/v1.7 on safe ranged pulls and 6–8-yard transition; close melee only if safe.",
+            "4 min: at range, turn off each learned optional shot and observe remaining actions/Auto Shot; restore settings. Record unexercised abilities Unclear."
+          ],
+          "watch": [
+            "At >=12yd continue real ranged attacks; do not enter melee when learned Wing Clip reports out of range.",
+            "At 6–8yd legal affordable Hawk when learned, in range and below cap; justified no action if no eligible spell. No repeated refused melee.",
+            "At <=5yd retain learned melee progression; no unwanted pet-recovery repeat.",
+            "Disabled Hawk/Aimed/Arcane must stop recommending that action; preserve remaining legal shots and Auto Shot. All OFF is elective; pooling/auto-only windows can be legitimate."
+          ],
+          "snap": "Capture /hek snap while contradictory range/stuck melee icon is visible, or one representative range transition; record actual casts, pet state and distance.",
+          "compare": "Exact v1.4 working baseline; v1.6 archived exact comparator, use only if safe and time permits. No manufactured partial API failure.",
+          "apl_file": "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.7_Draft.txt",
+          "sha256": "29c74d9ec039bd49b83aaa6ea9a63532c33f0a2fde7e4c916d876a29e3478c40",
+          "comparator": {
+            "apl_file": "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt",
+            "sha256": "718182dca05bbb926652a8b824127a212651bcbdf930d820c5afd726b613aae5",
+            "reported_working": true
+          },
+          "minutes": 10,
+          "result": {
+            "verdict": null,
+            "setup": {
+              "game_build": null,
+              "addon_version": null,
+              "actual_file_sha256": null,
+              "import_name": null,
+              "level": null,
+              "talents": null,
+              "gear": null,
+              "toggles": null,
+              "aoe": null,
+              "require_toggle": null,
+              "import_warnings": null
+            },
+            "notes": "",
+            "actual_actions": "",
+            "comparison": "",
+            "tested": [],
+            "untested": [],
+            "snap": "",
+            "session_date": null
+          },
+          "status": "WAITING_FOR_OWNER"
+        },
+        {
+          "role": "Druid_Feral",
+          "revision": "v1.8",
+          "kind": "current_retest",
+          "title": "Feral v1.8 — Current retest (no active Draft)",
+          "settings": "Cat Form if trained, ordinary levelling talents; Defensives ON, normal Major/Minor/AoE and Require Toggle settings; bleed_immune OFF.",
+          "context": "Actual level; safe same-level solo mobs in Cat, natural Prowl if trained. No forced low HP or hard-to-reach rear position.",
+          "steps": [
+            "2 min: verify exact import and Cat/Prowl availability.",
+            "4 min: ordinary stealth/open-world pulls; confirm opener and legal builders/follow-ons.",
+            "4 min: longer safe target if available; observe Rip at >=4 CP and Bite conditions only when actually met."
+          ],
+          "watch": [
+            "Learned/in-range opener, no stuck rear-only action or repeated form change.",
+            "Legal builders and finishers; energy pooling is not failure.",
+            "Safe Barkskin when trained and eligible; defer low-health or group branch if not naturally observed."
+          ],
+          "snap": "/hek snap when opener, energy, CP or finisher is repeatedly unusable; otherwise capture representative pull and actual actions.",
+          "compare": "Current retest; no new Candidate, no short-target TTD hypothesis presented as implemented.",
+          "apl_file": "roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorking.txt",
+          "sha256": "1b2bbc4ac66458d3ff6b5667dab02d25c2177c49e89c285862521f44876429db",
+          "comparator": {
+            "apl_file": "roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorking.txt",
+            "sha256": "1b2bbc4ac66458d3ff6b5667dab02d25c2177c49e89c285862521f44876429db",
+            "reported_working": true
+          },
+          "minutes": 10,
+          "result": {
+            "verdict": null,
+            "setup": {
+              "game_build": null,
+              "addon_version": null,
+              "actual_file_sha256": null,
+              "import_name": null,
+              "level": null,
+              "talents": null,
+              "gear": null,
+              "toggles": null,
+              "aoe": null,
+              "require_toggle": null,
+              "import_warnings": null
+            },
+            "notes": "",
+            "actual_actions": "",
+            "comparison": "",
+            "tested": [],
+            "untested": [],
+            "snap": "",
+            "session_date": null
+          },
+          "status": "WAITING_FOR_OWNER"
+        },
+        {
+          "role": "Paladin_Protection",
+          "revision": "v1.1",
+          "kind": "draft",
+          "title": "Protection Paladin v1.1 — Holy Shield upkeep Draft",
+          "settings": "Trained Holy Shield, shield equipped; usual seals, talents, native toggles and Require Toggle. Only on safe ordinary mobs, optionally compare Defensives OFF; keep needed protection ON for difficult fights.",
+          "context": "Actual level with Holy Shield learned; safe solo long pull (>=10s) or naturally grouped/2+ mobs if safe. Do not force a dangerous encounter.",
+          "steps": [
+            "2 min: save prior playable profile, import Draft and verify shield/talents/settings.",
+            "4 min: matched safe pulls with prior profile or exact Current if safe; observe Holy Shield eligibility and actual aura.",
+            "4 min: repeat on Draft with normal toggles; safe optional Defensives OFF comparison only if needed; record follow-ons and Mana."
+          ],
+          "watch": [
+            "Routine Holy Shield on eligible threat/aggro, missing aura, affordable cost and group/2+/boss/10s guard; no duplicate while active.",
+            "Legal Holy Strike/Judgement/filler progression and no repeated unaffordable Holy Shield.",
+            "If Shield Specialisation rank2 and actual blocks observed, record Mana trend without asserting damage, TPS or survival gain."
+          ],
+          "snap": "/hek snap when Holy Shield is eligible but missing, repeats while active, or obstructs affordable follow-ons; capture actual block/aura if visible.",
+          "compare": "Exact Current v1.0 is development reference, not proven rollback. Prior playable profile/shipped safer if uncertain; compare only matched safe pulls.",
+          "apl_file": "roles/Paladin/Candidates/APL_Paladin_Protection_v1.1_Draft.txt",
+          "sha256": "4d6e30ad15f9c2a51b0722988f893ae7d1e3724035526348b5765c56b27a873d",
+          "comparator": {
+            "apl_file": "roles/Paladin/Current/APL_Paladin_Protection_Tank_v1.0_Draft.txt",
+            "sha256": "8f1ba35a46634b615ce42d3983a6ace740da499bd96cb91b5470a850159a9690",
+            "reported_working": false
+          },
+          "minutes": 10,
+          "result": {
+            "verdict": null,
+            "setup": {
+              "game_build": null,
+              "addon_version": null,
+              "actual_file_sha256": null,
+              "import_name": null,
+              "level": null,
+              "talents": null,
+              "gear": null,
+              "toggles": null,
+              "aoe": null,
+              "require_toggle": null,
+              "import_warnings": null
+            },
+            "notes": "",
+            "actual_actions": "",
+            "comparison": "",
+            "tested": [],
+            "untested": [],
+            "snap": "",
+            "session_date": null
+          },
+          "status": "WAITING_FOR_OWNER"
+        }
+      ],
+      "recording_rule": "Owner may submit one slot.result object at a time with exact role/path/hash/session. Pass flags Draft for owner designation review only (not Approved); Fail parks failed Draft with snap and exact repro next task, retain all bytes; Unclear/deferred remains waiting; Current retests never imply new selection. Missing setup/evidence => Unclear. Maintain separate independent session records if repeated; no overwrite/delete historical evidence.",
+      "next_week_rule": "Before each Saturday UK, review actual owner results and current pin/catalogue on demand; choose Guardian/BM then Feral if Draft exists, else optional Current retest; oldest eligible untested other-role Draft (verify exact history and native compatibility). Max4, each <=10min; never create a Draft just for testing; one waiting per role except defect. Archive previous weekly record in state history without removing evidence. If actual toon/level/ability unavailable, defer. No new schedule."
+    }
+  ]
 }
