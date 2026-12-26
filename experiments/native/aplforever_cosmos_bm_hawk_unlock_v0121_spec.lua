@@ -1,5 +1,10 @@
 -- COSMOS-BM-HAWK-UNLOCK-RESERVE-v1: exact source level/rank boundary and resource-stress comparison.
 local loop=require("Game.harness.loop")
+-- v1.2.2/v1.3.0 released harness excludes the terminal poll from rr.refused.
+-- Keep the independent all-post-pull trace (and its custom safety checks).
+local sourceRelease=os.getenv("APLFOREVER_SOURCE_RELEASE")
+local excludesTerminal=sourceRelease=="v1.2.2" or sourceRelease=="v1.3.0"
+
 local ws=require("Forever.helpers.wowsims")
 local learn=ws.learn("HUNTER")
 local stock=assert(require("Forever.helpers.hunter_world").BeastMasteryTurret)
@@ -40,6 +45,7 @@ local function trial(profile,seed,case)
  assert.is_true(S:IsKnown("arcane_shot") and S:IsKnown("aimed_shot") and S:IsKnown("serpent_sting"))
  local trace={raw=0,offence=0,post=0,hawk=0,arcane=0,cost=0,low=0,arcaneLow=0,autos=0,seen=false,actual=0,actualHawk=0,actualArcane=0,actualPost=0,actualCost=0,idle=0}
  local installed=false
+ local terminalRaw=0
  local rr=loop.run(L,seed,{duration=case.duration,on=function(w,_,time)
   if time>=loop.PULL and w.us.power<400 then trace.low=trace.low+1 end
   if installed then return end;installed=true
@@ -48,7 +54,9 @@ local function trial(profile,seed,case)
    local mana=e.power;local left=math.max(0,(e.castUntil or 0)-w.W.t)
    local ok,why=press(e,key,p)
    if e==w.us and w.W.t>=loop.PULL then
-    if not ok then trace.raw=trace.raw+1;print("BM15_REFUSAL",profile,seed,case.name,w.W.t,key,why,left)
+    if not ok then
+     if w.W.t>=w.W.stopAt then terminalRaw=terminalRaw+1 end
+     trace.raw=trace.raw+1;print("BM15_REFUSAL",profile,seed,case.name,w.W.t,key,why,left)
     elseif key=="summon_hawk" or key=="arcane_shot" or key=="serpent_sting" or key=="aimed_shot" or key=="multi_shot" then
      trace.offence=trace.offence+1;trace.cost=trace.cost+(p.cost or 0)
      if trace.seen and key~="summon_hawk" then trace.post=trace.post+1 end
@@ -67,7 +75,8 @@ local function trial(profile,seed,case)
  assert.is_true(math.abs(rr.us.power0-initial)<1e-6)
  local c=rr.pressedBy or {};local raw=0
  for _,n in pairs(rr.refused or {}) do raw=raw+n end
- assert.are.equal(raw,trace.raw)
+ if terminalRaw>0 then print("TERMINAL_REFUSALS",profile,seed,terminalRaw) end
+ assert.are.equal(raw+(excludesTerminal and terminalRaw or 0),trace.raw,"independent refusal trace vs released combat counter")
  local keys={}
  for key,ids in pairs(stock.IDS) do for _,id in ipairs(ids) do keys[id]=key end end
  local first=false
@@ -91,7 +100,7 @@ local function trial(profile,seed,case)
  assert.are.equal(0,major,"Major OFF")
  if case.level<25 then assert.are.equal(0,(c.summon_hawk or 0)+trace.actualHawk,"unlearned Hawk") end
  if profile~="shipped" then
-  assert.are.equal(0,raw,"custom source-refused press")
+  assert.are.equal(0,trace.raw,"custom source-refused press")
   if case.yd==6 then
    assert.are.equal(0,(c.arcane_shot or 0)+(c.aimed_shot or 0)+(c.multi_shot or 0)+(c.serpent_sting or 0),"8yd shot at six")
    if case.level>=25 then assert.is_true(trace.actualHawk>=1,"learned legal Hawk absent; diagnose cost/availability") end
