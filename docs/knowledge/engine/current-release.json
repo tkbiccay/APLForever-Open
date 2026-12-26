@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "upstream_repository": "zmsl/hekili",
-  "release_tag": "v1.2.2",
-  "release_commit": "1310cd0eec716fa89b27d47684a468b1f504554b",
-  "published_at_utc": "2026-12-22T13:44:32Z",
-  "recorded_on": "2026-12-23",
+  "release_tag": "v1.3.0",
+  "release_commit": "e53b077a6a4b5f095c00c16618ab9b115d7f947f",
+  "published_at_utc": "2026-12-26T02:23Z",
+  "recorded_on": "2026-12-26",
   "compatibility_status": "PROVISIONAL REVIEW BRANCH ONLY — NOT RUN; do not merge",
-  "compatibility_notes": "Retest on latest exact release after v1.1.1 red evidence preserved below. Rage tracking changes and acknowledged tank Rage underestimation; BM rank/cost assertions need source verification. Ret fail closed; weekly plan remains historical until separately reconciled. No APL changes or promotion.",
+  "compatibility_notes": "GitHub release page published time recorded at minute precision. Targeted source-backed repair of BM historical comparator and refusal accounting before latest-pin regression: v1.2.2 loop L1422/v1.3.0 L1452 excludes terminal out-of-combat poll; v1.0.0 L1397 includes it. Preserve independent all-post-pull trace/custom zero-refusal safety; new shipped pack same blob c1821b14 in v1.2.2/v1.3.0, both observed v1.2.2 12yd seeds capped with no early replacement; require actual v1.3.0 proof. Ret fail closed; weekly plan stays historical pending review. No APL changes/promotion.",
   "latest_passing_historical_native_release": {
     "tag": "v0.9.0",
     "commit": "8f95f2ea0a45428554c1e938ed7357b870030514",
@@ -22,7 +22,7 @@
     15
   ],
   "draft_compatibility_pr": null,
-  "source_release_url": "https://github.com/zmsl/hekili/releases/tag/v1.2.2",
+  "source_release_url": "https://github.com/zmsl/hekili/releases/tag/v1.3.0",
   "historical_evidence_pins": [
     {
       "release_tag": "v0.10.0",
@@ -48,6 +48,11 @@
       "release_tag": "v1.1.1",
       "release_commit": "d8605e6f0f34d61222406846742f5572ee78c23b",
       "scope": "PR232 exact f520803: Current run50534744410 Guardian/Feral pass, BM job155928973586 five specs failed, portfolio155928973561 22 clean imports / Ret compiler2 reject1, progression not run. Validator50534744434 stale weekly plan. No compatibility approval."
+    },
+    {
+      "release_tag": "v1.2.2",
+      "release_commit": "1310cd0eec716fa89b27d47684a468b1f504554b",
+      "scope": "PR232 exact dcd575994: Current run51452971838 Guardian/Feral pass; BM158998802114 six specs red. Five count mismatch (old independent trace includes terminal poll; new released loop excludes it); both 12yd shipped Hawk seeds at cap with 0 early replacements. At 6yd shipped refused 358 vs custom 0; preserve refusal evidence. Portfolio158998802359 22 clean / Ret compiler2 reject1; progression not run. No approval."
     }
   ]
 }
