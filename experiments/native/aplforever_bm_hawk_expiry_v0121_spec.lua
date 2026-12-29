@@ -1,5 +1,10 @@
 -- #49: compare actual accepted summon chronology with generic remains and slot expiry.
 local loop=require("Game.harness.loop")
+-- v1.2.2/v1.3.0 released harness excludes the terminal poll from rr.refused.
+-- Keep the independent all-post-pull trace (and its custom safety checks).
+local sourceRelease=os.getenv("APLFOREVER_SOURCE_RELEASE")
+local excludesTerminal=sourceRelease=="v1.2.2" or sourceRelease=="v1.3.0"
+
 local stock=assert(require("Forever.helpers.hunter_world").BeastMasteryTurret)
 local root=assert(os.getenv("APLFOREVER_ROOT"))
 local function read(path)
@@ -56,6 +61,7 @@ local function trial(profile,seed,lane)
   while #live>0 and live[1]<=at+1e-8 do table.remove(live,1) end
   return live
  end
+ local terminalRaw=0
  local rr=loop.run(L,seed,{duration=lane.duration,on=function(w,steps,time)
   sync(w)
   if time>loop.PULL+1 and not w.us.stopped then
@@ -97,7 +103,9 @@ local function trial(profile,seed,lane)
    if e~=w.us or w.W.t<loop.PULL then return press(e,key,p) end
    sync(w);local at=w.W.t;local live=life(at)
    local ok,why=press(e,key,p)
-   if not ok then v.raw=v.raw+1;print("BM49_REFUSAL",profile,seed,lane.name,at,key,why)
+   if not ok then
+    if w.W.t>=w.W.stopAt then terminalRaw=terminalRaw+1 end
+    v.raw=v.raw+1;print("BM49_REFUSAL",profile,seed,lane.name,at,key,why)
    elseif not e.stopped and offence[key] then
     v.off=v.off+1;if first then v.follow=v.follow+1 end;first=true
     if key=="summon_hawk" then
@@ -122,14 +130,15 @@ local function trial(profile,seed,lane)
  assert.are.equal(0,rr.errors);assert.are.equal(0,rr.raises)
  assert.is_true(math.abs(initial-rr.us.power0)<1e-6);assert.is_true(v.sample>3)
  local raw=0;for _,n in pairs(rr.refused or {}) do raw=raw+n end
- assert.are.equal(raw,v.raw)
+ if terminalRaw>0 then print("TERMINAL_REFUSALS",profile,seed,terminalRaw) end
+ assert.are.equal(raw+(excludesTerminal and terminalRaw or 0),v.raw,"independent refusal trace vs released combat counter")
  local c=rr.pressedBy or {}
  local major=(c.bestial_wrath or 0)+(c.rapid_fire or 0)+(c.blood_fury or 0)+(c.berserking or 0)+(c.use_items or 0)
  print("BM49_RESULT",profile,seed,lane.name,v.sample,v.two,v.unsafe,v.earliestMatch,v.latestMatch,v.neither,
   v.slotMismatch,v.chronMismatch,v.hawk,v.arcane,v.earlyReplacement,v.arcaneAtCap,v.arcaneExposure,v.arcaneNoHawk,
   v.delay,v.off,v.follow,rr.us.power,v.raw,major)
  if profile~="shipped" then
-  assert.are.equal(0,raw);assert.are.equal(0,major)
+  assert.are.equal(0,v.raw);assert.are.equal(0,major)
   assert.is_true(v.hawk>=1)
   if lane.duration>=60 then assert.is_true(v.follow>=3) end
   if lane.yd==6 then assert.are.equal(0,(c.arcane_shot or 0)+(c.aimed_shot or 0)+(c.multi_shot or 0)+(c.serpent_sting or 0)) end

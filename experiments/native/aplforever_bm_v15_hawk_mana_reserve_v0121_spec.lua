@@ -1,5 +1,10 @@
 -- BM v1.5 weekend experimental one-Hawk reserve, no new production engine code.
 local loop=require("Game.harness.loop")
+-- v1.2.2/v1.3.0 released harness excludes the terminal poll from rr.refused.
+-- Keep the independent all-post-pull trace (and its custom safety checks).
+local sourceRelease=os.getenv("APLFOREVER_SOURCE_RELEASE")
+local excludesTerminal=sourceRelease=="v1.2.2" or sourceRelease=="v1.3.0"
+
 local stock=assert(require("Forever.helpers.hunter_world").BeastMasteryTurret)
 local root=assert(os.getenv("APLFOREVER_ROOT"))
 local function read(path)
@@ -30,6 +35,7 @@ local function trial(profile,seed,case)
  t.minor_cooldowns.value=false;t.minor_cooldowns.override=false;t.defensives.value=false;t.movement.value=false
  local trace={raw=0,offence=0,post=0,hawk=0,arcane=0,cost=0,low=0,arcaneLow=0,autos=0,seen=false}
  local installed=false
+ local terminalRaw=0
  local rr=loop.run(L,seed,{duration=case.duration,on=function(w,_,time)
   if time>=loop.PULL and w.us.power<400 then trace.low=trace.low+1 end
   if installed then return end;installed=true
@@ -38,7 +44,9 @@ local function trial(profile,seed,case)
    local mana=e.power;local left=math.max(0,(e.castUntil or 0)-w.W.t)
    local ok,why=press(e,key,p)
    if e==w.us and w.W.t>=loop.PULL then
-    if not ok then trace.raw=trace.raw+1;print("BM15_REFUSAL",profile,seed,case.name,w.W.t,key,why,left)
+    if not ok then
+     if w.W.t>=w.W.stopAt then terminalRaw=terminalRaw+1 end
+     trace.raw=trace.raw+1;print("BM15_REFUSAL",profile,seed,case.name,w.W.t,key,why,left)
     elseif key=="summon_hawk" or key=="arcane_shot" or key=="serpent_sting" or key=="aimed_shot" or key=="multi_shot" then
      trace.offence=trace.offence+1;trace.cost=trace.cost+(p.cost or 0)
      if trace.seen and key~="summon_hawk" then trace.post=trace.post+1 end
@@ -57,7 +65,8 @@ local function trial(profile,seed,case)
  assert.is_true(math.abs(rr.us.power0-initial)<1e-6)
  local c=rr.pressedBy or {};local raw=0
  for _,n in pairs(rr.refused or {}) do raw=raw+n end
- assert.are.equal(raw,trace.raw)
+ if terminalRaw>0 then print("TERMINAL_REFUSALS",profile,seed,terminalRaw) end
+ assert.are.equal(raw+(excludesTerminal and terminalRaw or 0),trace.raw,"independent refusal trace vs released combat counter")
  for _,ev in ipairs(rr.W.truth) do
   if ev.kind=="cast" and ev.src==rr.us and ev.spell==75 then trace.autos=trace.autos+1 end
  end
@@ -65,7 +74,7 @@ local function trial(profile,seed,case)
  trace.mana=rr.us.power;trace.counts=c
  print("BM15_RESULT",profile,seed,case.name,rr.presses,trace.raw,trace.offence,trace.hawk,trace.arcane,trace.arcaneLow,trace.post,trace.autos,trace.cost,trace.mana,trace.low,major)
  if profile~="shipped" then
-  assert.are.equal(0,raw,"actual refused press");assert.are.equal(0,major,"Major OFF violated")
+  assert.are.equal(0,trace.raw,"actual refused press");assert.are.equal(0,major,"Major OFF violated")
   assert.is_true((c.summon_hawk or 0)>=1,"no legal Hawk")
   assert.is_true(trace.offence>=4,"no first plus three accepted offensive actions")
   if case.yd==6 then

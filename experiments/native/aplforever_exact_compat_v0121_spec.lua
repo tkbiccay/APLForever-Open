@@ -126,8 +126,10 @@ describe("v0.12.1 exact protected/latest compatibility diagnostic",function()
                 end
                 -- Exact independent reproductions: v0.12.1 run47510475916;
                 -- v1.0.0 run47678855122 and 47678854857. BLOCKED, never CLEAN.
-                -- Other releases and any changed error set must fail closed.
+                -- v1.3.0 Current run51937044275 job160578873194 exact head07c997b.
+                -- Other releases/scopes and changed error sets must fail closed.
                 local reproducedPin=sourceRelease=="v0.12.1" or sourceRelease=="v1.0.0"
+                    or (currentOnly and sourceRelease=="v1.3.0")
                 if isRet and reproducedPin and (not currentOnly or hasFailure) then
                     local exact=result.compiler==2 and result.rejects==1 and result.inactive==0
                       and result.rejectDetails[1]:find("Line 1: Unsupported action 'blessing_of_might'.",1,true)

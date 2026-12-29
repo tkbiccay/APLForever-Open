@@ -4,6 +4,9 @@
 -- native source-world does NOT observe a genuine spawned pet or its damage.
 -- No fake guardian summons / forced power / manual count or source patch.
 local loop=require("Game.harness.loop")
+-- The pinned new shipped export is a different comparator; historical expectation remains.
+local sourceRelease=os.getenv("APLFOREVER_SOURCE_RELEASE")
+local newShipped=sourceRelease=="v1.2.2" or sourceRelease=="v1.3.0"
 local stock=require("Forever.helpers.hunter_world").BeastMasteryTurret
 local root=assert(os.getenv("APLFOREVER_ROOT"))
 local files={
@@ -158,8 +161,15 @@ describe("Hunter BM v0.11 registered 18s/cap2 Hawk guardian / repeated cast",fun
                             "candidate accepted 8-35yd shot at 6yd: "..key)
                     end
                 else
-                    assert.is_true(shipped.early>=1,
-                        "published shipped HHA no longer replaces an unexpired modelled Hawk: re-evaluate baseline")
+                    if newShipped then
+                        -- v1.2.2 exact run 51452971838: both seeds reached cap with 0 early replacements.
+                        -- v1.3.0 ships the same pack bytes; assert the new baseline, not just absence of failure.
+                        assert.are.equal(0,shipped.early,"new shipped comparator changed: re-evaluate baseline")
+                        assert.is_true(shipped.seen.max==2 and shipped.seen.atCap>=2,"new shipped cap positive control")
+                    else
+                        assert.is_true(shipped.early>=1,
+                            "published shipped HHA no longer replaces an unexpired modelled Hawk: re-evaluate baseline")
+                    end
                     assert.are.equal(0,current.early)
                     assert.are.equal(0,candidate.early)
                     assert.are.same(current.by,candidate.by,

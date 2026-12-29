@@ -1,5 +1,10 @@
 -- BM learned melee-kit range recovery: unmodified released source, project-owned fixtures.
 local loop=require("Game.harness.loop")
+-- v1.2.2/v1.3.0 released harness excludes the terminal poll from rr.refused.
+-- Keep the independent all-post-pull trace (and its custom safety checks).
+local sourceRelease=os.getenv("APLFOREVER_SOURCE_RELEASE")
+local excludesTerminal=sourceRelease=="v1.2.2" or sourceRelease=="v1.3.0"
+
 local hunter=require("Forever.helpers.hunter_world")
 local ws=require("Forever.helpers.wowsims")
 local learn=ws.learn("HUNTER")
@@ -40,6 +45,7 @@ local function trial(sp,profile,seed,yd,pct,missing)
  local melee={raptor_strike=true,mongoose_bite=true,strider_kick=true}
  local installed=false
  local observed=0
+ local terminalRaw=0
  local rr=loop.run(L,seed,{duration=65,on=function(w,_,time)
   if time>=loop.PULL and missing then
    local target=H.Hekili.State.target
@@ -55,6 +61,7 @@ local function trial(sp,profile,seed,yd,pct,missing)
     if (yd>5 and melee[key]) or (yd<8 and ranged[key]) then v.illegal=v.illegal+1 end
     if ok then v.accepted=v.accepted+1
     else
+     if w.W.t>=w.W.stopAt then terminalRaw=terminalRaw+1 end
      v.raw=v.raw+1
      if v.raw<=5 then print("MMSV_GAP_REFUSAL",sp.name,profile,seed,yd,pct,w.W.t,key,why,pre,p.cost) end
     end
@@ -65,7 +72,8 @@ local function trial(sp,profile,seed,yd,pct,missing)
  assert.are.equal(0,rr.errors);assert.are.equal(0,rr.raises)
  assert.is_true(math.abs(rr.us.power0-initial)<1e-6)
  local raw=0;for _,n in pairs(rr.refused or {}) do raw=raw+n end
- assert.are.equal(raw,v.raw)
+ if terminalRaw>0 then print("TERMINAL_REFUSALS",profile,seed,terminalRaw) end
+ assert.are.equal(raw+(excludesTerminal and terminalRaw or 0),v.raw,"independent refusal trace vs released combat counter")
  local keys={}
  for key,ids in pairs(C.IDS) do for _,id in ipairs(ids) do keys[id]=key end end
  local r=H.Hekili.Class.abilities.raptor_strike;keys[r.id]="raptor_strike";for _,id in ipairs(type(r.copy)=="table" and r.copy or {r.copy}) do keys[id]="raptor_strike" end

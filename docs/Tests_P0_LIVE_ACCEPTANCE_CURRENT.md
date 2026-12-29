@@ -1,3 +1,81 @@
+# Weekly live testing — Saturday 26 December 2026 (release-change Current retests)
+
+Target v1.3.0 `e53b077a6a4b5f095c00c16618ab9b115d7f947f`; use after PR232 passes and merges, defer on installed release mismatch. Source-native protected checks BM200/200, Guardian16/16, Feral10/10; no live proof. Latest Drafts NOT RUN on this release. Old 12 Dec plan retained below and in state history; no session inferred.
+
+**Maximum 30 minutes**: three independent 10-minute Current retests. Verify exact Raw file SHA-256, installed addon/build, actual level/talents/gear/toggles/Require Toggle and import warnings; preserve prior playable profile. Safe natural pulls only, no forced low health/pet death/dummies. Use checked weekly bundle and structured records in [state.json](knowledge/state.json); missing context/ability => Unclear/defer.
+
+## 1. Guardian v1.8 — release-change Current retest
+
+Import: [roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt](../roles/Druid/Current/APL_Druid_Guardian_v1.8_ReportedWorking.txt)
+SHA-256: `c318d2cdc2e63efd505735ed6cdc22b6fbdc88e6637c55a29c7f87248ee407ad`
+
+Settings: Bear Form if trained; normal recorded Major/Minor/Defensives/AoE/Require Toggle. Keep needed protection ON.
+
+Context: Safe solo mobs; natural grouped pack only if safe and trained. No forced low Rage, aggro or health.
+
+- 2 min: verify exact v1.8 file, installed v1.3.0, Bear and settings.
+- 4 min: ordinary safe Bear pulls; observe spenders and actual paid Maul.
+- 4 min: naturally eligible Roar/Swipe and follow-ons; otherwise defer.
+
+Watch:
+- Legal form and spenders; no repeatedly unusable icon.
+- Roar with real eligibility and reserve; actual debuff and legal follow-ons.
+- Intentional Rage pooling is not failure; no inferred TPS/mitigation.
+
+Snapshot: /hek snap at stuck spender, repeat Roar/form or representative legal progression.
+
+Comparison: Current retest after release; compare earlier same-file observations or comparable shipped if safe. No new interrupt/emergency implementation.
+
+## 2. BM v1.4 — release-change Current retest
+
+Import: [roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt](../roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt)
+SHA-256: `718182dca05bbb926652a8b824127a212651bcbdf930d820c5afd726b613aae5`
+
+Settings: Healthy permanent pet; usual settings, Major OFF for safe range check, learned Hawk if available. No v1.7 optional setting check.
+
+Context: Safe solo ranged pulls >=12yd; 6–8yd then <=5yd only if safe. Never manufacture pet death or low Mana.
+
+- 2 min: verify exact v1.4 file, v1.3.0, pet, talents/settings.
+- 4 min: ordinary ranged progression and naturally low Mana; actual casts/Hawk where learned.
+- 4 min: safe range transition and follow-ons; record distances/pet, defer unlearned.
+
+Watch:
+- Legal ranged attacks; no repeated uncastable/short-Mana icon.
+- At 6–8yd affordable trained in-range Hawk below cap when eligible; justified wait if none.
+- Natural pet recovery only if applicable; no early Hawk replacement where observable. No damage inference.
+
+Snapshot: /hek snap during repeated range/short-Mana/pet failure or representative transition; record actual actions.
+
+Comparison: Current retest; prior exact v1.4 or matched safe shipped. v1.7 off-switch testing deferred.
+
+## 3. Feral v1.8 — release-change Current retest
+
+Import: [roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorking.txt](../roles/Druid/Current/APL_Druid_Feral_v1.8_ReportedWorking.txt)
+SHA-256: `1b2bbc4ac66458d3ff6b5667dab02d25c2177c49e89c285862521f44876429db`
+
+Settings: Cat Form if trained, ordinary levelling talents; Defensives ON, normal Major/Minor/AoE and Require Toggle settings; bleed_immune OFF.
+
+Context: Actual level; safe same-level solo mobs in Cat, natural Prowl if trained. No forced low HP or hard-to-reach rear position.
+
+- 2 min: verify exact import and Cat/Prowl availability.
+- 4 min: ordinary stealth/open-world pulls; confirm opener and legal builders/follow-ons.
+- 4 min: longer safe target if available; observe Rip at >=4 CP and Bite conditions only when actually met.
+
+Watch:
+- Learned/in-range opener, no stuck rear-only action or repeated form change.
+- Legal builders and finishers; energy pooling is not failure.
+- Safe Barkskin when trained and eligible; defer low-health or group branch if not naturally observed.
+
+Snapshot: /hek snap when opener, energy, CP or finisher is repeatedly unusable; otherwise capture representative pull and actual actions.
+
+Comparison: Current retest; v1.9 Draft exists but exact v1.3.0 latest-Draft native compatibility NOT RUN. No TTD hypothesis implemented.
+
+Record Pass/Fail/Unclear with actual setup/actions, tested/untested, comparison and /hek snap. No promotion. Full AAAA gates unchanged.
+
+---
+
+## Historical 12 December plan (retained verbatim)
+
 # Weekly live testing — Saturday 12 December 2026
 
 Release v1.0.0 `0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d`; WoWSims `a4bb3482dff9ebdab523139459092800934b7d00`. Step5 owner directive. Guardian v1.9 native-tested charge-only Draft; Feral optional Current retest. BM v1.7 replaces the unplayed v1.6 slot; v1.6 is an exact archived comparator. BM final CI passed and merged #219. Paladin Protection v1.1 (20 Nov 20:04:49 UTC public path introduction) oldest remaining current-release measured latest Draft. Ret v1.2 earlier historical 14 Nov but v1.0.0 unmeasured and R1 owner gate; Fury v1.2 18 Nov not latest exact-release audited, distinct v1.3 exists; don't create or promote replacements. Oldest criterion on eligible latest Draft by public path history, not fabricated author dates. Multiple pre-existing alternatives retained, no path changes.
