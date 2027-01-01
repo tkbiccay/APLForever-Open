@@ -43,7 +43,11 @@ HISTORICAL_SETTINGS = {
 # Native run 48126605010 job 147691182918 established fresh custom defaults,
 # three matched default-parity worlds, each OFF and all OFF with legal fallback.
 REVIEWED_OPTIONAL_SETTINGS = {
-    ("roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.7_Draft.txt",
+    # #237 adds one guarded fallback using the same three optional switches.
+    ("roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.8_Draft.txt",
+     "9ad200865c9f075ba738fe1bc5418797c963197d196abaab6e7c8ec3fa038682"):
+        {"settings.use_summon_hawk", "settings.use_aimed_shot", "settings.use_arcane_shot"},
+    ("roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.7_Draft.txt",
      "29c74d9ec039bd49b83aaa6ea9a63532c33f0a2fde7e4c916d876a29e3478c40"):
         {"settings.use_summon_hawk", "settings.use_aimed_shot", "settings.use_arcane_shot"},
 }
