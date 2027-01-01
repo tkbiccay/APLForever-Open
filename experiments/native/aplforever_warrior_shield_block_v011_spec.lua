@@ -12,7 +12,7 @@ local to="actions+=/call_action_list,name=survival,if=combat>0&aggro&(group|acti
 local pos=assert(old:find(from,1,true))
 assert.is_nil(old:find(from,pos+#from,true))
 local alternative=old:sub(1,pos-1)..to..old:sub(pos+#from)
-local candidateFile=assert(io.open(root.."/roles/Warrior/Candidates/APL_Warrior_Protection_v1.1_Draft.txt","rb"))
+local candidateFile=assert(io.open(root.."/roles/Warrior/Archive/APL_Warrior_Protection_v1.1_Draft.txt","rb"))
 local candidateSource=assert(candidateFile:read("*a"));candidateFile:close()
 assert.are.equal(alternative,candidateSource,
     "full v1.1 must equal the one-condition version of protected v1.0")

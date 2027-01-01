@@ -6,7 +6,7 @@ on:
       - "experiments/native/aplforever_warrior_shield_charge_v0121_spec.lua"
       - "docs/Tests_Breadth_Warrior_Shield_Charge_v0121.md"
       - "roles/Warrior/Current/APL_Warrior_Protection_Tank_v1.0_PendingInGame.txt"
-      - "roles/Warrior/Candidates/APL_Warrior_Protection_v1.1_Draft.txt"
+      - "roles/Warrior/Archive/APL_Warrior_Protection_v1.1_Draft.txt"
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,7 +30,7 @@ jobs:
           test "$(git -C upstream/hekili rev-parse HEAD)" = "a4ca044512d7aacfdebca85cef617b1127115962"
           python project/scripts/validate_repository.py
           echo "e97acd14bdebf1fdc6d8c5b482814471cad7065bef30b4f14f48b07c4f6468e0  project/roles/Warrior/Current/APL_Warrior_Protection_Tank_v1.0_PendingInGame.txt" | sha256sum -c -
-          echo "f72eac84e6b377b7da80d87532ab090559f9ed6611a40771a9a21ad0603232a1  project/roles/Warrior/Candidates/APL_Warrior_Protection_v1.1_Draft.txt" | sha256sum -c -
+          echo "f72eac84e6b377b7da80d87532ab090559f9ed6611a40771a9a21ad0603232a1  project/roles/Warrior/Archive/APL_Warrior_Protection_v1.1_Draft.txt" | sha256sum -c -
       - name: Bootstrap released source
         working-directory: upstream/hekili
         run: make bootstrap

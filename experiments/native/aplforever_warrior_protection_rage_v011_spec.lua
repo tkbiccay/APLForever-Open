@@ -10,7 +10,7 @@ local function read(path)
   local s=assert(f:read("*a")); f:close(); return s
 end
 local current=read("roles/Warrior/Current/APL_Warrior_Protection_Tank_v1.0_PendingInGame.txt")
-local candidate=read("roles/Warrior/Candidates/APL_Warrior_Protection_v1.1_Draft.txt")
+local candidate=read("roles/Warrior/Archive/APL_Warrior_Protection_v1.1_Draft.txt")
 local function run(profile,seed,rage)
   local world=setmetatable({power=rage,mobHealth=1000000000},{__index=stock.WORLD})
   local C=setmetatable({WORLD=world},{__index=stock})

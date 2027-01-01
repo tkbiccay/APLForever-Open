@@ -7,7 +7,7 @@ on:
       - "roles/Paladin/Current/APL_Paladin_Protection_Tank_v1.0_Draft.txt"
       - "roles/Paladin/Candidates/APL_Paladin_Protection_v1.1_Draft.txt"
       - "roles/Warrior/Current/APL_Warrior_Protection_Tank_v1.0_PendingInGame.txt"
-      - "roles/Warrior/Candidates/APL_Warrior_Protection_v1.1_Draft.txt"
+      - "roles/Warrior/Archive/APL_Warrior_Protection_v1.1_Draft.txt"
       - "docs/Tests_Breadth_Protection_Mitigation_v011.md"
       - "docs/knowledge/BREADTH_50_CAMPAIGN.md"
       - "docs/knowledge/ROLE_COVERAGE.md"
