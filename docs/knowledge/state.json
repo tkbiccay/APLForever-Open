@@ -417,7 +417,6 @@
       4,
       6
     ],
-    "automation_id": "6b00c3284bd48191add6444c4983fb75",
     "product_first": "Owner-approved 7 Dec strategic review: functional safety/positive negative + full progression; shipped convergence adds matched press-diff; novel performance needs faithful outcome evidence for gain claim. Draft is not promotion. Prefer actual standalone deliverables, no mandatory settings, no blind convergence.",
     "levelling_focus": [
       "Warrior_Protection",
@@ -427,7 +426,8 @@
       "Rogue_Combat",
       "Shaman_Enhancement",
       "Warlock_Affliction"
-    ]
+    ],
+    "scheduling": "On demand. No hourly automation or automatic restart."
   },
   "weekly_live": {
     "week_of": "2026-12-26",

@@ -481,6 +481,8 @@ describe("imported APLForever cast progression", function()
     if os.getenv("APLFOREVER_CURRENT_ONLY")=="1" and os.getenv("APLFOREVER_SOURCE_RELEASE")=="v1.3.0" then
         local bm_rank1 = dofile(root .. "/experiments/native/aplforever_bm_aimed_rank1_v130_spec.lua")
         bm_rank1(describe, it, assert)
+        local early = dofile(root .. "/experiments/native/aplforever_protection_early_v130_spec.lua")
+        early(describe, it, assert)
     end
     -- Bounded lifecycle experiment reuses the exact-release workflow, not the
     -- historical pins or scheduled Current-only smoke. Keep the four exact
