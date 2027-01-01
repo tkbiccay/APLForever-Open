@@ -4,17 +4,17 @@
     "sha": "e53b077a6a4b5f095c00c16618ab9b115d7f947f"
   },
   "active": {
-    "id": "P1-PROT-WARRIOR-LEVELLING-FALLBACK",
-    "role": "Warrior_Protection",
-    "goal": "Find a meaningful standalone levelling/final-fallback improvement to v1.1 without interrupt or emergency-health cache dependencies. Audit early spellbook before Revenge, repeat upkeep and exhausted cheap actions; quantify genuine avoidable idle vs intentional autoattack/Rage pooling.",
+    "id": "P1-FROST-LEVELLING-FALLBACK",
+    "role": "Mage_Frost",
+    "goal": "Verify Frost solo levelling and early spellbook fallback without the parked interrupt change.",
     "blocked_by": [],
     "stage": "READY",
     "attempts": 0,
     "pr": null,
     "blocked_reason": null,
     "files": [],
-    "done_when": "Source-verified exact rank/unlock and Rage/next-swing mechanics, protected/latest/shipped comparison; matched low-level actual spellbooks and accepted/paid actions, reserve/queue/refusal/ordinary parity. Deliver full new Draft only if evidence supports benefit and no safety regression; reviewed archive migration and fresh CI. No fake TPS/DPS.",
-    "next_action": "Read pinned protection_gate, warrior_world, wowsims learn data and Warrior.lua for Heroic Strike, Rend, Sunder, Thunder Clap, Revenge and stance unlock; review prior levelling/Shield Block tests. Examine early single-target post-upkeep fallback (threshold40 HS, Sunder absent-only) and post-Revenge branches. Distinguish intended pool from repeat idle; no arbitrary threshold sweep. Do not change routine Shield Block semantics or native Defensives intent without evidence."
+    "done_when": "Matched shipped, protected and latest low-level comparisons at unlocks, low Mana, movement and final fallback. Require repeated paid actions or confirmed safety gain and no new refusals.",
+    "next_action": "Read released Mage kit and trainer data, active Frost catalogue and prior fallback evidence. Keep #225 separate. Distinguish intentional pooling from avoidable gaps."
   },
   "queue": [
     {
@@ -388,6 +388,21 @@
       ],
       "done_when": "Source-confirm rank availability/cost, shared cooldown, cast clipping, range and setting semantics; matched protected1.4/latest1.7/shipped/new arm at low Mana, early ranks, ordinary, disabled, deadzone and Hawk refill. No DPS inference; safe additional valid cast opportunity required for full Draft, otherwise retain. Archive prior Candidate exact bytes only after reviewed success.",
       "next_action": "Review #237 stored-file CI before merge. Retest on newer Hunter GCD before live use. Verify actual Auto timing, Hawk, shared cooldown and Mana trade-off. No selection."
+    },
+    {
+      "id": "P1-PROT-WARRIOR-LEVELLING-FALLBACK",
+      "role": "Warrior_Protection",
+      "goal": "Find a meaningful standalone levelling/final-fallback improvement to v1.1 without interrupt or emergency-health cache dependencies. Audit early spellbook before Revenge, repeat upkeep and exhausted cheap actions; quantify genuine avoidable idle vs intentional autoattack/Rage pooling.",
+      "blocked_by": [],
+      "stage": "Draft",
+      "attempts": 1,
+      "pr": 238,
+      "blocked_reason": null,
+      "files": [
+        "roles/Warrior/Candidates/APL_Warrior_Protection_v1.2_Draft.txt"
+      ],
+      "done_when": "Source-verified exact rank/unlock and Rage/next-swing mechanics, protected/latest/shipped comparison; matched low-level actual spellbooks and accepted/paid actions, reserve/queue/refusal/ordinary parity. Deliver full new Draft only if evidence supports benefit and no safety regression; reviewed archive migration and fresh CI. No fake TPS/DPS.",
+      "next_action": "Review stored CI #238 before use. Retest current release and low-level Rage in game. Unselected v1.2, protected v1.0 unchanged."
     }
   ],
   "phase": {

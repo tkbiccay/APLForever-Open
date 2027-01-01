@@ -10,13 +10,14 @@ return function(describe,it,assert)
         f:close()
         return data
     end
-    local base=read("roles/Warrior/Candidates/APL_Warrior_Protection_v1.1_Draft.txt")
+    local base=read("roles/Warrior/Archive/APL_Warrior_Protection_v1.1_Draft.txt")
     local old="actions.early+=/heroic_strike,use_off_gcd=1,focus=2,if=active_enemies=1&rage.lo>=40"
     local new="actions.early+=/heroic_strike,use_off_gcd=1,focus=2,if=(active_enemies=1|(active_enemies>=2&!action.thunder_clap.known&!action.sunder_armor.known))&rage.lo>=40"
     local first,last=base:find(old,1,true)
     assert(first and not base:find(old,last+1,true),"one early Heroic Strike")
     local profiles={current=read("roles/Warrior/Current/APL_Warrior_Protection_Tank_v1.0_PendingInGame.txt"),base=base,
-        trial=base:sub(1,first-1)..new..base:sub(last+1)}
+        trial=read("roles/Warrior/Candidates/APL_Warrior_Protection_v1.2_Draft.txt")}
+    assert.are.equal(base:sub(1,first-1)..new..base:sub(last+1),profiles.trial,"only the reviewed guard changed")
     local function run(name,level,n,seed)
         local C=gate.content(level)
         local original=C.character
@@ -97,6 +98,14 @@ return function(describe,it,assert)
                 end)
             end
         end
+        it("independent three-target L3 holdout",function()
+            local a=run("base",3,3,30439)
+            local b=run("trial",3,3,30439)
+            assert.are.equal(0,a.paid)
+            assert.is_true(b.paid>0 and b.queue>=b.paid)
+            assert.are.equal(0,b.cancel)
+            assert.are.equal(a.p.battle_shout,b.p.battle_shout)
+        end)
         for _,case in ipairs({{1,1},{5,1},{6,2},{10,2},{14,2}}) do
             local level,n=case[1],case[2]
             it("unchanged L"..level.." targets "..n,function()

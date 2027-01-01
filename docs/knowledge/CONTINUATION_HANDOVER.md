@@ -1,3 +1,7 @@
+## 1 January 2027 · On-demand sprints
+
+#238 stages Protection Warrior v1.2. Before Thunder Clap and Sunder are known, the existing 40-Rage Heroic Strike fallback also covers multiple targets. Synthetic manual AoE evidence only. v1.0 protected. No live designation. See PR for stored validation. Next is Frost solo levelling, independent of parked #225. The hourly recurrence was removed. Work on demand.
+
 ## 1 January 2027 · v5.0
 
 Develop → Verify → Deliver combines the six checks into one cycle per change. Reuse unchanged evidence. While CI runs, advance independent roles. Track each PR and serialise shared edits and merges. Check the final commit against the current base. No automatic promotion.

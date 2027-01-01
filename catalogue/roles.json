@@ -2478,7 +2478,7 @@
       "last_working_apl": null,
       "last_approved_apl": null,
       "shipped_default_apl": null,
-      "latest_revision": "v1.1",
+      "latest_revision": "v1.2",
       "limitations": [
         "v1.1 unselected Shield Block standalone experiment needs current-source full import plus real-client observed aggro, Rage and Revenge proof; original v1.0 PendingInGame still present."
       ],
@@ -2505,7 +2505,7 @@
         },
         {
           "revision": "v1.1",
-          "apl_file": "roles/Warrior/Candidates/APL_Warrior_Protection_v1.1_Draft.txt",
+          "apl_file": "roles/Warrior/Archive/APL_Warrior_Protection_v1.1_Draft.txt",
           "status": "Draft",
           "sha256": "f72eac84e6b377b7da80d87532ab090559f9ed6611a40771a9a21ad0603232a1",
           "evidence": [
@@ -2522,7 +2522,37 @@
           "talents": null,
           "gear": null,
           "settings": "Routine Shield Block uses APL with no required Defensives checkbox, while optional Major Cooldowns and user's native Require Toggle off-switches remain respected.",
-          "caveat": "Complete independent source-preserving Draft. No in-game proof, real client aggro/threat, full 1–60, sustained Rage/revenge advantage, DPS/TPS or survivability result. Protect legacy v1.0 PendingInGame and all rollbacks."
+          "caveat": "Complete independent source-preserving Draft. No in-game proof, real client aggro/threat, full 1–60, sustained Rage/revenge advantage, DPS/TPS or survivability result. Protect legacy v1.0 PendingInGame and all rollbacks.",
+          "relocated_from": "roles/Warrior/Candidates/APL_Warrior_Protection_v1.1_Draft.txt",
+          "relocation_history": []
+        },
+        {
+          "revision": "v1.2",
+          "apl_file": "roles/Warrior/Candidates/APL_Warrior_Protection_v1.2_Draft.txt",
+          "status": "Draft",
+          "sha256": "8047a4c5a640c9e8043e034a2674cb6e69ba8a2bdacd893bee6d7bd5b4a6a846",
+          "evidence": [
+            {
+              "kind": "source",
+              "reference": "PR #238. Hekili Forever v1.3.0 Warrior.lua, protection_gate.lua and learn_warrior.lua. Heroic Strike 78 learned at 1, Thunder Clap 6343 at 6 and Sunder Armour 7386 at 10. Preserve 40 Rage threshold and next-swing handling."
+            }
+          ],
+          "test_results": [
+            {
+              "kind": "native_in_memory_delta",
+              "source": "Hekili Forever v1.3.0 e53b077a6a4b5f095c00c16618ab9b115d7f947f",
+              "reference": "https://github.com/tkbiccay/APLForever-Open/actions/runs/53167637928/job/164642208939",
+              "result": "34 worlds. L1/5 manual two targets, three matched seeds each: shipped, protected and v1.1 zero paid Heroic Strikes. Trial 4/4/3 and 4/2/3 paid, zero unqueues or refusals. Shout one each. ST L1/5 and two targets L6/10/14 unchanged in checked counts and end Rage. Stored file gate in #238."
+            }
+          ],
+          "rollback_reference": "roles/Warrior/Current/APL_Warrior_Protection_Tank_v1.0_PendingInGame.txt",
+          "min_source_release": "v1.3.0",
+          "game_build": null,
+          "addon_version": "v1.3.0",
+          "talents": "Released protection_gate per-level allocation",
+          "gear": "Synthetic shield world with inherited high-level weapon",
+          "settings": "Routine Shield Block uses APL with no required Defensives checkbox, while optional Major Cooldowns and user's native Require Toggle off-switches remain respected. Manual AoE for multi-target evidence.",
+          "caveat": "Unselected. Paid swings displace white Rage. No proof of live Rage rates, threat, DPS, survival, automatic count or v1.3.5 compatibility."
         }
       ],
       "apl_name": "Warrior_Protection",
