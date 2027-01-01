@@ -7,7 +7,7 @@ local function read(path)
  local f=assert(io.open(root.."/"..path,"rb"));local s=assert(f:read("*a"));f:close();return s
 end
 local current=read("roles/Warrior/Current/APL_Warrior_Protection_Tank_v1.0_PendingInGame.txt")
-local candidate=read("roles/Warrior/Candidates/APL_Warrior_Protection_v1.1_Draft.txt")
+local candidate=read("roles/Warrior/Archive/APL_Warrior_Protection_v1.1_Draft.txt")
 -- Pinned WoWSims core/constants.go: SpellBatchWindow = 10 ms.
 -- This adapter only models aura lifetime, not additional block chance or damage.
 local BATCH=0.010

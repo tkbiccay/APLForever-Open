@@ -5,7 +5,7 @@ on:
     paths:
       - ".github/workflows/warrior-prot-shield-block-v0110.yml"
       - "experiments/native/aplforever_warrior_shield_block_v011_spec.lua"
-      - "roles/Warrior/Candidates/APL_Warrior_Protection_v1.1_Draft.txt"
+      - "roles/Warrior/Archive/APL_Warrior_Protection_v1.1_Draft.txt"
 permissions:
   contents: read
 jobs:

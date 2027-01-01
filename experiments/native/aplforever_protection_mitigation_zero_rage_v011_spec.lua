@@ -15,7 +15,7 @@ end
 local pcur=read("roles/Paladin/Current/APL_Paladin_Protection_Tank_v1.0_Draft.txt")
 local pcan=read("roles/Paladin/Candidates/APL_Paladin_Protection_v1.1_Draft.txt")
 local wcur=read("roles/Warrior/Current/APL_Warrior_Protection_Tank_v1.0_PendingInGame.txt")
-local wcan=read("roles/Warrior/Candidates/APL_Warrior_Protection_v1.1_Draft.txt")
+local wcan=read("roles/Warrior/Archive/APL_Warrior_Protection_v1.1_Draft.txt")
 local function setup(C,kind,profile)
   local L=loop.new(C)
   local H=L.us
