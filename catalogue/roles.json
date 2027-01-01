@@ -685,7 +685,7 @@
       "last_working_apl": "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt",
       "last_approved_apl": null,
       "shipped_default_apl": null,
-      "latest_revision": "v1.7",
+      "latest_revision": "v1.8",
       "limitations": [
         "Archived Hunter BM ranged/melee actions may represent a valid DPS weave; verify talent, pet, range, swing timing, safety and benefit before promotion.",
         "Archived v1.2 is not selected, preferred, reported-working or Approved; source world can test accepted Hawk casts but cannot prove real pet damage or live cooldown-manager observation.",
@@ -901,7 +901,7 @@
         },
         {
           "revision": "v1.7",
-          "apl_file": "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.7_Draft.txt",
+          "apl_file": "roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.7_Draft.txt",
           "status": "Draft",
           "sha256": "29c74d9ec039bd49b83aaa6ea9a63532c33f0a2fde7e4c916d876a29e3478c40",
           "min_source_release": "v1.0.0",
@@ -929,7 +929,37 @@
           "talents": null,
           "gear": null,
           "settings": "Hawk, Aimed Shot and Arcane Shot optional native settings default ON. Multi-Shot automatic on 2+ targets unchanged. No manual setup or shared runtime.",
-          "caveat": "Unselected Draft; exact v1.0.0 native settings and scoped full-profile progression passed. AoE lane uses explicit native manual AoE, not proof of automatic enemy detection. Actual low-level range/pet recovery, full live and DPS unverified. Final relocation CI pending."
+          "caveat": "Unselected Draft; exact v1.0.0 native settings and scoped full-profile progression passed. AoE lane uses explicit native manual AoE, not proof of automatic enemy detection. Actual low-level range/pet recovery, full live and DPS unverified. Final relocation CI pending.",
+          "relocated_from": "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.7_Draft.txt",
+          "relocation_history": []
+        },
+        {
+          "revision": "v1.8",
+          "apl_file": "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.8_Draft.txt",
+          "status": "Draft",
+          "sha256": "9ad200865c9f075ba738fe1bc5418797c963197d196abaab6e7c8ec3fa038682",
+          "min_source_release": "v1.3.0",
+          "addon_version": "v1.3.0",
+          "evidence": [
+            {
+              "kind": "source",
+              "reference": "#237 Hunter.lua rank variant 19434 shares parent cast, range and recovery. Terminal fallback after Arcane only when higher rank is known, too expensive and Hawk demand satisfied."
+            }
+          ],
+          "test_results": [
+            {
+              "kind": "native_in_memory_delta",
+              "source": "Hekili Forever v1.3.0 e53b077a6a4b5f095c00c16618ab9b115d7f947f",
+              "reference": "https://github.com/tkbiccay/APLForever-Open/actions/runs/52773739593",
+              "result": "Initial 27 worlds, three low Mana default seeds with four paid rank-one events each, Hawk and Auto counts unchanged, Arcane two to zero. No damage inference. See #237 for stored-file CI."
+            }
+          ],
+          "rollback_reference": "roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt",
+          "game_build": null,
+          "talents": "Released BM Turret",
+          "gear": "Synthetic ranged profiles",
+          "settings": "Hawk, Aimed Shot and Arcane Shot optional native settings default ON. Multi-Shot automatic on 2+ targets unchanged. No manual setup or shared runtime.",
+          "caveat": "Unselected. Lower Mana changes the shot mix. Damage, live timing, low levels and v1.3.5 Hunter GCD unverified. Restore v1.4 on regression."
         }
       ],
       "apl_name": "Hunter_BeastMastery",

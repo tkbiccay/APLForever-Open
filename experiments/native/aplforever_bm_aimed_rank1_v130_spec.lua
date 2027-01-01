@@ -10,11 +10,13 @@ return function(describe,it,assert)
         local t=assert(f:read("*a"));f:close();return t
     end
     local current=read("roles/Hunter/Current/APL_Hunter_BeastMastery_v1.4_ReportedWorking.txt")
-    local base=read("roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.7_Draft.txt")
+    local base=read("roles/Hunter/Archive/APL_Hunter_BeastMastery_v1.7_Draft.txt")
     local line="actions+=/aimed_shot_rank1,if=settings.use_aimed_shot&action.aimed_shot_rank1.known&target.outside8&action.aimed_shot_rank1.in_range&ranged_remains>action.aimed_shot.cast+0.15&mana.lo>=action.aimed_shot_rank1.cost&mana.lo<action.aimed_shot.cost&(!settings.use_summon_hawk|!action.summon_hawk.known|pet.hawk.count>=2)"
     local revised,n=base:gsub("\nactions%.melee=", "\n"..line.."\nactions.melee=",1)
     assert.are.equal(1,n,"exact one-line terminal delta")
-    local apl={current=current,base=base,revised=revised}
+    local stored=read("roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.8_Draft.txt")
+    assert.are.equal(revised,stored,"exact full BM v1.8 file")
+    local apl={current=current,base=base,revised=stored}
     local highIDs={[20900]=true,[20901]=true,[20902]=true,[20903]=true,[20904]=true}
     local function run(profile,seed,case)
         local off=case.off or {}
@@ -149,6 +151,8 @@ return function(describe,it,assert)
                 local low={name="low-default",low=true}
                 local x,y=run("base",seed,low),run("revised",seed,low)
                 assert.is_true((y.p.summon_hawk or 0)>=(x.p.summon_hawk or 0),"Hawk refill lost")
+                assert.is_true(y.paid>0,"default paid fallback")
+                assert.are.equal(x.autos,y.autos)
                 assert.is_true(y.autos>0,"Auto Shot continuation")
             end)
         end
@@ -158,10 +162,15 @@ return function(describe,it,assert)
             run("revised",40111,{name="aimed-off",low=true,off={aimed_shot=true,summon_hawk=true,arcane_shot=true}})
             run("revised",40111,{name="rank-one-known",low=true,firstRank=true,off={summon_hawk=true,arcane_shot=true}})
             run("revised",40111,{name="deadzone",low=true,distance=6})
-            run("base",40111,{name="fast-bow",low=true,fast=true})
-            run("revised",40111,{name="fast-bow",low=true,fast=true})
+            local fastBase=run("base",40111,{name="fast-bow",low=true,fast=true})
+            local fastNew=run("revised",40111,{name="fast-bow",low=true,fast=true})
+            assert.are.equal(fastBase.autos,fastNew.autos,"fast bow Auto count")
             run("base",40111,{name="manual-aoe",low=true,aoe=true})
             run("revised",40111,{name="manual-aoe",low=true,aoe=true})
+            local full={name="manual-aoe-full",aoe=true,duration=95}
+            local a,b=run("base",40111,full),run("revised",40111,full)
+            assert.is_true((a.p.multi_shot or 0)>0,"baseline Multi-Shot control")
+            assert.is_true((b.p.multi_shot or 0)>0,"stored Multi-Shot control")
         end)
     end)
 end

@@ -1,5 +1,11 @@
 # APLForever-Open — priorities, success criteria and project ethos
 
+## 1 January 2027 · v5.0
+
+Develop → Verify → Deliver combines the six checks into one cycle per change. Reuse unchanged evidence. While CI runs, advance independent roles. Track each PR and serialise shared edits and merges. Check the final commit against the current base. No automatic promotion.
+
+Critical shared faults first, then Guardian and Beast Mastery equally, then Feral DPS. Levelling priorities by remaining class are Protection Warrior, Frost Mage, Retribution Paladin, Shadow Priest (wand first), Combat Rogue, Enhancement Shaman and Affliction Warlock. Check each role's own kit and fallback.
+
 **Started:** 7 November 2026 (first documented custom-APL project work). **Public GitHub home:** 18 November 2026. **Proudly AI-developed, human-maintained.** This is a fun GPLv3 hobby project, not a company product, a high-commit scoreboard or a promise of theoretical maximum DPS.
 
 
@@ -113,3 +119,8 @@ For the current equal-priority Hunter BM and Guardian pilot, class-level source 
 - **19 November 2026:** source-native v0.9.0 scoped compatibility accepted on the new public repository; live gameplay proof and experimental positive high-Rage Maul coverage remain separate gates.
 
 Version, source and lifecycle status must always be reported alongside any claim of actual APL improvement.
+
+## On-demand links
+[Catalogue](../catalogue/roles.json), [rollbacks](knowledge/PROTECTED_ROLLBACKS.md), [coverage](knowledge/ROLE_COVERAGE.md), [run log](knowledge/run-log.csv), [pin](knowledge/engine/current-release.json), [release ledger](knowledge/engine/RELEASE_LEDGER.md), [mechanics](../knowledge/README.md), [autonomy](APL_AUTONOMY_STANDARD.md), [validation](HEADLESS_VALIDATION.md), [lessons](knowledge/lessons/CROSS_APL_TRANSFER.md).
+[Live checklist](Tests_P0_LIVE_ACCEPTANCE_CURRENT.md), [bundle](../scripts/build_testing_bundle.py), [retirement](knowledge/branch-retirements.json), [handover](knowledge/CONTINUATION_HANDOVER.md), [priorities](PROJECT_PRIORITIES.md), [AI model](AI_FIRST_WORKING_MODEL.md), [main workflow](WORKING_FROM_MAIN.md), [decisions](DECISIONS.md) historical reference only.
+[Multiverse](MULTIVERSE.md): Omniverse ecosystem, Cosmos pinned laws/unknowns, Multiverse lab, Universe scenario, Agent APL, Episode run, Timeline replay; Git experimental vs Prime main. No second sim, duplicate ledger, NVIDIA affiliation/dependency. Fun facts read-only. Report step, PR, exact CI, outcome, next (max5 lines).

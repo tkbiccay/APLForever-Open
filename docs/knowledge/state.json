@@ -4,40 +4,19 @@
     "sha": "e53b077a6a4b5f095c00c16618ab9b115d7f947f"
   },
   "active": {
-    "id": "P0-BM-AIMED-RANK1-FALLBACK-V130",
-    "role": "Hunter_BeastMastery",
-    "goal": "Evaluate Aimed Shot rank1 low-Mana fallback in full BM v1.7, preserving range/cast clipping, off-switch, Hawk and shared-recovery safety.",
+    "id": "P1-PROT-WARRIOR-LEVELLING-FALLBACK",
+    "role": "Warrior_Protection",
+    "goal": "Find a meaningful standalone levelling/final-fallback improvement to v1.1 without interrupt or emergency-health cache dependencies. Audit early spellbook before Revenge, repeat upkeep and exhausted cheap actions; quantify genuine avoidable idle vs intentional autoattack/Rage pooling.",
     "blocked_by": [],
     "stage": "READY",
     "attempts": 0,
     "pr": null,
     "blocked_reason": null,
-    "files": [
-      "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.7_Draft.txt"
-    ],
-    "on_demand": [
-      "zmsl/hekili@e53b077a6a4b5f095c00c16618ab9b115d7f947f:src/Hekili_Hunter/Hunter.lua#L989-L1026",
-      "BM shipped pack, released hunter_world and content resolver",
-      "catalogue/roles.json (BM only)",
-      "PR232 v1.3.0 exact CI"
-    ],
-    "done_when": "Source-confirm rank availability/cost, shared cooldown, cast clipping, range and setting semantics; matched protected1.4/latest1.7/shipped/new arm at low Mana, early ranks, ordinary, disabled, deadzone and Hawk refill. No DPS inference; safe additional valid cast opportunity required for full Draft, otherwise retain. Archive prior Candidate exact bytes only after reviewed success.",
-    "next_action": "After PR232 merge: exact v1.7 import and positive/negative rank1 cooldown/range/setting controls, compare low-Mana fallback opportunity vs shipped and working. Use released-native validation, no arbitrary threshold, no new simulator."
+    "files": [],
+    "done_when": "Source-verified exact rank/unlock and Rage/next-swing mechanics, protected/latest/shipped comparison; matched low-level actual spellbooks and accepted/paid actions, reserve/queue/refusal/ordinary parity. Deliver full new Draft only if evidence supports benefit and no safety regression; reviewed archive migration and fresh CI. No fake TPS/DPS.",
+    "next_action": "Read pinned protection_gate, warrior_world, wowsims learn data and Warrior.lua for Heroic Strike, Rend, Sunder, Thunder Clap, Revenge and stance unlock; review prior levelling/Shield Block tests. Examine early single-target post-upkeep fallback (threshold40 HS, Sunder absent-only) and post-Revenge branches. Distinguish intended pool from repeat idle; no arbitrary threshold sweep. Do not change routine Shield Block semantics or native Defensives intent without evidence."
   },
   "queue": [
-    {
-      "id": "P1-PROT-WARRIOR-LEVELLING-FALLBACK",
-      "role": "Warrior_Protection",
-      "goal": "Find a meaningful standalone levelling/final-fallback improvement to v1.1 without interrupt or emergency-health cache dependencies. Audit early spellbook before Revenge, repeat upkeep and exhausted cheap actions; quantify genuine avoidable idle vs intentional autoattack/Rage pooling.",
-      "blocked_by": [],
-      "stage": "READY",
-      "attempts": 0,
-      "pr": null,
-      "blocked_reason": null,
-      "files": [],
-      "done_when": "Source-verified exact rank/unlock and Rage/next-swing mechanics, protected/latest/shipped comparison; matched low-level actual spellbooks and accepted/paid actions, reserve/queue/refusal/ordinary parity. Deliver full new Draft only if evidence supports benefit and no safety regression; reviewed archive migration and fresh CI. No fake TPS/DPS.",
-      "next_action": "Read pinned protection_gate, warrior_world, wowsims learn data and Warrior.lua for Heroic Strike, Rend, Sunder, Thunder Clap, Revenge and stance unlock; review prior levelling/Shield Block tests. Examine early single-target post-upkeep fallback (threshold40 HS, Sunder absent-only) and post-Revenge branches. Distinguish intended pool from repeat idle; no arbitrary threshold sweep. Do not change routine Shield Block semantics or native Defensives intent without evidence."
-    },
     {
       "id": "P1-OTHER-INTERRUPTS",
       "role": "Balance / Mage / Rogue / Shaman / Shadow / Warrior_Protection",
@@ -388,13 +367,34 @@
       "outcome": "Exact 106f374b1c4992b69f778c297bbcc311f7852f74 release49503812567 job152400703050 167/2/0/1 known Ret pending; 3/4 green, 12/14 F1 controls, 9/9 matched ordinary cases/36 worlds, proposed raw0 and latest exact parity. Warm zero Rage separate phase3 actual/floor0, cached38 proposed/33.5 shipped, Shield Bash cost7 delay0 both. Subsequent separate delayed picks .79/.39 from forecast8.304 at cache0; proposed inline delayed1.19/.79/.39/.39. Cold separate/inline clean. Strict warm negatives fail; no actual interrupt/mitigation outcome; all ordinary custom lanes Shield Block0. No full v1.2 stored. #229 closed unmerged, exact branch retained; v1.0 and v1.1 unchanged.",
       "reason": "Immediate stale-resource failure shared with shipped; existing #225 source-confirmed partial reset and no independent live-resource APL key. Delayed picks require actual swing evidence, not a completed cast or proof of immediate illegality. No arbitrary margins, settings coercion or upstream edits. No repeat unchanged test.",
       "review_trigger": "Released refresh fix or independently safe APL guard with both display modes, cold/warm low Rage and real accepted/refused progression; source changes or live evidence. Exact #229 comment7741602414; preserve branch, no unreviewed deletion."
+    },
+    {
+      "id": "P0-BM-AIMED-RANK1-FALLBACK-V130",
+      "role": "Hunter_BeastMastery",
+      "goal": "Evaluate Aimed Shot rank1 low-Mana fallback in full BM v1.7, preserving range/cast clipping, off-switch, Hawk and shared-recovery safety.",
+      "blocked_by": [],
+      "stage": "Draft",
+      "attempts": 1,
+      "pr": 237,
+      "blocked_reason": null,
+      "files": [
+        "roles/Hunter/Candidates/APL_Hunter_BeastMastery_v1.8_Draft.txt"
+      ],
+      "on_demand": [
+        "zmsl/hekili@e53b077a6a4b5f095c00c16618ab9b115d7f947f:src/Hekili_Hunter/Hunter.lua#L989-L1026",
+        "BM shipped pack, released hunter_world and content resolver",
+        "catalogue/roles.json (BM only)",
+        "PR232 v1.3.0 exact CI"
+      ],
+      "done_when": "Source-confirm rank availability/cost, shared cooldown, cast clipping, range and setting semantics; matched protected1.4/latest1.7/shipped/new arm at low Mana, early ranks, ordinary, disabled, deadzone and Hawk refill. No DPS inference; safe additional valid cast opportunity required for full Draft, otherwise retain. Archive prior Candidate exact bytes only after reviewed success.",
+      "next_action": "Review #237 stored-file CI before merge. Retest on newer Hunter GCD before live use. Verify actual Auto timing, Hawk, shared cooldown and Mana trade-off. No selection."
     }
   ],
   "phase": {
     "directive": "Owner next phase, 6 Dec 2026",
     "step": 6,
     "stage": "OWNER_ACCEPTED",
-    "next": "Owner-approved product-first roadmap; deliver Arms then P0 Druid interrupts, Guardian/BM/Feral shipped reference and verified deltas; BM live measurement still parked."
+    "next": "Follow active and queue, with v5.0 role priorities in AGENTS. BM live measurement remains parked."
   },
   "run_rules": {
     "startup": [
@@ -402,9 +402,8 @@
       "AGENTS.md"
     ],
     "first_read_retry": 1,
-    "max_open_experiment_prs": 1,
     "max_initial_task_files": 3,
-    "priority": "Diagnosed or red in-flight PR before new work",
+    "priority": "Develop → Verify → Deliver. Resolve red work first. During pending CI advance independent role PRs. Track each PR, serialise shared writes and merges, reconcile base and verify final head.",
     "escalate_after_technical_attempts": 2,
     "tooling_failures_count_as_attempts": false,
     "escalation": "One PR comment with exact head/run/job, trace, ranked hypotheses and decision; park until answered",
@@ -419,7 +418,16 @@
       6
     ],
     "automation_id": "6b00c3284bd48191add6444c4983fb75",
-    "product_first": "Owner-approved 7 Dec strategic review: functional safety/positive negative + full progression; shipped convergence adds matched press-diff; novel performance needs faithful outcome evidence for gain claim. Draft is not promotion. Prefer actual standalone deliverables, no mandatory settings, no blind convergence."
+    "product_first": "Owner-approved 7 Dec strategic review: functional safety/positive negative + full progression; shipped convergence adds matched press-diff; novel performance needs faithful outcome evidence for gain claim. Draft is not promotion. Prefer actual standalone deliverables, no mandatory settings, no blind convergence.",
+    "levelling_focus": [
+      "Warrior_Protection",
+      "Mage_Frost",
+      "Paladin_Retribution",
+      "Priest_Shadow",
+      "Rogue_Combat",
+      "Shaman_Enhancement",
+      "Warlock_Affliction"
+    ]
   },
   "weekly_live": {
     "week_of": "2026-12-26",

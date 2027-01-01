@@ -1,3 +1,11 @@
+## 1 January 2027 · v5.0
+
+Develop → Verify → Deliver combines the six checks into one cycle per change. Reuse unchanged evidence. While CI runs, advance independent roles. Track each PR and serialise shared edits and merges. Check the final commit against the current base. No automatic promotion.
+
+Critical shared faults first, then Guardian and Beast Mastery equally, then Feral DPS. Levelling priorities by remaining class are Protection Warrior, Frost Mage, Retribution Paladin, Shadow Priest (wand first), Combat Rogue, Enhancement Shaman and Affliction Warlock. Check each role's own kit and fallback.
+
+#237 stages unselected BM v1.8 on v1.3.0. v1.4 remains selected. Verify newer Hunter GCD before live testing. Next is Protection Warrior levelling. Use state.json and open PRs for live status. Earlier checkpoint follows unchanged.
+
 # APLForever — active continuation checkpoint
 
 6 December 2026. Main verified e377dc072157e2276fb53b915706e1d0a54f14ab. #204 merged canonical **v1.0.0** source 0f2919b093bbc0ce505cdaaf43ee620ecb92ff1d; WoWSims a4bb3482dff9ebdab523139459092800934b7d00. Partial source compatibility only, 71 APLs unchanged, 23 Supported/5 Blocked/0 Approved. Read AGENTS, catalogue, portfolio, exact release record, current branches/PRs and CI first. Prior complete checkpoint preserved exactly at [CONTINUATION_HANDOVER_ARCHIVE_20261206_PR204_d77ce886123c.md](CONTINUATION_HANDOVER_ARCHIVE_20261206_PR204_d77ce886123c.md) blob d77ce886123c0600e226ceeab4f89935e3246b97. Earlier #186 archive remains. No reliance on stale handover status.
