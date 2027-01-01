@@ -50,13 +50,19 @@ class APLAutonomyTests(unittest.TestCase):
         self.assertEqual(1, len(controls.new_dependencies(path, sha, changed)))
 
     def test_reviewed_optional_settings_are_exact_hash_path_and_key_only(self):
-        path, digest = next(iter(controls.REVIEWED_OPTIONAL_SETTINGS))
-        valid = [{"line": 1, "name": "settings.use_summon_hawk"}]
-        unrelated = [{"line": 1, "name": "settings.use_multi_shot"}]
-        self.assertEqual([], controls.new_dependencies(path, digest, valid))
-        self.assertEqual(1, len(controls.new_dependencies(path, "0" * 64, valid)))
-        self.assertEqual(1, len(controls.new_dependencies(path.replace("v1.7", "v1.8"), digest, valid)))
-        self.assertEqual(1, len(controls.new_dependencies(path, digest, unrelated)))
+        reviewed = controls.REVIEWED_OPTIONAL_SETTINGS
+        self.assertTrue(reviewed)
+        for path, digest in reviewed:
+            with self.subTest(path=path):
+                valid = [{"line": 1, "name": "settings.use_summon_hawk"}]
+                unrelated = [{"line": 1, "name": "settings.use_multi_shot"}]
+                self.assertEqual([], controls.new_dependencies(path, digest, valid))
+                self.assertEqual(1, len(controls.new_dependencies(path, "0" * 64, valid)))
+                self.assertEqual(1, len(controls.new_dependencies(path + ".unreviewed", digest, valid)))
+                for other_path, other_digest in reviewed:
+                    if other_path != path and other_digest != digest:
+                        self.assertEqual(1, len(controls.new_dependencies(other_path, digest, valid)))
+                self.assertEqual(1, len(controls.new_dependencies(path, digest, unrelated)))
 
     def test_toggle_is_recorded_not_mistaken_for_required_checkbox_or_cast_proof(self):
         source = ("# settings.ignore_me toggle.ignore_me\n"
